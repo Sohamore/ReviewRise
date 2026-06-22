@@ -1,30 +1,30 @@
 export default function PrivacyPolicy() {
   const S = `
-    @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
     *{margin:0;padding:0;box-sizing:border-box}
-    body{background:#07090E;color:#EDE9E2;font-family:'Bricolage Grotesque',sans-serif;line-height:1.8}
+    body{background:#0A0A0A;color:#EDEDED;font-family:'Inter',sans-serif;line-height:1.8}
     .wrap{max-width:780px;margin:0 auto;padding:48px 24px 80px}
-    .logo{display:flex;align-items:center;gap:10px;margin-bottom:48px}
-    .logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#b87a20,#E9B84A);display:flex;align-items:center;justify-content:center;font-size:18px}
-    .logo-text{font-size:18px;font-weight:800;letter-spacing:-.02em}
-    h1{font-family:'Fraunces',serif;font-size:36px;font-weight:900;margin-bottom:8px;line-height:1.2}
-    .meta{font-size:13px;color:rgba(237,233,226,.4);margin-bottom:48px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.06)}
-    h2{font-size:18px;font-weight:800;margin:36px 0 12px;color:#E9B84A}
-    p{font-size:14px;color:rgba(237,233,226,.75);margin-bottom:14px}
-    ul{margin:0 0 14px 20px}
-    li{font-size:14px;color:rgba(237,233,226,.75);margin-bottom:6px}
-    .highlight{background:rgba(233,184,74,.06);border:1px solid rgba(233,184,74,.15);border-radius:10px;padding:16px 20px;margin:20px 0}
-    .highlight p{margin:0;color:rgba(237,233,226,.85)}
-    a{color:#E9B84A;text-decoration:none}
-    a:hover{text-decoration:underline}
-    .contact-box{background:#0C1018;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:24px;margin-top:40px}
-    .contact-box h2{margin-top:0}
-    .footer{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,255,.06);font-size:12px;color:rgba(237,233,226,.25);text-align:center}
-    .toc{background:#0C1018;border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:20px 24px;margin-bottom:36px}
-    .toc-title{font-size:12px;font-weight:700;color:rgba(237,233,226,.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
-    .toc a{display:block;font-size:13px;color:rgba(237,233,226,.6);padding:3px 0;transition:color .15s}
-    .toc a:hover{color:#E9B84A;text-decoration:none}
-    .divider{height:1px;background:rgba(255,255,255,.06);margin:32px 0}
+    .logo{display:flex;align-items:center;gap:12px;margin-bottom:48px}
+    .logo-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#F5C362,#d89e34);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 16px rgba(245,195,98,0.25), inset 0 1px 0 rgba(255,255,255,0.4)}
+    .logo-text{font-size:20px;font-weight:800;letter-spacing:-.02em;font-family:'Outfit',sans-serif;color:#fff}
+    h1{font-family:'Outfit',sans-serif;font-size:42px;font-weight:800;margin-bottom:12px;line-height:1.2;color:#fff;letter-spacing:-.03em}
+    .meta{font-size:14px;color:#888;margin-bottom:48px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.06)}
+    h2{font-family:'Outfit',sans-serif;font-size:24px;font-weight:700;margin:48px 0 16px;color:#fff;letter-spacing:-.01em}
+    p{font-size:15px;color:#A1A1AA;margin-bottom:16px}
+    ul{margin:0 0 16px 24px}
+    li{font-size:15px;color:#A1A1AA;margin-bottom:8px;line-height:1.7}
+    .highlight{background:rgba(245,195,98,.06);border:1px solid rgba(245,195,98,.15);border-radius:16px;padding:20px 24px;margin:24px 0}
+    .highlight p{margin:0;color:#EDEDED}
+    a{color:#F5C362;text-decoration:none;font-weight:500;transition:all .2s}
+    a:hover{color:#fff;text-decoration:none}
+    .contact-box{background:rgba(23,23,23,0.8);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:32px;margin-top:48px;box-shadow:0 12px 40px rgba(0,0,0,0.2)}
+    .contact-box h2{margin-top:0;margin-bottom:16px}
+    .footer{margin-top:80px;padding-top:32px;border-top:1px solid rgba(255,255,255,.06);font-size:13px;color:#666;text-align:center}
+    .toc{background:rgba(23,23,23,0.5);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:24px 32px;margin-bottom:48px}
+    .toc-title{font-size:12px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px;font-family:'Inter',sans-serif}
+    .toc a{display:block;font-size:14px;color:#A1A1AA;padding:6px 0;transition:color .2s;font-weight:500}
+    .toc a:hover{color:#F5C362}
+    .divider{height:1px;background:rgba(255,255,255,.06);margin:48px 0}
   `
 
   const updated = 'March 16, 2026'

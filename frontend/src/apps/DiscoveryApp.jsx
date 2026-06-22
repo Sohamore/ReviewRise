@@ -49,50 +49,44 @@ function BannerCarousel({ banners, brands, onBrandClick }) {
   }
 
   return (
-    <div style={{marginBottom:18,userSelect:'none'}}>
+    <div style={{marginBottom:24,userSelect:'none'}}>
       <div onClick={handleClick} style={{
         background: b.image_url
-          ? `linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,.2) 60%), url(${b.image_url}) center/cover`
+          ? `linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.2) 60%), url(${b.image_url}) center/cover`
           : GRADS[idx % GRADS.length],
-        borderRadius:20,
-        minHeight:140,
-        padding:'20px 20px 18px',
+        borderRadius:0,
+        minHeight:180,
+        padding:'28px 24px 22px',
         cursor:'pointer',
-        border:'1px solid rgba(255,255,255,.07)',
+        border:'1px solid rgba(255,255,255,.1)',
         display:'flex',flexDirection:'column',justifyContent:'flex-end',
         position:'relative',overflow:'hidden',
-        transition:'transform .15s',
         opacity: anim ? 1 : 0,
-        transform: anim ? 'none' : 'translateY(6px)',
-        transitionProperty:'opacity,transform',
+        transform: anim ? 'none' : 'translateY(8px)',
+        transition:'opacity .35s ease-out, transform .35s ease-out',
       }}>
-        {/* Shimmer line */}
-        <div style={{position:'absolute',top:0,left:0,right:0,height:2,background:'linear-gradient(90deg,transparent,rgba(233,184,74,.6),transparent)'}}/>
-
-        <div style={{display:'inline-flex',alignItems:'center',gap:6,background:'rgba(233,184,74,.18)',border:'1px solid rgba(233,184,74,.35)',borderRadius:100,padding:'3px 10px',width:'fit-content',marginBottom:8}}>
-          <span style={{fontSize:10,fontWeight:700,color:'#E9B84A',textTransform:'uppercase',letterSpacing:'.08em'}}>✦ Featured Offer</span>
+        <div style={{display:'inline-flex',alignItems:'center',gap:6,background:'rgba(0,0,0,.4)',border:'1px solid rgba(255,255,255,.15)',borderRadius:0,padding:'4px 12px',width:'fit-content',marginBottom:12}}>
+          <span style={{fontSize:11,fontWeight:600,color:'#EDEDED',textTransform:'uppercase',letterSpacing:'.06em',fontFamily:'Inter,sans-serif'}}>Featured Offer</span>
         </div>
-        <div style={{fontFamily:"'Fraunces',serif",fontSize:20,fontWeight:900,color:'white',marginBottom:4,lineHeight:1.2}}>{b.title}</div>
-        <div style={{fontSize:12,color:'rgba(255,255,255,.5)',display:'flex',alignItems:'center',gap:5,flexWrap:'wrap'}}>
-          <span>{b.brand_emoji}</span>
+        <div style={{fontFamily:"'Inter',sans-serif",fontSize:22,fontWeight:600,color:'white',marginBottom:8,lineHeight:1.2,letterSpacing:'-0.02em'}}>{b.title}</div>
+        <div style={{fontSize:13,color:'rgba(255,255,255,.5)',display:'flex',alignItems:'center',gap:6,flexWrap:'wrap',fontFamily:'Inter,sans-serif'}}>
           <span>{b.brand_name}</span>
           {b.subtitle && <span style={{color:'rgba(255,255,255,.7)'}}>· {b.subtitle}</span>}
-          <span style={{color:'#E9B84A',fontWeight:600}}>· Tap to earn reward →</span>
+          <span style={{color:'#EDEDED',fontWeight:500}}>· Tap to earn reward →</span>
         </div>
       </div>
 
       {/* Dots */}
       {banners.length > 1 && (
-        <div style={{display:'flex',justifyContent:'center',gap:5,marginTop:10}}>
+        <div style={{display:'flex',justifyContent:'center',gap:8,marginTop:14}}>
           {banners.map((_,i) => (
             <div key={i}
               onClick={()=>{clearInterval(timerRef.current);go(i)}}
               style={{
-                width: i===idx ? 20 : 6, height:6,
-                borderRadius:100,
-                background: i===idx ? '#E9B84A' : 'rgba(255,255,255,.15)',
+                width: i===idx ? 28 : 6, height:2,
+                background: i===idx ? '#EDEDED' : 'rgba(255,255,255,.2)',
                 cursor:'pointer',
-                transition:'all .3s',
+                transition:'all .3s ease-out',
               }}
             />
           ))}
@@ -102,8 +96,6 @@ function BannerCarousel({ banners, brands, onBrandClick }) {
   )
 }
 
-// ─────────────────────────────────────────────────────────────────
-//  Profile Page
 // ─────────────────────────────────────────────────────────────────
 //  Profile Page (with Points Redemption)
 // ─────────────────────────────────────────────────────────────────
@@ -120,7 +112,7 @@ function ProfilePage({ token, onLogout }) {
   const TIERS = [
     { points:200,  discount:'₹20 OFF',  label:'Bronze', color:'#CD7F32', min:200  },
     { points:500,  discount:'₹75 OFF',  label:'Silver', color:'#C0C0C0', min:500  },
-    { points:1000, discount:'₹200 OFF', label:'Gold',   color:'#E9B84A', min:1000 },
+    { points:1000, discount:'₹200 OFF', label:'Gold',   color:'#F5C362', min:1000 },
   ]
 
   const loadProfile = () => {
@@ -157,9 +149,9 @@ function ProfilePage({ token, onLogout }) {
   }
 
   if (!profile) return (
-    <div style={{display:'flex',alignItems:'center',justifyContent:'center',padding:60,color:'rgba(237,233,226,.3)',gap:10}}>
-      <div style={{width:20,height:20,borderRadius:'50%',border:'2px solid rgba(233,184,74,.3)',borderTopColor:'#E9B84A',animation:'sp 1s linear infinite'}}/>
-      Loading profile...
+    <div style={{display:'flex',alignItems:'center',justifyContent:'center',padding:60,color:'#888',gap:10}}>
+      <div style={{width:20,height:20,borderRadius:'50%',border:'2px solid rgba(245,195,98,.3)',borderTopColor:'#F5C362',animation:'sp 1s linear infinite'}}/>
+      <span style={{fontFamily:'Inter,sans-serif',fontSize:14}}>Loading profile...</span>
     </div>
   )
 
@@ -172,48 +164,47 @@ function ProfilePage({ token, onLogout }) {
   return (
     <div>
       {/* ── Avatar card ── */}
-      <div style={{background:'linear-gradient(135deg,rgba(233,184,74,.05),rgba(66,133,244,.03))',border:'1px solid rgba(255,255,255,.06)',borderRadius:20,padding:20,marginBottom:14,textAlign:'center'}}>
-        <div style={{width:64,height:64,borderRadius:'50%',background:'linear-gradient(135deg,#4285F4,#34A853)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:26,fontWeight:800,color:'white',margin:'0 auto 10px'}}>
+      <div style={{background:'#0A0A0A',border:'1px solid rgba(255,255,255,.1)',borderRadius:0,padding:24,marginBottom:16,textAlign:'center'}}>
+        <div style={{width:64,height:64,background:'#222',border:'1px solid rgba(255,255,255,.15)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:24,fontWeight:600,color:'white',margin:'0 auto 12px'}}>
           {profile.name?.[0]}
         </div>
-        <div style={{fontFamily:"'Fraunces',serif",fontSize:18,fontWeight:900,marginBottom:2}}>{profile.name}</div>
-        <div style={{fontSize:12,color:'rgba(237,233,226,.4)',marginBottom:12}}>{profile.email}</div>
-        <div style={{display:'flex',background:'#0C1018',borderRadius:12,padding:'10px 0',border:'1px solid rgba(255,255,255,.05)'}}>
+        <div style={{fontFamily:"'Inter',sans-serif",fontSize:20,fontWeight:600,marginBottom:3,color:'#fff',letterSpacing:'-0.02em'}}>{profile.name}</div>
+        <div style={{fontSize:13,color:'#888',marginBottom:16,fontFamily:'Inter,sans-serif'}}>{profile.email}</div>
+        <div style={{display:'flex',background:'#111',padding:'14px 0',border:'1px solid rgba(255,255,255,.08)'}}>
           {[
-            { val: pts,    lbl:'⭐ Points', color:'#E9B84A' },
-            { val: active, lbl:'Active',   color:'#3DD68C' },
-            { val: used,   lbl:'Used',     color:'rgba(237,233,226,.4)' },
+            { val: pts,    lbl:'Points' },
+            { val: active, lbl:'Active' },
+            { val: used,   lbl:'Used'   },
           ].map((s,i) => (
-            <div key={s.lbl} style={{flex:1,textAlign:'center',borderRight:i<2?'1px solid rgba(255,255,255,.05)':'none'}}>
-              <div style={{fontWeight:800,fontSize:18,color:s.color}}>{s.val}</div>
-              <div style={{fontSize:11,color:'rgba(237,233,226,.4)'}}>{s.lbl}</div>
+            <div key={s.lbl} style={{flex:1,textAlign:'center',borderRight:i<2?'1px solid rgba(255,255,255,.08)':'none'}}>
+              <div style={{fontWeight:600,fontSize:22,color:'#EDEDED',fontFamily:"'Inter',sans-serif"}}>{s.val}</div>
+              <div style={{fontSize:12,color:'#888',fontFamily:'Inter,sans-serif',marginTop:2}}>{s.lbl}</div>
             </div>
           ))}
         </div>
         {nextTier && pts > 0 && (
-          <div style={{marginTop:10}}>
-            <div style={{background:'rgba(255,255,255,.04)',borderRadius:100,height:5,overflow:'hidden'}}>
-              <div style={{height:'100%',borderRadius:100,background:'linear-gradient(90deg,#b87a20,#E9B84A)',width:`${Math.min(100,(pts/nextTier.points)*100)}%`,transition:'width .6s'}}/>
+          <div style={{marginTop:14}}>
+            <div style={{background:'rgba(255,255,255,.08)',borderRadius:0,height:4,overflow:'hidden'}}>
+              <div style={{height:'100%',background:'#EDEDED',width:`${Math.min(100,(pts/nextTier.points)*100)}%`,transition:'width .5s ease-out'}}/>
             </div>
-            <div style={{fontSize:10,color:'rgba(237,233,226,.35)',marginTop:4}}>{pts}/{nextTier.points} pts → {nextTier.discount}</div>
+            <div style={{fontSize:12,color:'#666',marginTop:6,fontFamily:'Inter,sans-serif'}}>{pts}/{nextTier.points} pts → {nextTier.discount}</div>
           </div>
         )}
       </div>
 
       {/* ── Points Redemption ── */}
-      <div style={{background:'#0C1018',border:'1px solid rgba(255,255,255,.06)',borderRadius:16,padding:16,marginBottom:14}}>
-        <div style={{fontWeight:800,fontSize:14,marginBottom:4}}>⭐ Redeem Points</div>
-        <div style={{fontSize:12,color:'rgba(237,233,226,.4)',marginBottom:14}}>
-          You have <strong style={{color:'#E9B84A'}}>{pts} points</strong>
+      <div style={{background:'#0A0A0A',border:'1px solid rgba(255,255,255,.1)',borderRadius:0,padding:20,marginBottom:16}}>
+        <div style={{fontWeight:600,fontSize:16,marginBottom:6,fontFamily:"'Inter',sans-serif"}}>Redeem Points</div>
+        <div style={{fontSize:13,color:'#888',marginBottom:16,fontFamily:'Inter,sans-serif',lineHeight:1.6}}>
+          You have <strong style={{color:'#EDEDED'}}>{pts} points</strong>
           {' '}· Earn 50 pts per review · 25 bonus for 5★
         </div>
 
         {redeemOk && (
-          <div style={{background:'rgba(61,214,140,.08)',border:'2px dashed rgba(61,214,140,.3)',borderRadius:12,padding:14,textAlign:'center',marginBottom:12,animation:'pop .5s both'}}>
-            <div style={{fontSize:22,marginBottom:4}}>🎉</div>
-            <div style={{fontWeight:700,marginBottom:4}}>Redeemed!</div>
-            <div style={{fontFamily:'monospace',fontSize:16,color:'#E9B84A',letterSpacing:'.1em',marginBottom:2}}>{redeemOk.code}</div>
-            <div style={{fontSize:12,color:'rgba(237,233,226,.5)'}}>{redeemOk.discount} · valid 30 days</div>
+          <div style={{background:'rgba(61,214,140,.05)',border:'1px solid rgba(61,214,140,.2)',borderRadius:0,padding:18,textAlign:'center',marginBottom:14,animation:'pop .3s ease-out both'}}>
+            <div style={{fontWeight:600,marginBottom:6,fontFamily:"'Inter',sans-serif",fontSize:16}}>Redeemed!</div>
+            <div style={{fontFamily:'monospace',fontSize:18,color:'#3DD68C',letterSpacing:'.1em',marginBottom:4}}>{redeemOk.code}</div>
+            <div style={{fontSize:13,color:'#888',fontFamily:'Inter,sans-serif'}}>{redeemOk.discount} · valid 30 days</div>
           </div>
         )}
 
@@ -222,26 +213,27 @@ function ProfilePage({ token, onLogout }) {
             const canRedeem = pts >= tier.points
             return (
               <div key={tier.points} style={{
-                background: canRedeem ? 'rgba(233,184,74,.05)' : 'rgba(255,255,255,.02)',
-                border:`1px solid ${canRedeem?'rgba(233,184,74,.2)':'rgba(255,255,255,.05)'}`,
-                borderRadius:12,padding:'12px 14px',display:'flex',alignItems:'center',gap:12,
+                background: canRedeem ? 'rgba(255,255,255,.03)' : 'transparent',
+                border:`1px solid ${canRedeem?'rgba(255,255,255,.15)':'rgba(255,255,255,.06)'}`,
+                borderRadius:0,padding:'12px 16px',display:'flex',alignItems:'center',gap:14,
                 opacity: canRedeem ? 1 : 0.5,
               }}>
-                <div style={{width:36,height:36,borderRadius:'50%',background:`${tier.color}22`,border:`2px solid ${tier.color}44`,display:'flex',alignItems:'center',justifyContent:'center',fontSize:16,flexShrink:0}}>
+                <div style={{width:36,height:36,background:'rgba(255,255,255,.05)',border:`1px solid rgba(255,255,255,.1)`,display:'flex',alignItems:'center',justifyContent:'center',fontSize:16,flexShrink:0}}>
                   {tier.label==='Bronze'?'🥉':tier.label==='Silver'?'🥈':'🥇'}
                 </div>
                 <div style={{flex:1}}>
-                  <div style={{fontWeight:700,fontSize:13,color:tier.color}}>{tier.label} · {tier.discount}</div>
-                  <div style={{fontSize:11,color:'rgba(237,233,226,.4)'}}>Spend {tier.points} pts · Min ₹{tier.min}</div>
+                  <div style={{fontWeight:600,fontSize:14,color:tier.color,fontFamily:'Inter,sans-serif'}}>{tier.label} · {tier.discount}</div>
+                  <div style={{fontSize:12,color:'#666',fontFamily:'Inter,sans-serif',marginTop:2}}>Spend {tier.points} pts · Min ₹{tier.min}</div>
                 </div>
                 <button disabled={!canRedeem || redeeming===tier.points}
                   onClick={()=>redeem(tier)}
                   style={{
-                    background: canRedeem ? `linear-gradient(135deg,${tier.color}88,${tier.color})` : 'rgba(255,255,255,.05)',
-                    border:'none',borderRadius:8,padding:'7px 14px',
-                    color: canRedeem ? '#000' : 'rgba(237,233,226,.3)',
-                    fontSize:11,fontWeight:700,cursor:canRedeem?'pointer':'not-allowed',
-                    fontFamily:'inherit',whiteSpace:'nowrap',
+                    background: canRedeem ? '#EDEDED' : 'rgba(255,255,255,.05)',
+                    border:'none',borderRadius:0,padding:'8px 16px',
+                    color: canRedeem ? '#050505' : '#555',
+                    fontSize:12,fontWeight:600,cursor:canRedeem?'pointer':'not-allowed',
+                    fontFamily:'Inter,sans-serif',whiteSpace:'nowrap',
+                    transition:'all .2s',
                   }}>
                   {redeeming===tier.points ? '...' : canRedeem ? 'Redeem' : `Need ${tier.points-pts} more`}
                 </button>
@@ -250,137 +242,136 @@ function ProfilePage({ token, onLogout }) {
           })}
         </div>
 
-        <div style={{marginTop:12,fontSize:11,color:'rgba(237,233,226,.25)',lineHeight:1.8}}>
-          How to earn: <span style={{color:'rgba(237,233,226,.5)'}}>+50 per review · +25 bonus 5★ · +20 watch 3 ads · +100 first review</span>
+        <div style={{marginTop:12,fontSize:12,color:'#555',lineHeight:1.8,fontFamily:'Inter,sans-serif'}}>
+          How to earn: <span style={{color:'#888'}}>+50 per review · +25 bonus 5★ · +20 watch 3 ads · +100 first review</span>
         </div>
       </div>
 
       {/* ── Profile details ── */}
-      <div style={{background:'#0C1018',border:'1px solid rgba(255,255,255,.06)',borderRadius:16,padding:16,marginBottom:14}}>
-        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:14}}>
-          <div style={{fontWeight:800,fontSize:14}}>👤 My Details</div>
+      <div style={{background:'#0A0A0A',border:'1px solid rgba(255,255,255,.1)',borderRadius:0,padding:20,marginBottom:16}}>
+        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:16}}>
+          <div style={{fontWeight:600,fontSize:16,fontFamily:"'Inter',sans-serif"}}>My Details</div>
           <button onClick={()=>setEditing(!editing)}
-            style={{fontSize:11,background:editing?'rgba(233,184,74,.1)':'#161D28',border:'1px solid rgba(255,255,255,.08)',borderRadius:8,padding:'5px 12px',color:editing?'#E9B84A':'rgba(237,233,226,.6)',cursor:'pointer',fontFamily:'inherit',fontWeight:600}}>
-            {editing ? '✕ Cancel' : '✏️ Edit'}
+            style={{fontSize:12,background:'transparent',border:'1px solid rgba(255,255,255,.15)',borderRadius:0,padding:'6px 14px',color:'#A1A1AA',cursor:'pointer',fontFamily:'Inter,sans-serif',fontWeight:500,transition:'all .2s'}}>
+            {editing ? 'Cancel' : 'Edit'}
           </button>
         </div>
 
         {/* Email — always locked */}
-        <div style={{marginBottom:10}}>
-          <div style={{fontSize:11,color:'rgba(237,233,226,.4)',marginBottom:4}}>📧 Email</div>
-          <div style={{fontSize:13,background:'#161D28',borderRadius:8,padding:'9px 12px',border:'1px solid rgba(255,255,255,.05)',color:'rgba(237,233,226,.6)'}}>{profile.email}</div>
+        <div style={{marginBottom:12}}>
+          <div style={{fontSize:12,color:'#888',marginBottom:5,fontFamily:'Inter,sans-serif'}}>📧 Email</div>
+          <div style={{fontSize:14,background:'#1A1A1A',borderRadius:12,padding:'11px 14px',border:'1px solid rgba(255,255,255,.06)',color:'#888',fontFamily:'Inter,sans-serif'}}>{profile.email}</div>
         </div>
 
         {/* Phone */}
-        <div style={{marginBottom:10}}>
-          <div style={{fontSize:11,color:'rgba(237,233,226,.4)',marginBottom:4}}>📱 Phone</div>
+        <div style={{marginBottom:12}}>
+          <div style={{fontSize:12,color:'#888',marginBottom:5,fontFamily:'Inter,sans-serif'}}>📱 Phone</div>
           {editing ? (
             <input value={form.phone} onChange={e=>setForm(p=>({...p,phone:e.target.value}))}
               placeholder="+91 98765 43210"
-              style={{width:'100%',background:'#161D28',border:'1px solid rgba(233,184,74,.3)',borderRadius:8,padding:'9px 12px',color:'#EDE9E2',fontFamily:'inherit',fontSize:13,outline:'none'}}/>
+              style={{width:'100%',background:'#1A1A1A',border:'1px solid rgba(245,195,98,.25)',borderRadius:12,padding:'11px 14px',color:'#EDEDED',fontFamily:'Inter,sans-serif',fontSize:14,outline:'none',transition:'border-color .2s'}}/>
           ) : (
-            <div style={{fontSize:13,background:'#161D28',borderRadius:8,padding:'9px 12px',border:'1px solid rgba(255,255,255,.05)',color:form.phone?'#EDE9E2':'rgba(237,233,226,.25)',fontStyle:form.phone?'normal':'italic'}}>
+            <div style={{fontSize:14,background:'#1A1A1A',borderRadius:12,padding:'11px 14px',border:'1px solid rgba(255,255,255,.06)',color:form.phone?'#EDEDED':'#555',fontStyle:form.phone?'normal':'italic',fontFamily:'Inter,sans-serif'}}>
               {form.phone || 'Not set'}
             </div>
           )}
         </div>
 
         {/* Address */}
-        <div style={{marginBottom:10}}>
-          <div style={{fontSize:11,color:'rgba(237,233,226,.4)',marginBottom:4}}>📍 Address</div>
+        <div style={{marginBottom:12}}>
+          <div style={{fontSize:12,color:'#888',marginBottom:5,fontFamily:'Inter,sans-serif'}}>📍 Address</div>
           {editing ? (
             <input value={form.address} onChange={e=>setForm(p=>({...p,address:e.target.value}))}
               placeholder="Your address"
-              style={{width:'100%',background:'#161D28',border:'1px solid rgba(233,184,74,.3)',borderRadius:8,padding:'9px 12px',color:'#EDE9E2',fontFamily:'inherit',fontSize:13,outline:'none'}}/>
+              style={{width:'100%',background:'#1A1A1A',border:'1px solid rgba(245,195,98,.25)',borderRadius:12,padding:'11px 14px',color:'#EDEDED',fontFamily:'Inter,sans-serif',fontSize:14,outline:'none',transition:'border-color .2s'}}/>
           ) : (
-            <div style={{fontSize:13,background:'#161D28',borderRadius:8,padding:'9px 12px',border:'1px solid rgba(255,255,255,.05)',color:form.address?'#EDE9E2':'rgba(237,233,226,.25)',fontStyle:form.address?'normal':'italic'}}>
+            <div style={{fontSize:14,background:'#1A1A1A',borderRadius:12,padding:'11px 14px',border:'1px solid rgba(255,255,255,.06)',color:form.address?'#EDEDED':'#555',fontStyle:form.address?'normal':'italic',fontFamily:'Inter,sans-serif'}}>
               {form.address || 'Not set'}
             </div>
           )}
         </div>
 
         {/* DOB — locked once set */}
-        <div style={{marginBottom:editing?14:0}}>
-          <div style={{fontSize:11,color:'rgba(237,233,226,.4)',marginBottom:4}}>🎂 Date of Birth</div>
+        <div style={{marginBottom:editing?16:0}}>
+          <div style={{fontSize:12,color:'#888',marginBottom:5,fontFamily:'Inter,sans-serif'}}>🎂 Date of Birth</div>
           {dobLocked ? (
-            <div style={{background:'#161D28',borderRadius:8,padding:'9px 12px',border:'1px solid rgba(255,255,255,.05)',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-              <span style={{fontSize:13}}>{new Date(profile.dob).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</span>
-              <span style={{fontSize:10,background:'rgba(233,184,74,.1)',border:'1px solid rgba(233,184,74,.2)',borderRadius:100,padding:'2px 8px',color:'#E9B84A'}}>🔒 Locked</span>
+            <div style={{background:'#1A1A1A',borderRadius:12,padding:'11px 14px',border:'1px solid rgba(255,255,255,.06)',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+              <span style={{fontSize:14,fontFamily:'Inter,sans-serif'}}>{new Date(profile.dob).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</span>
+              <span style={{fontSize:11,background:'rgba(245,195,98,.08)',border:'1px solid rgba(245,195,98,.15)',borderRadius:100,padding:'3px 10px',color:'#F5C362',fontFamily:'Inter,sans-serif',fontWeight:600}}>🔒 Locked</span>
             </div>
           ) : editing ? (
             <div>
               <input type="date" value={form.dob} onChange={e=>setForm(p=>({...p,dob:e.target.value}))}
-                style={{width:'100%',background:'#161D28',border:'1px solid rgba(233,184,74,.3)',borderRadius:8,padding:'9px 12px',color:'#EDE9E2',fontFamily:'inherit',fontSize:13,outline:'none'}}/>
-              <div style={{fontSize:11,color:'#E9B84A',marginTop:5,display:'flex',alignItems:'center',gap:4}}>
+                style={{width:'100%',background:'#1A1A1A',border:'1px solid rgba(245,195,98,.25)',borderRadius:12,padding:'11px 14px',color:'#EDEDED',fontFamily:'Inter,sans-serif',fontSize:14,outline:'none'}}/>
+              <div style={{fontSize:12,color:'#F5C362',marginTop:6,display:'flex',alignItems:'center',gap:5,fontFamily:'Inter,sans-serif'}}>
                 🎁 Add your birthday to get special birthday discounts!
-                <span style={{color:'rgba(237,233,226,.35)'}}>· Cannot be changed once saved</span>
+                <span style={{color:'#555'}}>· Cannot be changed once saved</span>
               </div>
             </div>
           ) : (
-            <div style={{background:'#161D28',borderRadius:8,padding:'9px 12px',border:'1px solid rgba(255,255,255,.05)',display:'flex',alignItems:'center',gap:8}}>
-              <span style={{fontSize:13,color:'rgba(237,233,226,.25)',fontStyle:'italic'}}>Not set</span>
-              <span style={{fontSize:11,color:'#E9B84A'}}>🎂 Add to get birthday discounts!</span>
+            <div style={{background:'#1A1A1A',borderRadius:12,padding:'11px 14px',border:'1px solid rgba(255,255,255,.06)',display:'flex',alignItems:'center',gap:8}}>
+              <span style={{fontSize:14,color:'#555',fontStyle:'italic',fontFamily:'Inter,sans-serif'}}>Not set</span>
+              <span style={{fontSize:12,color:'#F5C362',fontFamily:'Inter,sans-serif'}}>🎂 Add to get birthday discounts!</span>
             </div>
           )}
         </div>
 
         {editing && (
           <button disabled={saving} onClick={save}
-            style={{width:'100%',padding:11,borderRadius:10,background:'linear-gradient(135deg,#b87a20,#E9B84A)',color:'#07090E',border:'none',fontFamily:'inherit',fontSize:13,fontWeight:700,cursor:saving?'not-allowed':'pointer',opacity:saving?.7:1}}>
+            style={{width:'100%',padding:13,borderRadius:14,background:'linear-gradient(135deg,#d89e34,#F5C362)',color:'#0A0A0A',border:'none',fontFamily:'Inter,sans-serif',fontSize:14,fontWeight:700,cursor:saving?'not-allowed':'pointer',opacity:saving?.7:1,boxShadow:'0 4px 16px rgba(245,195,98,0.3)',transition:'all .2s'}}>
             {saving ? 'Saving...' : saved ? '✓ Saved!' : 'Save Changes'}
           </button>
         )}
         {saved && !editing && (
-          <div style={{textAlign:'center',fontSize:12,color:'#3DD68C',marginTop:8}}>✓ Profile updated!</div>
+          <div style={{textAlign:'center',fontSize:13,color:'#3DD68C',marginTop:10,fontFamily:'Inter,sans-serif'}}>✓ Profile updated!</div>
         )}
       </div>
 
       {/* ── Coupons ── */}
-      <div style={{fontWeight:800,fontSize:14,marginBottom:10,display:'flex',alignItems:'center',gap:8}}>
-        🎟️ My Rewards
-        <span style={{fontSize:12,fontWeight:400,color:'rgba(237,233,226,.4)'}}>({coupons.length})</span>
+      <div style={{fontWeight:600,fontSize:16,marginBottom:12,display:'flex',alignItems:'center',gap:8,fontFamily:"'Inter',sans-serif"}}>
+        My Rewards
+        <span style={{fontSize:13,fontWeight:400,color:'#888',fontFamily:'Inter,sans-serif'}}>({coupons.length})</span>
       </div>
       {coupons.length === 0 ? (
-        <div style={{background:'#0C1018',border:'1px solid rgba(255,255,255,.05)',borderRadius:16,padding:'30px 20px',textAlign:'center'}}>
-          <div style={{fontSize:36,marginBottom:10}}>🎟️</div>
-          <div style={{fontSize:13,color:'rgba(237,233,226,.4)',lineHeight:1.7}}>
+        <div style={{background:'#0A0A0A',border:'1px solid rgba(255,255,255,.1)',borderRadius:0,padding:'36px 24px',textAlign:'center'}}>
+          <div style={{fontSize:14,color:'#888',lineHeight:1.7,fontFamily:'Inter,sans-serif'}}>
             Scan a QR code at any brand, write a Google review, and earn your first reward!
           </div>
         </div>
       ) : (
         coupons.map(c => (
-          <div key={c.id} style={{background:'#0C1018',border:'1px solid rgba(255,255,255,.05)',borderRadius:14,padding:14,marginBottom:8}}>
-            <div style={{display:'flex',gap:10,alignItems:'center',marginBottom:10}}>
-              <span style={{fontSize:20}}>{c.emoji||'🏪'}</span>
+          <div key={c.id} style={{background:'#0A0A0A',border:'1px solid rgba(255,255,255,.1)',borderRadius:0,padding:16,marginBottom:8}}>
+            <div style={{display:'flex',gap:12,alignItems:'center',marginBottom:12}}>
+              <span style={{fontSize:18}}>{c.emoji||'🏪'}</span>
               <div style={{flex:1}}>
-                <div style={{fontWeight:700,fontSize:13}}>{c.brand_name}</div>
-                <div style={{fontSize:11,color:'rgba(237,233,226,.4)'}}>via verified review</div>
+                <div style={{fontWeight:500,fontSize:14,fontFamily:'Inter,sans-serif'}}>{c.brand_name}</div>
+                <div style={{fontSize:12,color:'#888',fontFamily:'Inter,sans-serif',marginTop:1}}>via verified review</div>
               </div>
               <span style={{
-                fontSize:10,fontWeight:700,padding:'2px 9px',borderRadius:100,
-                background:c.status==='active'?'rgba(61,214,140,.09)':c.status==='redeemed'?'rgba(255,255,255,.06)':'rgba(240,119,119,.09)',
-                color:c.status==='active'?'#3DD68C':c.status==='redeemed'?'rgba(237,233,226,.4)':'#F07777',
-                border:`1px solid ${c.status==='active'?'rgba(61,214,140,.2)':c.status==='redeemed'?'rgba(255,255,255,.08)':'rgba(240,119,119,.2)'}`,
+                fontSize:11,fontWeight:500,padding:'3px 10px',borderRadius:0,fontFamily:'Inter,sans-serif',
+                background:c.status==='active'?'rgba(61,214,140,.06)':c.status==='redeemed'?'rgba(255,255,255,.03)':'rgba(240,119,119,.06)',
+                color:c.status==='active'?'#3DD68C':c.status==='redeemed'?'#666':'#F07777',
+                border:`1px solid ${c.status==='active'?'rgba(61,214,140,.15)':c.status==='redeemed'?'rgba(255,255,255,.06)':'rgba(240,119,119,.15)'}`,
               }}>
-                {c.status==='active'?'● Active':c.status==='redeemed'?'Used':'Expired'}
+                {c.status==='active'?'Active':c.status==='redeemed'?'Used':'Expired'}
               </span>
             </div>
-            <div style={{background:'rgba(233,184,74,.06)',border:'1px dashed rgba(233,184,74,.2)',borderRadius:10,padding:'10px 12px',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+            <div style={{background:'#111',border:'1px solid rgba(255,255,255,.08)',borderRadius:0,padding:'12px 16px',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
               <div>
-                <div style={{fontFamily:"'Fraunces',serif",fontSize:20,fontWeight:900,color:'#E9B84A',lineHeight:1}}>{c.discount}</div>
-                <div style={{fontSize:11,color:'rgba(237,233,226,.3)',marginTop:2}}>Min ₹{c.min_order}</div>
+                <div style={{fontFamily:"'Inter',sans-serif",fontSize:22,fontWeight:600,color:'#EDEDED',lineHeight:1}}>{c.discount}</div>
+                <div style={{fontSize:12,color:'#666',marginTop:3,fontFamily:'Inter,sans-serif'}}>Min ₹{c.min_order}</div>
               </div>
               <div style={{textAlign:'right'}}>
-                <div style={{fontFamily:'monospace',fontSize:14,fontWeight:700,letterSpacing:'.08em',color:c.status==='active'?'#E9B84A':'rgba(237,233,226,.35)'}}>{c.code}</div>
+                <div style={{fontFamily:'monospace',fontSize:15,fontWeight:700,letterSpacing:'.08em',color:c.status==='active'?'#EDEDED':'#555'}}>{c.code}</div>
                 {c.status==='active' && (
                   <button onClick={()=>navigator.clipboard?.writeText(c.code)}
-                    style={{marginTop:4,background:'none',border:'1px solid rgba(233,184,74,.2)',borderRadius:6,padding:'2px 10px',color:'#E9B84A',fontSize:10,cursor:'pointer',fontFamily:'inherit',fontWeight:700}}>
+                    style={{marginTop:5,background:'none',border:'1px solid rgba(255,255,255,.15)',borderRadius:0,padding:'3px 12px',color:'#EDEDED',fontSize:11,cursor:'pointer',fontFamily:'Inter,sans-serif',fontWeight:500,transition:'all .2s'}}>
                     Copy
                   </button>
                 )}
               </div>
             </div>
-            <div style={{fontSize:11,color:'rgba(237,233,226,.25)',marginTop:6}}>
+            <div style={{fontSize:12,color:'#555',marginTop:8,fontFamily:'Inter,sans-serif'}}>
               Expires: {new Date(c.expires_at).toLocaleDateString('en-IN')}
             </div>
           </div>
@@ -390,25 +381,25 @@ function ProfilePage({ token, onLogout }) {
       {/* ── My Feedback ── */}
       {profile.feedback?.length > 0 && (
         <>
-          <div style={{fontWeight:800,fontSize:14,marginBottom:10,marginTop:18}}>💬 My Feedback</div>
+          <div style={{fontWeight:600,fontSize:16,marginBottom:12,marginTop:20,fontFamily:"'Inter',sans-serif"}}>My Feedback</div>
           {profile.feedback.map(f => (
-            <div key={f.id} style={{background:'#0C1018',border:'1px solid rgba(255,255,255,.05)',borderRadius:12,padding:12,marginBottom:8}}>
-              <div style={{display:'flex',justifyContent:'space-between',marginBottom:4}}>
-                <span style={{color:'#FBBC04'}}>{'★'.repeat(f.stars)}{'☆'.repeat(5-f.stars)}</span>
-                <span style={{fontSize:11,color:'rgba(237,233,226,.3)'}}>{new Date(f.created_at).toLocaleDateString('en-IN')}</span>
+            <div key={f.id} style={{background:'#0A0A0A',border:'1px solid rgba(255,255,255,.1)',borderRadius:0,padding:14,marginBottom:8}}>
+              <div style={{display:'flex',justifyContent:'space-between',marginBottom:6}}>
+                <span style={{color:'#FBBC04',fontSize:14}}>{'★'.repeat(f.stars)}{'☆'.repeat(5-f.stars)}</span>
+                <span style={{fontSize:12,color:'#555',fontFamily:'Inter,sans-serif'}}>{new Date(f.created_at).toLocaleDateString('en-IN')}</span>
               </div>
               {f.chips?.length > 0 && (
-                <div style={{fontSize:11,color:'rgba(237,233,226,.5)',marginBottom:4}}>{f.chips.join(' · ')}</div>
+                <div style={{fontSize:12,color:'#888',marginBottom:5,fontFamily:'Inter,sans-serif'}}>{f.chips.join(' · ')}</div>
               )}
-              {f.message && <div style={{fontSize:12,color:'rgba(237,233,226,.6)',lineHeight:1.6}}>{f.message}</div>}
+              {f.message && <div style={{fontSize:13,color:'#A1A1AA',lineHeight:1.7,fontFamily:'Inter,sans-serif'}}>{f.message}</div>}
             </div>
           ))}
         </>
       )}
 
       <button onClick={onLogout}
-        style={{width:'100%',marginTop:16,padding:'10px',background:'none',border:'1px solid rgba(240,119,119,.2)',borderRadius:10,color:'#F07777',fontSize:12,cursor:'pointer',fontFamily:'inherit',fontWeight:600}}>
-        ↩ Logout
+        style={{width:'100%',marginTop:20,padding:'12px',background:'transparent',border:'1px solid rgba(240,119,119,.2)',borderRadius:0,color:'#F07777',fontSize:13,cursor:'pointer',fontFamily:'Inter,sans-serif',fontWeight:500,transition:'all .2s'}}>
+        Logout
       </button>
     </div>
   )
@@ -512,45 +503,62 @@ export default function DiscoveryApp() {
   )
 
   const S = `
-    @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
     *{margin:0;padding:0;box-sizing:border-box}
-    :root{--gold:#E9B84A;--green:#3DD68C;--red:#F07777;--text:#EDE9E2;--muted:rgba(237,233,226,.38);--muted2:rgba(237,233,226,.62);}
-    body{background:#07090E;color:var(--text);font-family:'Bricolage Grotesque',sans-serif;}
-    @keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-    @keyframes sp{to{transform:rotate(360deg)}}
-    @keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
-    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(233,184,74,.3)}50%{box-shadow:0 0 0 8px rgba(233,184,74,0)}}
-    .fade{animation:fi .3s ease both}
-    .page{min-height:100vh;background:#07090E;padding-bottom:80px}
-    .top{padding:10px 16px;background:rgba(12,16,24,.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;gap:10px}
-    .srch{flex:1;display:flex;align-items:center;gap:8px;background:#161D28;border:1px solid rgba(255,255,255,.06);border-radius:100px;padding:8px 14px}
-    .srch input{background:none;border:none;outline:none;color:var(--text);font-family:'Bricolage Grotesque',sans-serif;font-size:13px;width:100%}
-    .srch input::placeholder{color:var(--muted)}
-    .cont{padding:14px 14px 0}
-    .sec-hd{font-size:13px;font-weight:800;margin-bottom:10px;margin-top:18px;display:flex;align-items:center;gap:6px;letter-spacing:.01em}
-    .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-    .bcard{background:#0C1018;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:14px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
-    .bcard:hover{border-color:rgba(233,184,74,.3);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.5)}
-    .bnav{position:fixed;bottom:0;left:0;right:0;background:rgba(12,16,24,.97);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.06);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
-    .nbtn{flex:1;padding:11px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;border:none;background:none;font-family:'Bricolage Grotesque',sans-serif;position:relative;transition:background .15s}
-    .nbtn.on::after{content:'';position:absolute;top:0;left:25%;right:25%;height:2px;background:var(--gold);border-radius:0 0 4px 4px}
-    .nic{font-size:20px;line-height:1.1}
-    .nlbl{font-size:9px;font-weight:700;color:var(--muted2);text-transform:uppercase;letter-spacing:.04em;transition:color .15s}
-    .nbtn.on .nlbl{color:var(--gold)}
-    .goldbtn{width:100%;padding:13px;border-radius:12px;background:linear-gradient(135deg,#b87a20,#E9B84A);color:#07090E;border:none;font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s}
-    .goldbtn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(233,184,74,.3)}
-    .pbg{background:rgba(255,255,255,.06);border-radius:100px;height:5px;overflow:hidden}
-    .pbar{height:100%;background:linear-gradient(90deg,#b87a20,#E9B84A);border-radius:100px;transition:width .1s linear}
-    .ad-card{background:#0C1018;border:1px solid rgba(255,255,255,.06);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .2s}
-    .ad-card:hover{border-color:rgba(233,184,74,.25);transform:translateY(-1px)}
-    .ad-card.done{opacity:.55;cursor:default;pointer-events:none}
+    :root{--gold:#E9B84A;--green:#3DD68C;--red:#F07777;--text:#EDEDED;--muted:#888;--muted2:#A1A1AA;}
+    body{background:#050505;color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;}
+    @keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    @keyframes pop{0%{transform:scale(.98);opacity:0}100%{transform:scale(1);opacity:1}}
+    .fade{animation:fi .4s ease-out both}
+    .page{min-height:100vh;background:#050505;padding-bottom:90px}
+
+    /* ── Sticky navbar ── */
+    .top{padding:0 40px;background:rgba(5,5,5,0.4);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:none;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;gap:32px;height:64px;}
+
+    /* ── Search bar ── */
+    .srch{flex:1;display:flex;align-items:center;gap:8px;background:transparent;border:1px solid rgba(255,255,255,.1);border-radius:0;padding:10px 16px;transition:border-color .2s}
+    .srch:focus-within{border-color:rgba(255,255,255,.3)}
+    .srch input{background:none;border:none;outline:none;color:var(--text);font-family:'Inter',sans-serif;font-size:14px;width:100%}
+    .srch input::placeholder{color:#666}
+    .hero-search::placeholder{color:rgba(255,255,255,0.6)}
+    .hcard:hover{transform:translateY(-4px);border-color:rgba(255,255,255,0.1) !important;}
+
+    .cont{padding:0 40px;max-width:1280px;margin:0 auto}
+    .sec-hd{font-family:'Inter',sans-serif;font-size:16px;font-weight:600;margin-bottom:16px;margin-top:32px;display:flex;align-items:center;gap:8px;letter-spacing:-0.01em;color:#fff}
+
+    /* ── Brand cards grid ── */
+    .grid2{display:grid;grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));gap:1px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.06);}
+    .bcard{background:#050505;padding:24px;cursor:pointer;transition:background .2s ease-out;}
+    .bcard:hover{background:#0F0F0F;}
+    .bcard:active{background:#111;}
+
+    /* ── Bottom nav (removed for desktop layout) ── */
+    @media (max-width: 768px) {
+      .page { padding-bottom:90px; }
+      .hero-grid { grid-template-columns:1fr !important; }
+      .metrics-grid { grid-template-columns:1fr 1fr !important; }
+      .cont { padding:0 16px; }
+    }
+
+    /* ── CTA button ── */
+    .goldbtn{width:100%;padding:14px;border-radius:0;background:var(--text);color:#050505;border:none;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s ease-out;}
+    .goldbtn:hover{background:#FFF;}
+    .goldbtn:active{transform:scale(0.98)}
+
+    /* ── Progress bar ── */
+    .pbg{background:rgba(255,255,255,.1);border-radius:0;height:4px;overflow:hidden}
+    .pbar{height:100%;background:var(--text);border-radius:0;transition:width .1s linear}
+
+    /* ── Ad cards ── */
+    .ad-card{background:#0A0A0A;border:1px solid rgba(255,255,255,.1);border-radius:0;overflow:hidden;cursor:pointer;transition:all .2s ease-out;}
+    .ad-card:hover{border-color:rgba(255,255,255,.3);background:#111;}
+    .ad-card.done{opacity:.5;cursor:default;pointer-events:none}
   `
 
   if (loading) return (
     <><style>{S}</style>
-    <div className="page" style={{display:'flex',alignItems:'center',justifyContent:'center',height:'100vh',flexDirection:'column',gap:12,color:'rgba(237,233,226,.4)'}}>
-      <div style={{fontSize:40,animation:'pulse 2s infinite'}}>⭐</div>
-      <div style={{fontSize:13}}>Loading ReviewRise...</div>
+    <div className="page" style={{display:'flex',alignItems:'center',justifyContent:'center',height:'100vh',flexDirection:'column',gap:16,color:'#888'}}>
+      <div style={{fontSize:24, fontWeight:500}}>Loading ReviewRise...</div>
     </div></>
   )
 
@@ -559,97 +567,276 @@ export default function DiscoveryApp() {
 
       {/* ── TOP BAR ── */}
       <div className="top">
-        <div style={{display:'flex',alignItems:'center',gap:8,flexShrink:0}}>
-          <div style={{width:30,height:30,borderRadius:9,background:'linear-gradient(135deg,#b87a20,#E9B84A)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:14}}>⭐</div>
-          <span style={{fontSize:14,fontWeight:800}}>ReviewRise</span>
+        <div style={{display:'flex',alignItems:'center',gap:10,flexShrink:0}}>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E9B84A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span style={{fontSize:22,fontWeight:700,fontFamily:"'Playfair Display',serif",letterSpacing:'-0.02em',color:'#fff'}}>ReviewRise</span>
         </div>
-        <div className="srch">
-          <span style={{color:'var(--muted)',fontSize:13}}>🔍</span>
-          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search restaurants..."/>
-          {search && <span onClick={()=>setSearch('')} style={{color:'var(--muted)',cursor:'pointer',fontSize:14}}>✕</span>}
-        </div>
-        {user ? (
-          <div onClick={()=>setPage('profile')} style={{width:34,height:34,borderRadius:'50%',background:'linear-gradient(135deg,#4285F4,#34A853)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:14,fontWeight:800,color:'white',flexShrink:0,cursor:'pointer',border:'2px solid rgba(233,184,74,.4)',boxShadow:'0 0 0 3px rgba(233,184,74,.1)'}}>
-            {user.name?.[0]}
+        {page !== 'home' ? (
+          <div className="srch" style={{borderRadius:'50px', background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.1)', padding:'8px 16px', maxWidth: 300}}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search restaurants..." style={{color:'#fff'}} className="hero-search"/>
+            {search && <span onClick={()=>setSearch('')} style={{color:'rgba(255,255,255,0.5)',cursor:'pointer',fontSize:15,padding:'2px 4px',transition:'color .2s'}}>✕</span>}
           </div>
-        ) : (
-          <button onClick={()=>window.location.href='/review'}
-            style={{background:'rgba(233,184,74,.1)',border:'1px solid rgba(233,184,74,.25)',borderRadius:100,padding:'5px 12px',color:'var(--gold)',fontSize:11,fontWeight:700,cursor:'pointer',fontFamily:'inherit',flexShrink:0,whiteSpace:'nowrap'}}>
-            Scan QR
-          </button>
-        )}
+        ) : <div style={{flex:1}} />}
+        <div style={{display:'flex',alignItems:'center',gap:24}}>
+          {/* Top Navigation Links */}
+          <div style={{display:'flex',gap:20,alignItems:'center'}}>
+            <span onClick={()=>setPage('home')} style={{cursor:'pointer',fontSize:14,fontWeight:500,color:page==='home'?'#fff':'#888',fontFamily:'Inter,sans-serif',transition:'color .2s'}}>Home</span>
+            <span onClick={()=>setPage('profile')} style={{cursor:'pointer',fontSize:14,fontWeight:500,color:page==='profile'?'#fff':'#888',fontFamily:'Inter,sans-serif',transition:'color .2s'}}>Rewards &amp; Profile</span>
+          </div>
+
+          <div style={{width:'1px',height:'16px',background:'rgba(255,255,255,0.1)'}} />
+
+          {user ? (
+            <div onClick={()=>setPage('profile')} style={{width:36,height:36,background:'#333',display:'flex',alignItems:'center',justifyContent:'center',fontSize:15,fontWeight:600,color:'white',flexShrink:0,cursor:'pointer',border:'1px solid rgba(255,255,255,0.2)'}}>
+              {user.name?.[0]}
+            </div>
+          ) : (
+            <button onClick={()=>window.location.href='/review'}
+              style={{background:'transparent',border:'1px solid rgba(255,255,255,.2)',borderRadius:0,padding:'10px 18px',color:'#FFF',fontSize:13,fontWeight:500,cursor:'pointer',fontFamily:'Inter,sans-serif',flexShrink:0,whiteSpace:'nowrap',transition:'all .2s'}}>
+              Scan QR
+            </button>
+          )}
+        </div>
       </div>
 
       {/* ══ HOME ════════════════════════════════════════════════ */}
       {page==='home' && (
-        <div className="cont fade">
+        <div className="fade">
 
-          {/* HERO if no banners */}
-          {banners.length === 0 && (
-            <div style={{background:'linear-gradient(135deg,rgba(233,184,74,.07),rgba(233,184,74,.02))',border:'1px solid rgba(233,184,74,.1)',borderRadius:20,padding:20,marginBottom:18,textAlign:'center'}}>
-              <div style={{fontFamily:"'Fraunces',serif",fontSize:22,fontWeight:900,lineHeight:1.2,marginBottom:6}}>
-                Scan · Review · <span style={{color:'var(--gold)'}}>Earn Rewards</span>
+          {/* ── HERO ── */}
+          <div style={{
+            position: 'relative',
+            minHeight: '75vh',
+            padding: '120px 20px 100px 20px',
+            borderBottom: 'none',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'center',
+            textAlign: 'center',
+            background: 'url(/hero_bg.png) center/cover no-repeat',
+          }}>
+            <div style={{position: 'absolute', top:0, left:0, right:0, bottom:0, background: 'linear-gradient(180deg, rgba(5,5,5,0.6) 0%, rgba(5,5,5,0.95) 100%)', zIndex: 1}} />
+            
+            <div style={{position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%'}}>
+              <h1 style={{
+                fontFamily:"'Playfair Display', serif",
+                fontSize:'clamp(48px, 8vw, 84px)',
+                fontWeight:600,lineHeight:1.1,
+                letterSpacing:'-0.02em',color:'#fff',
+                marginBottom:20,
+                maxWidth:900,
+                textShadow: '0 4px 32px rgba(0,0,0,0.6)'
+              }}>
+                Discover local restaurants.<br/>
+                <span style={{color:'rgba(255,255,255,0.8)', fontStyle:'italic'}}>Review &amp; earn rewards.</span>
+              </h1>
+              <p style={{
+                fontSize:18,color:'#E0E0E0',lineHeight:1.6,
+                fontFamily:'Inter,sans-serif',marginBottom:40,maxWidth:500,
+                textShadow: '0 2px 12px rgba(0,0,0,0.5)', fontWeight: 500
+              }}>
+                Find your next favorite spot, write a genuine Google review, and get a discount immediately.
+              </p>
+
+              {/* PREMIUM SEARCH BAR */}
+              <div style={{
+                display:'flex',alignItems:'center',gap:16,
+                background:'rgba(255, 255, 255, 0.08)',
+                backdropFilter: 'blur(16px)',
+                WebkitBackdropFilter: 'blur(16px)',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
+                borderRadius: '50px',
+                padding:'16px 32px',
+                width:'100%',maxWidth:680,
+                marginBottom:32,
+                boxShadow: '0 8px 32px rgba(0,0,0,0.4)',
+                transition: 'all 0.3s ease'
+              }}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="text"
+                  className="hero-search"
+                  placeholder="Search restaurants, cafes, cuisines..."
+                  value={search}
+                  onChange={(e)=>setSearch(e.target.value)}
+                  style={{
+                    background:'transparent',border:'none',outline:'none',
+                    color:'#fff',fontSize:18,fontWeight:400,width:'100%',fontFamily:'Inter,sans-serif'
+                  }}
+                />
+                {search && <span onClick={()=>setSearch('')} style={{color:'rgba(255,255,255,0.6)',cursor:'pointer',fontSize:18,padding:'2px 4px',transition:'color .2s'}}>✕</span>}
               </div>
-              <div style={{fontSize:13,color:'var(--muted)',lineHeight:1.7,marginBottom:14}}>
-                Give genuine Google reviews at local restaurants and earn instant discount rewards.
+
+              {/* CATEGORY CHIPS */}
+              <div style={{display:'flex',flexWrap:'wrap',gap:12,justifyContent:'center'}}>
+                {['All', 'Café', 'Fast Food', 'Indian', 'Bakery'].map(cat => {
+                  const isActive = search.toLowerCase() === cat.toLowerCase() || (cat==='All' && !search);
+                  return (
+                    <button key={cat}
+                      onClick={() => setSearch(cat==='All' ? '' : cat)}
+                      style={{
+                        background: isActive ? '#E9B84A' : 'rgba(255,255,255,0.06)',
+                        color: isActive ? '#000' : '#EDEDED',
+                        border: isActive ? '1px solid #E9B84A' : '1px solid rgba(255,255,255,0.1)',
+                        backdropFilter: 'blur(8px)',
+                        WebkitBackdropFilter: 'blur(8px)',
+                        borderRadius:'50px',
+                        padding:'10px 28px',
+                        fontSize:15,
+                        fontWeight:500,
+                        cursor:'pointer',
+                        fontFamily:'Inter,sans-serif',
+                        transition:'all .3s ease'
+                      }}>
+                      {cat}
+                    </button>
+                  )
+                })}
               </div>
-              <button className="goldbtn" style={{maxWidth:200,margin:'0 auto'}} onClick={()=>setPage('brands')}>
-                Explore Brands →
-              </button>
+            </div>
+          </div>
+
+          {/* ── HOW IT WORKS ── */}
+          <div style={{padding:'100px 20px', borderBottom:'1px solid rgba(255,255,255,0.08)', background: '#050505'}}>
+            <div className="cont" style={{padding:'0'}}>
+              <div style={{textAlign:'center', marginBottom:56}}>
+                <div style={{fontSize:12,fontWeight:700,color:'#888',fontFamily:'Inter,sans-serif',textTransform:'uppercase',letterSpacing:'0.06em',marginBottom:12}}>Simple Process</div>
+                <h2 style={{fontFamily:"'Playfair Display', serif",fontSize:40,fontWeight:600,color:'#fff',letterSpacing:'-0.02em'}}>How ReviewRise Works</h2>
+              </div>
+              <div style={{maxWidth:1100, margin:'0 auto', display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(280px, 1fr))', gap:64}}>
+                {[
+                  { num: '01', title: 'Visit & Scan', desc: 'Find a partner restaurant from our directory and scan their ReviewRise QR code at your table.' },
+                  { num: '02', title: 'Leave a Review', desc: 'Share your genuine dining experience on Google with a few quick taps.' },
+                  { num: '03', title: 'Earn Rewards', desc: 'Unlock an instant discount code or free item to use right away or save for later.' }
+                ].map((step, i) => (
+                  <div key={i} style={{paddingTop: '32px', borderTop: '1px solid rgba(255,255,255,0.15)', display:'flex', flexDirection:'column', alignItems:'flex-start', textAlign:'left'}}>
+                    <div style={{fontFamily:"'Playfair Display', serif", fontSize: 56, fontWeight: 400, color: '#E9B84A', marginBottom: 20, lineHeight: 1}}>{step.num}</div>
+                    <h3 style={{fontFamily:"'Playfair Display', serif",fontSize:24,fontWeight:600,color:'#fff',marginBottom:12,letterSpacing:'-0.01em'}}>{step.title}</h3>
+                    <p style={{fontFamily:"'Inter',sans-serif",fontSize:15,color:'#A1A1AA',lineHeight:1.7, fontWeight: 400}}>{step.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="cont">
+            {/* ── BANNER CAROUSEL ── */}
+          {banners.length > 0 && (
+            <div style={{borderBottom:'1px solid rgba(255,255,255,0.08)',paddingBottom:32,marginBottom:0}}>
+              <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'28px 0 20px'}}>
+                <div style={{fontSize:12,fontWeight:600,color:'#555',fontFamily:'Inter,sans-serif',textTransform:'uppercase',letterSpacing:'0.06em'}}>Featured Offers</div>
+              </div>
+              <BannerCarousel banners={banners} brands={brands} onBrandClick={goToBrand}/>
             </div>
           )}
 
-          {/* BANNER CAROUSEL */}
-          {banners.length > 0 && (
-            <>
-              <div className="sec-hd">🔥 Featured Offers</div>
-              <BannerCarousel banners={banners} brands={brands} onBrandClick={goToBrand}/>
-            </>
-          )}
-
-          {/* BRANDS GRID */}
-          <div className="sec-hd">
-            🏪 {search ? `"${search}"` : 'All Restaurants'}
-            <span style={{fontSize:12,fontWeight:400,color:'var(--muted)'}}>({filtered.length})</span>
-          </div>
-          <div className="grid2">
-            {filtered.map(b => (
-              <div key={b.id} className="bcard" onClick={()=>goToBrand(b)}>
-                <div style={{fontSize:30,marginBottom:8}}>{b.emoji}</div>
-                <div style={{fontWeight:700,fontSize:13,marginBottom:2,lineHeight:1.3}}>{b.name}</div>
-                <div style={{fontSize:11,color:'var(--muted)',marginBottom:6}}>{b.category}</div>
-                {b.google_rating > 0 && (
-                  <div style={{fontSize:12,color:'var(--gold)',fontWeight:600,marginBottom:6}}>★ {b.google_rating} · {b.total_reviews} reviews</div>
-                )}
-                <div style={{display:'inline-flex',alignItems:'center',gap:4,fontSize:11,background:'rgba(233,184,74,.1)',border:'1px solid rgba(233,184,74,.2)',borderRadius:100,padding:'3px 10px',color:'var(--gold)',fontWeight:600}}>
-                  🎁 {b.reward_offer}
+          {/* ── BRANDS GRID ── */}
+          <div style={{paddingTop:32}}>
+            <div style={{
+              display:'flex',alignItems:'center',justifyContent:'space-between',
+              marginBottom:20,paddingBottom:16,borderBottom:'1px solid rgba(255,255,255,0.06)',
+            }}>
+              <div>
+                <div style={{fontSize:12,fontWeight:700,color:'#E9B84A',fontFamily:'Inter,sans-serif',textTransform:'uppercase',letterSpacing:'0.1em',marginBottom:8}}>
+                  {search ? `Results for "${search}"` : 'Partner Restaurants'}
+                </div>
+                <div style={{fontFamily:"'Playfair Display', serif",fontSize:36,fontWeight:600,color:'#fff',letterSpacing:'-0.01em',lineHeight:1.1}}>
+                  {filtered.length} {filtered.length === 1 ? 'brand' : 'brands'} available
                 </div>
               </div>
-            ))}
-            {filtered.length === 0 && (
-              <div style={{gridColumn:'span 2',padding:40,textAlign:'center',color:'var(--muted)'}}>
-                {search ? `No restaurants found for "${search}"` : 'No brands yet. Check back soon!'}
-              </div>
-            )}
+              {search && (
+                <button onClick={()=>setSearch('')}
+                  style={{background:'transparent',border:'1px solid rgba(255,255,255,.12)',padding:'8px 16px',color:'#888',fontSize:13,cursor:'pointer',fontFamily:'Inter,sans-serif',transition:'all .2s'}}>
+                  Clear
+                </button>
+              )}
+            </div>
+
+            <div className="grid2">
+              {filtered.map(b => (
+                <div key={b.id} className="bcard" onClick={()=>goToBrand(b)}>
+                  {/* Top row: emoji + rating */}
+                  <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:16}}>
+                    <div style={{fontSize:24}}>{b.emoji}</div>
+                    {b.google_rating > 0 && (
+                      <div style={{fontSize:12,color:'#FBBC04',fontWeight:600,fontFamily:'Inter,sans-serif',display:'flex',alignItems:'center',gap:4}}>
+                        ★ {b.google_rating}
+                      </div>
+                    )}
+                  </div>
+                  {/* Name + category */}
+                  <div style={{fontWeight:500,fontSize:15,marginBottom:4,fontFamily:'Inter,sans-serif',color:'#fff',lineHeight:1.3}}>{b.name}</div>
+                  <div style={{fontSize:12,color:'#555',marginBottom:16,fontFamily:'Inter,sans-serif'}}>{b.category}</div>
+                  {/* Reward */}
+                  <div style={{
+                    display:'flex',alignItems:'center',justifyContent:'space-between',
+                    paddingTop:14,borderTop:'1px solid rgba(255,255,255,0.06)',
+                  }}>
+                    <div style={{fontSize:13,color:'#fff',fontWeight:500,fontFamily:'Inter,sans-serif'}}>{b.reward_offer}</div>
+                    <div style={{fontSize:11,color:'#555',fontFamily:'Inter,sans-serif'}}>earn reward →</div>
+                  </div>
+                </div>
+              ))}
+              {filtered.length === 0 && (
+                <div style={{gridColumn:'1 / -1',padding:'80px 24px',textAlign:'center', border:'1px dashed rgba(255,255,255,0.1)', marginTop: 16}}>
+                  <div style={{fontFamily:"'Playfair Display', serif",fontSize:24,color:'#fff',marginBottom:8}}>
+                    {search ? `No results for "${search}"` : 'No restaurants currently available.'}
+                  </div>
+                  <div style={{fontFamily:"'Inter',sans-serif",fontSize:15,color:'#888'}}>
+                    Please try adjusting your search filters or check back later.
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
+
+          {/* ── NEW INFO SECTION ── */}
+          <div style={{marginTop: 100, marginBottom: 40, display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(320px, 1fr))', gap: 64, alignItems:'center'}}>
+            <div style={{paddingRight: 0}}>
+              <div style={{fontSize:12,fontWeight:700,color:'#E9B84A',fontFamily:'Inter,sans-serif',textTransform:'uppercase',letterSpacing:'0.08em',marginBottom:16}}>The Experience</div>
+              <h2 style={{fontFamily:"'Playfair Display', serif",fontSize:48,fontWeight:600,color:'#fff',letterSpacing:'-0.02em',marginBottom:24, lineHeight:1.1}}>
+                Elevate your dining with every review.
+              </h2>
+              <p style={{fontFamily:"'Inter',sans-serif",fontSize:16,color:'#A1A1AA',lineHeight:1.7, fontWeight: 400, marginBottom:32}}>
+                We partner with the finest establishments in the city to bring you an exclusive catalog of culinary experiences. Discover hidden gems, share your authentic thoughts, and be instantly rewarded with exclusive perks, complimentary dishes, and immediate discounts.
+              </p>
+              <button style={{background:'transparent',color:'#E9B84A',border:'1px solid #E9B84A',borderRadius:'50px',padding:'12px 32px',fontSize:14,fontWeight:600,fontFamily:'Inter,sans-serif',cursor:'pointer',transition:'all .3s ease'}} onMouseOver={(e)=>{e.currentTarget.style.background='#E9B84A';e.currentTarget.style.color='#000'}} onMouseOut={(e)=>{e.currentTarget.style.background='transparent';e.currentTarget.style.color='#E9B84A'}} onClick={()=>window.location.href='/review'}>
+                View All Partners
+              </button>
+            </div>
+            <div>
+              <img src="/dining_experience.png" alt="Elegant dining experience" style={{width:'100%', display: 'block', borderRadius: 0, boxShadow: '0 24px 64px rgba(0,0,0,0.6)', filter: 'brightness(0.85)', border: '1px solid rgba(255,255,255,0.08)'}} />
+            </div>
+          </div>
+
 
           {/* ADS — Brand-grouped Watch & Earn */}
           {Object.keys(adsByBrand).length > 0 && (
-            <div style={{marginTop:22,marginBottom:12}}>
+            <div style={{marginTop:24,marginBottom:14}}>
               <div className="sec-hd">📺 Watch Ads &amp; Earn Rewards</div>
-              <div style={{fontSize:12,color:'var(--muted)',marginBottom:12,lineHeight:1.7}}>
+              <div style={{fontSize:13,color:'#888',marginBottom:14,lineHeight:1.7,fontFamily:'Inter,sans-serif'}}>
                 Watch all ads for a brand to earn that brand's reward coupon — saved to your rewards!
               </div>
 
               {/* Earned reward popups */}
               {adRewards.map(r => (
-                <div key={r.code} style={{background:'rgba(61,214,140,.07)',border:'2px dashed rgba(61,214,140,.3)',borderRadius:14,padding:14,textAlign:'center',marginBottom:10,animation:'pop .5s both'}}>
-                  <div style={{fontSize:22,marginBottom:4}}>🎉</div>
-                  <div style={{fontWeight:800,fontSize:14,marginBottom:2}}>Reward Earned from {r.brand_emoji} {r.brand_name}!</div>
-                  <div style={{fontFamily:'monospace',fontSize:18,fontWeight:700,color:'var(--gold)',letterSpacing:'.1em',marginBottom:2}}>{r.code}</div>
-                  <div style={{fontSize:12,color:'var(--muted)',marginBottom:8}}>{r.discount} · saved to your rewards</div>
+                <div key={r.code} style={{background:'rgba(61,214,140,.05)',border:'2px dashed rgba(61,214,140,.2)',borderRadius:18,padding:18,textAlign:'center',marginBottom:12,animation:'pop .4s cubic-bezier(0.16,1,0.3,1) both',boxShadow:'0 8px 32px rgba(61,214,140,0.08)'}}>
+                  <div style={{fontSize:24,marginBottom:6}}>🎉</div>
+                  <div style={{fontWeight:700,fontSize:16,marginBottom:4,fontFamily:"'Outfit',sans-serif"}}>Reward Earned from {r.brand_emoji} {r.brand_name}!</div>
+                  <div style={{fontFamily:'monospace',fontSize:20,fontWeight:700,color:'#F5C362',letterSpacing:'.1em',marginBottom:4}}>{r.code}</div>
+                  <div style={{fontSize:13,color:'#888',marginBottom:10,fontFamily:'Inter,sans-serif'}}>{r.discount} · saved to your rewards</div>
                   <button onClick={()=>{navigator.clipboard?.writeText(r.code);dismissReward(r.code)}}
-                    style={{background:'rgba(61,214,140,.15)',border:'1px solid rgba(61,214,140,.3)',borderRadius:8,padding:'5px 14px',color:'#3DD68C',fontSize:11,cursor:'pointer',fontFamily:'inherit',fontWeight:700}}>
+                    style={{background:'rgba(61,214,140,.1)',border:'1px solid rgba(61,214,140,.2)',borderRadius:10,padding:'7px 18px',color:'#3DD68C',fontSize:12,cursor:'pointer',fontFamily:'Inter,sans-serif',fontWeight:700,transition:'all .2s'}}>
                     Copy &amp; Dismiss
                   </button>
                 </div>
@@ -660,30 +847,30 @@ export default function DiscoveryApp() {
                 const groupWatched = group.ads.filter(a => watchedSet.has(a.id)).length
                 const allDone = groupWatched >= group.ads.length
                 return (
-                  <div key={group.brand_id} style={{background:'#0C1018',border:`1px solid ${allDone?'rgba(61,214,140,.2)':'rgba(255,255,255,.06)'}`,borderRadius:18,padding:14,marginBottom:10}}>
+                  <div key={group.brand_id} style={{background:'#0A0A0A',border:`1px solid ${allDone?'rgba(61,214,140,.15)':'rgba(255,255,255,.1)'}`,borderRadius:0,padding:18,marginBottom:12,transition:'all .3s'}}>
                     {/* Brand header */}
-                    <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:10}}>
-                      <span style={{fontSize:24}}>{group.brand_emoji}</span>
+                    <div style={{display:'flex',alignItems:'center',gap:12,marginBottom:12}}>
+                      <span style={{fontSize:28}}>{group.brand_emoji}</span>
                       <div style={{flex:1}}>
-                        <div style={{fontWeight:800,fontSize:13}}>{group.brand_name}</div>
-                        <div style={{fontSize:11,color:'var(--muted)'}}>Watch all {group.ads.length} ad{group.ads.length>1?'s':''} → earn reward coupon</div>
+                        <div style={{fontWeight:600,fontSize:14,fontFamily:'Inter,sans-serif',color:'#fff'}}>{group.brand_name}</div>
+                        <div style={{fontSize:12,color:'#888',fontFamily:'Inter,sans-serif',marginTop:1}}>Watch all {group.ads.length} ad{group.ads.length>1?'s':''} → earn reward coupon</div>
                       </div>
                       {allDone
-                        ? <span style={{fontSize:11,fontWeight:700,color:'#3DD68C',background:'rgba(61,214,140,.1)',border:'1px solid rgba(61,214,140,.2)',borderRadius:100,padding:'3px 10px'}}>✓ Done!</span>
-                        : <span style={{fontSize:11,color:'var(--muted)'}}>{groupWatched}/{group.ads.length}</span>
+                        ? <span style={{fontSize:12,fontWeight:500,color:'#3DD68C',background:'rgba(61,214,140,.06)',border:'1px solid rgba(61,214,140,.15)',borderRadius:0,padding:'4px 10px',fontFamily:'Inter,sans-serif'}}>Done</span>
+                        : <span style={{fontSize:12,color:'#888',fontFamily:'Inter,sans-serif',fontWeight:500}}>{groupWatched}/{group.ads.length}</span>
                       }
                     </div>
 
                     {/* Progress dots */}
-                    <div style={{display:'flex',gap:4,marginBottom:12}}>
+                    <div style={{display:'flex',gap:4,marginBottom:14}}>
                       {group.ads.map((_,i) => (
-                        <div key={i} style={{flex:1,height:3,borderRadius:100,background:i<groupWatched?'var(--gold)':'rgba(255,255,255,.07)',transition:'background .4s'}}/>
+                        <div key={i} style={{flex:1,height:2,background:i<groupWatched?'#EDEDED':'rgba(255,255,255,.1)',transition:'background .3s ease-out'}}/>
                       ))}
                     </div>
 
                     {/* Active watcher (for this brand) */}
                     {watching && watching.brand_id === group.brand_id ? (
-                      <div style={{background:'#161D28',borderRadius:12,overflow:'hidden',marginBottom:8}}>
+                      <div style={{background:'#111',borderRadius:0,overflow:'hidden',marginBottom:8,border:'1px solid rgba(255,255,255,.1)'}}>
                         {watching.video_url && ytId(watching.video_url) ? (
                           <div style={{aspectRatio:'16/9'}}>
                             <iframe width="100%" height="100%" style={{border:'none',display:'block'}}
@@ -692,24 +879,24 @@ export default function DiscoveryApp() {
                               allowFullScreen title={watching.title}/>
                           </div>
                         ) : watching.image_url ? (
-                          <img src={watching.image_url} alt="" style={{width:'100%',height:100,objectFit:'cover',display:'block'}}/>
+                          <img src={watching.image_url} alt="" style={{width:'100%',height:110,objectFit:'cover',display:'block'}}/>
                         ) : (
-                          <div style={{height:60,display:'flex',alignItems:'center',justifyContent:'center',fontSize:36}}>{watching.brand_emoji}</div>
+                          <div style={{height:70,display:'flex',alignItems:'center',justifyContent:'center',fontSize:40,background:'linear-gradient(135deg,#1A1A1A,#222)'}}>{watching.brand_emoji}</div>
                         )}
-                        <div style={{padding:'10px 12px',textAlign:'center'}}>
-                          <div style={{fontWeight:700,fontSize:13,marginBottom:4}}>{watching.title}</div>
+                        <div style={{padding:'12px 16px',textAlign:'center'}}>
+                          <div style={{fontWeight:600,fontSize:14,marginBottom:6,fontFamily:'Inter,sans-serif'}}>{watching.title}</div>
                           {!watching.video_url && (
                             <>
-                              <div className="pbg" style={{marginBottom:4}}><div className="pbar" style={{width:`${watchPct}%`}}/></div>
-                              <div style={{fontSize:11,color:'var(--muted)'}}>{watchPct < 100 ? `Watching... ${Math.round(watchPct)}%` : '✓ Done!'}</div>
+                              <div className="pbg" style={{marginBottom:5}}><div className="pbar" style={{width:`${watchPct}%`}}/></div>
+                              <div style={{fontSize:12,color:'#888',fontFamily:'Inter,sans-serif'}}>{watchPct < 100 ? `Watching... ${Math.round(watchPct)}%` : '✓ Done!'}</div>
                             </>
                           )}
-                          {watching.video_url && <div style={{fontSize:11,color:'var(--gold)'}}>Watch the full video above ↑</div>}
+                          {watching.video_url && <div style={{fontSize:12,color:'#F5C362',fontFamily:'Inter,sans-serif'}}>Watch the full video above ↑</div>}
                         </div>
                       </div>
                     ) : (
                       /* Ad cards for this brand */
-                      <div style={{display:'grid',gridTemplateColumns:`repeat(${Math.min(group.ads.length,3)},1fr)`,gap:6}}>
+                      <div style={{display:'grid',gridTemplateColumns:`repeat(${Math.min(group.ads.length,3)},1fr)`,gap:8}}>
                         {group.ads.map(a => {
                           const done = watchedSet.has(a.id)
                           const vid = !!a.video_url
@@ -719,19 +906,19 @@ export default function DiscoveryApp() {
                               style={{opacity: watching && watching.brand_id===group.brand_id && !done ? .5 : 1}}
                               onClick={()=>!done && !watching && watchAd(a)}>
                               {(thumb || a.image_url)
-                                ? <div style={{height:64,background:`url(${thumb||a.image_url}) center/cover`,position:'relative',backgroundSize:'cover'}}>
-                                    {!done && <div style={{position:'absolute',inset:0,background:'rgba(0,0,0,.25)',display:'flex',alignItems:'center',justifyContent:'center'}}>
-                                      <div style={{width:24,height:24,borderRadius:'50%',background:'rgba(0,0,0,.7)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:10,color:'white'}}>▶</div>
+                                ? <div style={{height:70,background:`url(${thumb||a.image_url}) center/cover`,position:'relative',backgroundSize:'cover'}}>
+                                    {!done && <div style={{position:'absolute',inset:0,background:'rgba(0,0,0,.3)',display:'flex',alignItems:'center',justifyContent:'center'}}>
+                                      <div style={{width:28,height:28,background:'rgba(0,0,0,.6)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:11,color:'white',border:'1px solid rgba(255,255,255,.15)'}}>▶</div>
                                     </div>}
-                                    {vid && !done && <div style={{position:'absolute',top:3,right:3,background:'#FF0000',borderRadius:3,padding:'1px 4px',fontSize:8,fontWeight:700,color:'white'}}>YT</div>}
+                                    {vid && !done && <div style={{position:'absolute',top:4,right:4,background:'#FF0000',padding:'1px 5px',fontSize:9,fontWeight:700,color:'white'}}>YT</div>}
                                   </div>
-                                : <div style={{height:50,background:'linear-gradient(135deg,#161D28,#1e2836)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:22}}>{a.brand_emoji}</div>
+                                : <div style={{height:56,background:'#222',display:'flex',alignItems:'center',justifyContent:'center',fontSize:24}}>{a.brand_emoji}</div>
                               }
-                              <div style={{padding:'6px 8px'}}>
-                                <div style={{fontWeight:700,fontSize:10,marginBottom:2,lineHeight:1.3}}>{a.title}</div>
+                              <div style={{padding:'8px 10px'}}>
+                                <div style={{fontWeight:600,fontSize:11,marginBottom:3,lineHeight:1.3,fontFamily:'Inter,sans-serif'}}>{a.title}</div>
                                 {done
-                                  ? <div style={{fontSize:9,color:'var(--green)',fontWeight:700}}>✓ Watched</div>
-                                  : <div style={{fontSize:9,color:'var(--gold)',fontWeight:700}}>{vid?'▶ Video':'▶ Watch'}</div>
+                                  ? <div style={{fontSize:10,color:'#fff',fontWeight:600,fontFamily:'Inter,sans-serif'}}>✓ Watched</div>
+                                  : <div style={{fontSize:10,color:'#fff',fontWeight:600,fontFamily:'Inter,sans-serif'}}>{vid?'▶ Video':'▶ Watch'}</div>
                                 }
                               </div>
                             </div>
@@ -742,8 +929,8 @@ export default function DiscoveryApp() {
 
                     {/* Reward hint */}
                     {!allDone && (
-                      <div style={{marginTop:10,background:'rgba(233,184,74,.05)',border:'1px solid rgba(233,184,74,.1)',borderRadius:8,padding:'7px 10px',fontSize:11,color:'rgba(237,233,226,.5)',textAlign:'center'}}>
-                        🎁 Watch all {group.ads.length} ads → earn <strong style={{color:'var(--gold)'}}>reward coupon for {group.brand_name}</strong>
+                      <div style={{marginTop:12,background:'rgba(245,195,98,.03)',border:'1px solid rgba(245,195,98,.08)',borderRadius:12,padding:'8px 12px',fontSize:12,color:'#888',textAlign:'center',fontFamily:'Inter,sans-serif'}}>
+                        🎁 Watch all {group.ads.length} ads → earn <strong style={{color:'#F5C362'}}>reward coupon for {group.brand_name}</strong>
                       </div>
                     )}
                   </div>
@@ -751,21 +938,66 @@ export default function DiscoveryApp() {
               })}
             </div>
           )}
+
+          </div>
+
+          {/* ── EDITORIAL SECTION ── */}
+          <div style={{padding:'120px 0', borderTop:'1px solid rgba(255,255,255,0.08)'}}>
+            <div className="cont">
+              <div style={{display:'flex', alignItems:'center', justifyContent:'center', marginBottom: 80}}>
+                <div style={{height:1, background:'rgba(255,255,255,0.08)', flex:1}}></div>
+                <div style={{padding:'0 24px', fontSize:12,fontWeight:700,color:'#E9B84A',fontFamily:'Inter,sans-serif',textTransform:'uppercase',letterSpacing:'0.1em'}}>Editorial Journal</div>
+                <div style={{height:1, background:'rgba(255,255,255,0.08)', flex:1}}></div>
+              </div>
+              <div style={{display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(340px, 1fr))', gap: 80, alignItems:'center'}}>
+                <div style={{position:'relative'}}>
+                  <img src="/chef_editorial.png" alt="Chef preparing dish" style={{width:'100%', display:'block', filter: 'brightness(0.85)', border:'1px solid rgba(255,255,255,0.05)'}} />
+                  <div style={{position:'absolute', bottom:-24, right:-24, background:'#050505', border:'1px solid rgba(255,255,255,0.1)', padding:'24px 32px', boxShadow:'0 16px 40px rgba(0,0,0,0.5)'}}>
+                    <div style={{fontFamily:"'Playfair Display', serif", fontSize:22, color:'#fff', marginBottom:8}}>Behind the Pass</div>
+                    <div style={{fontFamily:"'Inter',sans-serif", fontSize:12, color:'#E9B84A', textTransform:'uppercase', letterSpacing:'0.05em', fontWeight:600}}>Latest Article</div>
+                  </div>
+                </div>
+                <div>
+                  <h3 style={{fontFamily:"'Playfair Display', serif",fontSize:44,fontWeight:400,color:'#fff',lineHeight:1.1,marginBottom:24, letterSpacing:'-0.01em'}}>
+                    The untold stories behind your favorite dishes.
+                  </h3>
+                  <p style={{fontFamily:"'Inter',sans-serif",fontSize:16,color:'#A1A1AA',lineHeight:1.7, fontWeight: 300, marginBottom:40}}>
+                    Every great meal is the culmination of years of passion, technique, and artistry. In our weekly journal, we go behind the scenes with Michelin-starred chefs and local culinary heroes to explore the meticulous craft of modern dining.
+                  </p>
+                  <a href="#" style={{fontFamily:"'Inter',sans-serif",fontSize:14,color:'#fff',fontWeight:500,letterSpacing:'0.04em',textDecoration:'none', borderBottom:'1px solid #E9B84A', paddingBottom:6, transition:'color .3s ease'}} onMouseOver={e=>e.target.style.color='#E9B84A'} onMouseOut={e=>e.target.style.color='#fff'}>
+                    Read the Journal
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* ── BOTTOM CTA ── */}
+          <div style={{padding:'160px 20px', background:'#000', borderTop:'1px solid rgba(255,255,255,0.08)', textAlign:'center', position:'relative', overflow:'hidden'}}>
+            <div style={{position:'absolute', top:'-10%', left:'50%', transform:'translateX(-50%)', width: '800px', height: '800px', background: 'radial-gradient(circle, rgba(233,184,74,0.04) 0%, rgba(0,0,0,0) 60%)', pointerEvents:'none'}}></div>
+            <h2 style={{fontFamily:"'Playfair Display', serif",fontSize:56,fontWeight:400,color:'#fff',letterSpacing:'-0.02em',marginBottom:24, position:'relative', zIndex:1}}>Elevate your next meal.</h2>
+            <p style={{fontFamily:"'Inter',sans-serif",fontSize:18,color:'#A1A1AA',marginBottom:48,maxWidth:540,margin:'0 auto 48px',lineHeight:1.7, fontWeight:300, position:'relative', zIndex:1}}>
+              Join the society of diners who discover exceptional local spots and earn exclusive rewards for sharing their authentic experiences.
+            </p>
+            <button style={{position:'relative', zIndex:1, background:'#E9B84A',color:'#000',border:'none',borderRadius:'50px',padding:'18px 48px',fontSize:15,fontWeight:600,fontFamily:'Inter,sans-serif',cursor:'pointer',boxShadow:'0 8px 32px rgba(233,184,74,0.25)',transition:'all .3s ease'}} onMouseOver={(e)=>{e.currentTarget.style.transform='translateY(-3px)';e.currentTarget.style.boxShadow='0 16px 48px rgba(233,184,74,0.4)'}} onMouseOut={(e)=>{e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.boxShadow='0 8px 32px rgba(233,184,74,0.25)'}} onClick={()=>window.location.href='/review'}>
+              Join ReviewRise Today
+            </button>
+          </div>
         </div>
       )}
 
       {/* ══ BRANDS ══════════════════════════════════════════════ */}
       {page==='brands' && (
         <div className="cont fade">
-          <div className="sec-hd">🏪 All Restaurants <span style={{fontWeight:400,color:'var(--muted)',fontSize:12}}>({brands.length})</span></div>
+          <div className="sec-hd">🏪 All Restaurants <span style={{fontWeight:400,color:'#666',fontSize:13,fontFamily:'Inter,sans-serif'}}>({brands.length})</span></div>
           <div className="grid2">
             {brands.map(b => (
               <div key={b.id} className="bcard" onClick={()=>goToBrand(b)}>
-                <div style={{fontSize:30,marginBottom:8}}>{b.emoji}</div>
-                <div style={{fontWeight:700,fontSize:13,marginBottom:2}}>{b.name}</div>
-                <div style={{fontSize:11,color:'var(--muted)',marginBottom:6}}>{b.category}</div>
-                {b.google_rating > 0 && <div style={{fontSize:12,color:'var(--gold)',fontWeight:600,marginBottom:6}}>★ {b.google_rating}</div>}
-                <div style={{display:'inline-flex',alignItems:'center',gap:4,fontSize:11,background:'rgba(233,184,74,.1)',border:'1px solid rgba(233,184,74,.2)',borderRadius:100,padding:'3px 10px',color:'var(--gold)',fontWeight:600}}>
+                <div style={{fontSize:34,marginBottom:10}}>{b.emoji}</div>
+                <div style={{fontWeight:600,fontSize:14,marginBottom:3,fontFamily:'Inter,sans-serif',color:'#fff'}}>{b.name}</div>
+                <div style={{fontSize:12,color:'#888',marginBottom:8,fontFamily:'Inter,sans-serif'}}>{b.category}</div>
+                {b.google_rating > 0 && <div style={{fontSize:13,color:'#F5C362',fontWeight:600,marginBottom:8,fontFamily:'Inter,sans-serif'}}>★ {b.google_rating}</div>}
+                <div style={{display:'inline-flex',alignItems:'center',gap:5,fontSize:12,background:'rgba(245,195,98,.06)',border:'1px solid rgba(245,195,98,.12)',borderRadius:12,padding:'5px 12px',color:'#F5C362',fontWeight:600,fontFamily:'Inter,sans-serif'}}>
                   🎁 {b.reward_offer}
                 </div>
               </div>
@@ -778,38 +1010,37 @@ export default function DiscoveryApp() {
       {page==='brand' && selected && (
         <div className="cont fade">
           <button onClick={()=>{setPage('home');setSelected(null)}}
-            style={{background:'none',border:'1px solid rgba(255,255,255,.08)',borderRadius:8,padding:'6px 14px',color:'var(--muted2)',fontSize:12,cursor:'pointer',fontFamily:'inherit',marginBottom:16,marginTop:4}}>
+            style={{background:'transparent',border:'1px solid rgba(255,255,255,.15)',borderRadius:0,padding:'10px 18px',color:'#A1A1AA',fontSize:13,cursor:'pointer',fontFamily:'Inter,sans-serif',marginBottom:24,marginTop:4,fontWeight:500,transition:'all .2s',display:'inline-flex',alignItems:'center',gap:6}}>
             ← Back
           </button>
-          <div style={{textAlign:'center',marginBottom:20}}>
-            <div style={{fontSize:56,marginBottom:10}}>{selected.emoji}</div>
-            <div style={{fontFamily:"'Fraunces',serif",fontSize:22,fontWeight:900,marginBottom:5}}>{selected.name}</div>
-            <div style={{fontSize:13,color:'var(--muted)',marginBottom:10}}>
+          <div style={{marginBottom:24}}>
+            <div style={{fontSize:48,marginBottom:12}}>{selected.emoji}</div>
+            <div style={{fontFamily:"'Inter',sans-serif",fontSize:28,fontWeight:600,marginBottom:6,color:'#fff',letterSpacing:'-0.02em'}}>{selected.name}</div>
+            <div style={{fontSize:14,color:'#888',marginBottom:12,fontFamily:'Inter,sans-serif'}}>
               {selected.category}{selected.location ? ` · ${selected.location}` : ''}
             </div>
-            <div style={{display:'inline-flex',gap:8,flexWrap:'wrap',justifyContent:'center'}}>
+            <div style={{display:'inline-flex',gap:8,flexWrap:'wrap'}}>
               {selected.google_rating > 0 && (
-                <span style={{fontSize:11,fontWeight:700,padding:'3px 10px',borderRadius:100,background:'rgba(233,184,74,.1)',border:'1px solid rgba(233,184,74,.2)',color:'var(--gold)'}}>★ {selected.google_rating}</span>
+                <span style={{fontSize:12,fontWeight:500,padding:'4px 12px',borderRadius:0,background:'rgba(255,255,255,.04)',border:'1px solid rgba(255,255,255,.12)',color:'#EDEDED',fontFamily:'Inter,sans-serif'}}>★ {selected.google_rating}</span>
               )}
               {selected.total_reviews > 0 && (
-                <span style={{fontSize:11,fontWeight:700,padding:'3px 10px',borderRadius:100,background:'rgba(61,214,140,.09)',border:'1px solid rgba(61,214,140,.2)',color:'var(--green)'}}>✓ {selected.total_reviews} verified</span>
+                <span style={{fontSize:12,fontWeight:500,padding:'4px 12px',borderRadius:0,background:'rgba(61,214,140,.06)',border:'1px solid rgba(61,214,140,.12)',color:'#3DD68C',fontFamily:'Inter,sans-serif'}}>{selected.total_reviews} verified</span>
               )}
             </div>
           </div>
-          <div style={{background:'#0C1018',border:'1px solid rgba(233,184,74,.15)',borderRadius:18,padding:20,textAlign:'center',marginBottom:14}}>
-            <div style={{fontSize:32,marginBottom:8}}>🎁</div>
-            <div style={{fontFamily:"'Fraunces',serif",fontSize:32,fontWeight:900,color:'var(--gold)',marginBottom:4}}>{selected.reward_offer}</div>
-            <div style={{fontSize:13,color:'var(--muted)',marginBottom:16}}>Min ₹{selected.reward_min_order} · Valid {selected.coupon_validity_days} days</div>
-            <div style={{fontSize:13,color:'rgba(237,233,226,.5)',lineHeight:1.7,marginBottom:16}}>
+          <div style={{background:'#0A0A0A',border:'1px solid rgba(255,255,255,.1)',borderRadius:0,padding:24,textAlign:'center',marginBottom:16}}>
+            <div style={{fontFamily:"'Inter',sans-serif",fontSize:40,fontWeight:600,color:'#EDEDED',marginBottom:6,letterSpacing:'-0.02em'}}>{selected.reward_offer}</div>
+            <div style={{fontSize:14,color:'#888',marginBottom:16,fontFamily:'Inter,sans-serif'}}>Min ₹{selected.reward_min_order} · Valid {selected.coupon_validity_days} days</div>
+            <div style={{fontSize:14,color:'#A1A1AA',lineHeight:1.7,marginBottom:20,maxWidth:340,margin:'0 auto 20px',fontFamily:'Inter,sans-serif'}}>
               Visit the restaurant, scan the QR code, write a genuine Google review, and earn your reward instantly.
             </div>
             {selected.location && (
-              <div style={{background:'rgba(255,255,255,.04)',borderRadius:10,padding:'8px 14px',fontSize:12,color:'var(--muted)',marginBottom:14}}>
-                📍 {selected.location}
+              <div style={{background:'rgba(255,255,255,.03)',borderRadius:0,padding:'10px 16px',fontSize:13,color:'#888',marginBottom:16,fontFamily:'Inter,sans-serif',border:'1px solid rgba(255,255,255,.06)'}}>
+                {selected.location}
               </div>
             )}
             <button className="goldbtn" onClick={()=>window.location.href=`/review?brand=${selected.id}`}>
-              🗺 Scan QR / Leave a Review &amp; Earn →
+              Scan QR · Leave a Review &amp; Earn
             </button>
           </div>
         </div>
@@ -821,39 +1052,72 @@ export default function DiscoveryApp() {
           {token ? (
             <ProfilePage token={token} onLogout={()=>{ logout(); setPage('home') }}/>
           ) : (
-            <div style={{textAlign:'center',padding:'60px 20px'}}>
-              <div style={{fontSize:48,marginBottom:14}}>👤</div>
-              <div style={{fontFamily:"'Fraunces',serif",fontSize:20,fontWeight:900,marginBottom:8}}>Your Profile</div>
-              <div style={{color:'var(--muted)',fontSize:13,marginBottom:24,lineHeight:1.7}}>
-                Sign in by scanning a QR code at any brand to see your rewards and profile.
+            <div style={{textAlign:'center',padding:'140px 24px'}}>
+              <div style={{width:80,height:80,borderRadius:'50%',background:'rgba(233,184,74,0.05)',display:'flex',alignItems:'center',justifyContent:'center',margin:'0 auto 24px',border:'1px solid rgba(233,184,74,0.15)',boxShadow:'0 0 40px rgba(233,184,74,0.05)'}}>
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#E9B84A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
               </div>
-              <button className="goldbtn" style={{maxWidth:220,margin:'0 auto'}} onClick={()=>window.location.href='/review'}>
-                Scan QR to Sign In →
+              <h2 style={{fontFamily:"'Playfair Display', serif",fontSize:48,fontWeight:400,color:'#fff',letterSpacing:'-0.02em',marginBottom:16}}>Unlock Your Profile</h2>
+              <p style={{fontFamily:"'Inter',sans-serif",fontSize:16,color:'#A1A1AA',marginBottom:40,maxWidth:420,margin:'0 auto 40px',lineHeight:1.7, fontWeight:300}}>
+                Sign in by scanning a QR code at any partner restaurant to track your visits, manage reviews, and access your exclusive rewards.
+              </p>
+              <button style={{background:'#E9B84A',color:'#000',border:'none',borderRadius:'50px',padding:'16px 40px',fontSize:15,fontWeight:600,fontFamily:'Inter,sans-serif',cursor:'pointer',boxShadow:'0 8px 32px rgba(233,184,74,0.25)',transition:'all .3s ease'}} onMouseOver={(e)=>{e.currentTarget.style.transform='translateY(-3px)';e.currentTarget.style.boxShadow='0 12px 40px rgba(233,184,74,0.35)'}} onMouseOut={(e)=>{e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.boxShadow='0 8px 32px rgba(233,184,74,0.25)'}} onClick={()=>window.location.href='/review'}>
+                Scan QR to Sign In
               </button>
             </div>
           )}
         </div>
       )}
 
-      {/* ── BOTTOM NAV ── */}
-      <div className="bnav">
-        {[
-          { id:'home',    icon:'🏠', lbl:'Home' },
-          { id:'brands',  icon:'🏪', lbl:'Brands' },
-          { id:'profile', icon:'👤', lbl:'Profile' },
-        ].map(n => (
-          <button key={n.id} className={`nbtn ${page===n.id?'on':''}`} onClick={()=>setPage(n.id)}>
-            <span className="nic">{n.icon}</span>
-            <span className="nlbl">{n.lbl}</span>
-          </button>
-        ))}
-      </div>
-      {/* Privacy policy link — required by Google OAuth verification */}
-      <div style={{textAlign:'center',padding:'6px 0 80px',fontSize:10,color:'rgba(237,233,226,.18)'}}>
-        <a href="/privacy" style={{color:'rgba(237,233,226,.25)',textDecoration:'none'}}>Privacy Policy</a>
-        {' · '}SoftCraft Solutions
-      </div>
+      {/* ── PROPER FOOTER ── */}
+      <footer style={{background:'#020202', borderTop:'1px solid rgba(255,255,255,0.05)', padding:'80px 40px 40px', marginTop:0}}>
+        <div className="cont" style={{display:'flex', flexWrap:'wrap', justifyContent:'space-between', gap:48, padding:0}}>
+          {/* Brand & Description */}
+          <div style={{maxWidth: 320}}>
+            <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:20}}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E9B84A" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span style={{fontSize:20,fontWeight:700,fontFamily:"'Playfair Display',serif",letterSpacing:'-0.02em',color:'#fff'}}>ReviewRise</span>
+            </div>
+            <p style={{fontFamily:"'Inter',sans-serif",fontSize:14,color:'#888',lineHeight:1.7, fontWeight: 400}}>
+              A premium dining community connecting culinary enthusiasts with exclusive rewards for sharing their authentic dining experiences.
+            </p>
+          </div>
+
+          {/* Links */}
+          <div style={{display:'flex', gap:80}}>
+            <div>
+              <div style={{fontFamily:"'Playfair Display',serif",fontSize:16,color:'#fff',marginBottom:20}}>Explore</div>
+              <div style={{display:'flex', flexDirection:'column', gap:12}}>
+                <a href="#" style={{fontFamily:"'Inter',sans-serif",fontSize:14,color:'#888',textDecoration:'none',transition:'color .2s'}} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>Partner Restaurants</a>
+                <a href="#" style={{fontFamily:"'Inter',sans-serif",fontSize:14,color:'#888',textDecoration:'none',transition:'color .2s'}} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>Editorial Journal</a>
+                <a href="#" style={{fontFamily:"'Inter',sans-serif",fontSize:14,color:'#888',textDecoration:'none',transition:'color .2s'}} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>Member Rewards</a>
+              </div>
+            </div>
+            <div>
+              <div style={{fontFamily:"'Playfair Display',serif",fontSize:16,color:'#fff',marginBottom:20}}>Legal</div>
+              <div style={{display:'flex', flexDirection:'column', gap:12}}>
+                <a href="/privacy" style={{fontFamily:"'Inter',sans-serif",fontSize:14,color:'#888',textDecoration:'none',transition:'color .2s'}} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>Privacy Policy</a>
+                <a href="#" style={{fontFamily:"'Inter',sans-serif",fontSize:14,color:'#888',textDecoration:'none',transition:'color .2s'}} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>Terms of Service</a>
+                <a href="#" style={{fontFamily:"'Inter',sans-serif",fontSize:14,color:'#888',textDecoration:'none',transition:'color .2s'}} onMouseOver={e=>e.target.style.color='#fff'} onMouseOut={e=>e.target.style.color='#888'}>Contact Us</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="cont" style={{marginTop:64, paddingTop:24, borderTop:'1px solid rgba(255,255,255,0.05)', display:'flex', justifyContent:'space-between', alignItems:'center', paddingLeft:0, paddingRight:0}}>
+          <div style={{fontFamily:"'Inter',sans-serif",fontSize:12,color:'#555'}}>
+            © {new Date().getFullYear()} SoftCraft Solutions. All rights reserved.
+          </div>
+          <div style={{fontFamily:"'Inter',sans-serif",fontSize:12,color:'#555'}}>
+            Designed for culinary excellence.
+          </div>
+        </div>
+      </footer>
     </div></>
   )
 }
-

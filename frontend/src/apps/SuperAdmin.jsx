@@ -6,8 +6,12 @@ const BASE = import.meta.env.VITE_API_URL || 'https://reviewrise-production-2347
 
 function Modal({ onClose, children, maxWidth=480 }) {
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-box" style={{maxWidth}} onClick={e=>e.stopPropagation()}>
+    <div className="modal-overlay" onClick={onClose} style={{
+      position:'fixed',top:0,left:0,right:0,bottom:0,
+      background:'rgba(0,0,0,0.7)',backdropFilter:'blur(12px)',
+      display:'flex',alignItems:'center',justifyContent:'center',zIndex:99999,padding:20
+    }}>
+      <div className="modal-box" style={{maxWidth,background:'rgba(17,17,17,0.9)',border:'1px solid rgba(255,255,255,0.08)',borderRadius:24,padding:32,boxShadow:'0 32px 80px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.05)',animation:'pop 0.3s cubic-bezier(0.16,1,0.3,1) both'}} onClick={e=>e.stopPropagation()}>
         {children}
       </div>
     </div>
@@ -25,7 +29,7 @@ export default function SuperAdmin({ user, onLogout }) {
   const [stats,      setStats]    = useState(null)
   const [loading,    setLoading]  = useState(true)
   const [err,        setErr]      = useState('')
-  const [modal,      setModal]    = useState(null)   // 'brand'|'ad'|'banner'|'edit'|'editAd'|'editBanner'
+  const [modal,      setModal]    = useState(null)
   const [editBrand,  setEditBrand]= useState(null)
   const [editAd,     setEditAd]   = useState(null)
   const [editBanner, setEditBanner]= useState(null)
@@ -50,16 +54,15 @@ export default function SuperAdmin({ user, onLogout }) {
     setLoading(false)
   }
 
-
   useEffect(() => { load() }, [])
 
   const TABS = [
-    {id:'brands',    icon:'🏪', label:'Brands'},
-    {id:'overview',  icon:'📊', label:'Overview'},
-    {id:'customers', icon:'👥', label:'Customers'},
+    {id:'brands',    icon:'🏪', label:'Brand Management'},
+    {id:'overview',  icon:'📊', label:'Platform Overview'},
+    {id:'customers', icon:'👥', label:'Global Customers'},
     {id:'ads',       icon:'📺', label:'Ads & Banners'},
-    {id:'reviews',   icon:'⭐', label:'Reviews'},
-    {id:'feedback',  icon:'💬', label:'Feedback'},
+    {id:'reviews',   icon:'⭐', label:'All Reviews'},
+    {id:'feedback',  icon:'💬', label:'All Feedback'},
     {id:'qr',        icon:'📲', label:'QR Generator'},
   ]
 
@@ -96,93 +99,105 @@ export default function SuperAdmin({ user, onLogout }) {
   }
 
   if (loading) return (
-    <div style={{display:'flex',alignItems:'center',justifyContent:'center',height:'100vh',flexDirection:'column',gap:12,color:'var(--muted)'}}>
-      <div style={{fontSize:36}}>⭐</div>Loading...
+    <div style={{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',height:'100vh',color:'#888',background:'#0A0A0A'}}>
+      <div style={{width:32,height:32,borderRadius:'50%',border:'3px solid rgba(245,195,98,.2)',borderTopColor:'#F5C362',animation:'spin 1s linear infinite',marginBottom:16}}/>
+      <div style={{fontFamily:"'Inter',sans-serif",fontSize:14,fontWeight:500}}>Loading Super Admin...</div>
     </div>
   )
 
   return (
     <div className="dash-layout fade" style={{position:'relative'}}>
       <Sidebar
-        logo={{title:'ReviewRise',sub:'Super Admin'}}
-        profile={{avatar:'🔐',name:user?.name||'SoftCraft Admin',role:'Platform Administrator'}}
+        logo={{title:'ReviewRise',sub:'SUPER ADMIN'}}
+        profile={{avatar:'🔐',name:user?.name||'System Admin',role:'Platform Administrator'}}
         nav={TABS.map(t=>({...t,active:tab===t.id,onClick:()=>setTab(t.id)}))}
         footer="SoftCraft Solutions"
         onLogout={onLogout}
       />
 
-      <div className="main-area">
-        <div className="topbar">
+      <div className="main-area" style={{position:'relative'}}>
+        {/* Background ambient glow */}
+        <div style={{position:'absolute',top:'-10%',left:'-10%',width:'800px',height:'800px',borderRadius:'50%',background:'radial-gradient(circle,rgba(61,214,140,.03),transparent 70%)',pointerEvents:'none'}}/>
+        
+        <div className="topbar" style={{background:'rgba(10,10,10,0.75)',backdropFilter:'blur(20px)',borderBottom:'1px solid rgba(255,255,255,0.06)'}}>
           <div className="topbar-l">
-            <div className="t1">{{brands:'Brand Management',overview:'Platform Overview',customers:'Customers',ads:'Ads & Banners',qr:'QR Generator'}[tab]}</div>
-            <div className="t2">SoftCraft Solutions · {brands.length} brand{brands.length!==1?'s':''}</div>
+            <div className="t1" style={{color:'#fff'}}>{TABS.find(t=>t.id===tab)?.label}</div>
+            <div className="t2" style={{fontFamily:"'Inter',sans-serif"}}>SoftCraft Solutions · {brands.length} active brand{brands.length!==1?'s':''}</div>
           </div>
-          <div className="topbar-r">
+          <div className="topbar-r" style={{display:'flex',alignItems:'center',gap:12}}>
             {tab==='brands' && <>
-              <button className="btn danger" onClick={()=>setConfirm('RESET_ALL')} style={{marginRight:8}}>🗑 Clear All</button>
+              <button className="btn danger" onClick={()=>setConfirm('RESET_ALL')} style={{background:'rgba(240,119,119,0.08)',borderColor:'rgba(240,119,119,0.2)'}}>🗑 Clear DB</button>
               <button className="btn primary" onClick={()=>setModal('brand')}>+ Add Brand</button>
             </>}
             {tab==='ads' && <>
-              <button className="btn primary" onClick={()=>setModal('ad')}>+ New Ad</button>
-              <button className="btn" style={{marginLeft:6}} onClick={()=>setModal('banner')}>+ Banner</button>
+              <button className="btn" style={{background:'rgba(255,255,255,0.05)',borderColor:'rgba(255,255,255,0.1)',color:'#fff'}} onClick={()=>setModal('banner')}>+ Add Banner</button>
+              <button className="btn primary" onClick={()=>setModal('ad')}>+ Add Ad</button>
             </>}
           </div>
         </div>
 
-        <div className="content-area">
-          {err && <div style={{background:'var(--redbg)',borderRadius:10,padding:'10px 14px',fontSize:12,color:'var(--red)',marginBottom:16,display:'flex',gap:10,alignItems:'center'}}>
-            ⚠ {err} <button className="btn sm" onClick={load}>Retry</button>
+        <div className="content-area" style={{position:'relative',zIndex:1}}>
+          {err && <div style={{background:'rgba(240,119,119,.08)',border:'1px solid rgba(240,119,119,.2)',borderRadius:12,padding:'12px 16px',fontSize:13,color:'#F07777',marginBottom:24,display:'flex',gap:12,alignItems:'center',fontFamily:"'Inter',sans-serif"}}>
+            ⚠ {err} <button className="btn sm" style={{background:'rgba(240,119,119,.15)',borderColor:'transparent',color:'#F07777'}} onClick={load}>Retry Connection</button>
           </div>}
 
           {/* BRANDS */}
           {tab==='brands' && (
             <div className="fade">
               {brands.length === 0 ? (
-                <div style={{textAlign:'center',padding:'80px 20px'}}>
-                  <div style={{fontSize:56,marginBottom:12}}>🏪</div>
-                  <div style={{fontSize:20,fontWeight:900,marginBottom:8}}>No Brands Yet</div>
-                  <div style={{color:'var(--muted)',fontSize:13,marginBottom:24,lineHeight:1.7}}>Add your first real client.</div>
-                  <button className="btn primary" style={{fontSize:14,padding:'12px 28px'}} onClick={()=>setModal('brand')}>+ Add First Brand</button>
+                <div style={{textAlign:'center',padding:'100px 20px',background:'rgba(23,23,23,0.5)',borderRadius:24,border:'1px dashed rgba(255,255,255,0.1)'}}>
+                  <div style={{fontSize:64,marginBottom:16}}>🏪</div>
+                  <div style={{fontSize:24,fontWeight:800,marginBottom:8,fontFamily:"'Outfit',sans-serif",color:'#fff'}}>No Brands Yet</div>
+                  <div style={{color:'#888',fontSize:14,marginBottom:24,fontFamily:"'Inter',sans-serif"}}>Add your first client to start collecting reviews.</div>
+                  <button className="btn primary" style={{fontSize:14,padding:'14px 32px',borderRadius:12}} onClick={()=>setModal('brand')}>+ Onboard First Brand</button>
                 </div>
               ) : (
-                <div className="table-wrap">
-                  <div className="table-head" style={{gridTemplateColumns:'2.5fr 2fr 0.8fr 1fr 0.8fr auto'}}>
-                    <span>Brand</span><span>Owner / Login</span><span>Plan</span><span>Joined</span><span>Status</span><span></span>
+                <div className="table-wrap" style={{background:'rgba(23,23,23,0.8)',backdropFilter:'blur(10px)',border:'1px solid rgba(255,255,255,0.06)',borderRadius:20}}>
+                  <div className="table-head" style={{gridTemplateColumns:'2.5fr 2fr 0.8fr 1fr 0.8fr auto',padding:'16px 24px',borderBottom:'1px solid rgba(255,255,255,0.06)',background:'rgba(0,0,0,0.2)'}}>
+                    <span>Brand</span><span>Owner / Login</span><span>Plan</span><span>Joined</span><span>Status</span><span>Actions</span>
                   </div>
-                  {brands.map(b => (
-                    <div key={b.id} className="table-row" style={{gridTemplateColumns:'2.5fr 2fr 0.8fr 1fr 0.8fr auto'}}>
-                      <span style={{display:'flex',alignItems:'center',gap:10}}>
-                        <span style={{fontSize:22}}>{b.emoji}</span>
-                        <span>
-                          <div style={{fontWeight:700,fontSize:13}}>{b.name}</div>
-                          <div style={{fontSize:11,color:'var(--muted)'}}>{b.category} · {b.location}</div>
-                          {b.google_place_id && <div style={{fontSize:10,color:'var(--green)',fontFamily:'monospace',marginTop:2}}>📍 Place ID set</div>}
+                  <div style={{display:'flex',flexDirection:'column'}}>
+                    {brands.map((b,i) => (
+                      <div key={b.id} className="table-row" style={{gridTemplateColumns:'2.5fr 2fr 0.8fr 1fr 0.8fr auto',padding:'16px 24px',borderBottom:i===brands.length-1?'none':'1px solid rgba(255,255,255,0.04)'}}>
+                        <span style={{display:'flex',alignItems:'center',gap:14}}>
+                          <span style={{width:44,height:44,borderRadius:12,background:'linear-gradient(135deg,#333,#222)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:24,boxShadow:'0 4px 12px rgba(0,0,0,0.2)',border:'1px solid rgba(255,255,255,0.08)'}}>{b.emoji}</span>
+                          <span>
+                            <div style={{fontWeight:600,fontSize:14,color:'#fff',fontFamily:"'Inter',sans-serif"}}>{b.name}</div>
+                            <div style={{fontSize:12,color:'#888',marginTop:2,fontFamily:"'Inter',sans-serif"}}>{b.category} · {b.location}</div>
+                            {b.google_place_id && <div style={{fontSize:10,color:'#3DD68C',fontFamily:'monospace',marginTop:4,background:'rgba(61,214,140,0.1)',display:'inline-block',padding:'2px 8px',borderRadius:4}}>📍 Place ID set</div>}
+                          </span>
                         </span>
-                      </span>
-                      <span>
-                        <div style={{fontSize:12,fontWeight:600}}>{b.owner_name}</div>
-                        <div style={{fontSize:11,color:'var(--gold)',fontFamily:'monospace'}}>{b.owner_email}</div>
-                      </span>
-                      <span><span className={`badge ${b.plan==='Pro'?'gold':'blue'}`}>{b.plan}</span></span>
-                      <span style={{fontSize:11,color:'var(--muted2)'}}>{new Date(b.joined_at).toLocaleDateString('en-IN')}</span>
-                      <span><span className={`badge ${b.active?'green':'muted'}`}>{b.active?'Active':'Off'}</span></span>
-                      <span style={{display:'flex',gap:6}}>
-                        <button className="btn sm" onClick={()=>{setEditBrand(b);setModal('edit')}}>✏️ Edit</button>
-                        <button className="btn sm" style={{background:b.gmb_connected?'rgba(61,214,140,.1)':'rgba(66,133,244,.1)',border:`1px solid ${b.gmb_connected?'rgba(61,214,140,.25)':'rgba(66,133,244,.25)'}`,color:b.gmb_connected?'var(--green)':'#6ab0ff'}}
-                          onClick={async()=>{
-                            try {
-                              const r = await api.getGMBConnectURL(b.id)
-                              window.open(r.oauth_url,'_blank')
-                            } catch(e) { alert(e.message) }
-                          }}>
-                          {b.gmb_connected ? '✓ GMB' : '🔗 GMB'}
-                        </button>
-                        <button className="btn sm danger" disabled={deleting===b.id} onClick={()=>setConfirm(b.id)}>
-                          {deleting===b.id?'...':'Remove'}
-                        </button>
-                      </span>
-                    </div>
-                  ))}
+                        <span>
+                          <div style={{fontSize:13,fontWeight:600,color:'#EDEDED',fontFamily:"'Inter',sans-serif"}}>{b.owner_name}</div>
+                          <div style={{fontSize:12,color:'#F5C362',fontFamily:'monospace',marginTop:2}}>{b.owner_email}</div>
+                        </span>
+                        <span>
+                          <span style={{padding:'4px 10px',borderRadius:100,fontSize:11,fontWeight:700,background:b.plan==='Pro'?'rgba(245,195,98,.1)':'rgba(106,163,248,.1)',color:b.plan==='Pro'?'#F5C362':'#6AA3F8',border:`1px solid ${b.plan==='Pro'?'rgba(245,195,98,.2)':'rgba(106,163,248,.2)'}`}}>{b.plan}</span>
+                        </span>
+                        <span style={{fontSize:13,color:'#888',fontFamily:"'Inter',sans-serif"}}>{new Date(b.joined_at).toLocaleDateString('en-IN')}</span>
+                        <span>
+                          <span style={{display:'inline-flex',alignItems:'center',gap:6,padding:'4px 10px',borderRadius:100,fontSize:11,fontWeight:600,background:b.active?'rgba(61,214,140,.1)':'rgba(255,255,255,.05)',color:b.active?'#3DD68C':'#888',border:`1px solid ${b.active?'rgba(61,214,140,.2)':'rgba(255,255,255,.1)'}`}}>
+                            <span style={{width:6,height:6,borderRadius:'50%',background:'currentColor'}}/>{b.active?'Active':'Inactive'}
+                          </span>
+                        </span>
+                        <span style={{display:'flex',gap:8}}>
+                          <button className="btn sm" style={{background:'rgba(255,255,255,0.05)',borderColor:'rgba(255,255,255,0.1)',color:'#fff'}} onClick={()=>{setEditBrand(b);setModal('edit')}}>✏️ Edit</button>
+                          <button className="btn sm" style={{background:b.gmb_connected?'rgba(61,214,140,.1)':'rgba(66,133,244,.1)',border:`1px solid ${b.gmb_connected?'rgba(61,214,140,.25)':'rgba(66,133,244,.25)'}`,color:b.gmb_connected?'#3DD68C':'#6ab0ff'}}
+                            onClick={async()=>{
+                              try {
+                                const r = await api.getGMBConnectURL(b.id)
+                                window.open(r.oauth_url,'_blank')
+                              } catch(e) { alert(e.message) }
+                            }}>
+                            {b.gmb_connected ? '✓ GMB' : '🔗 GMB'}
+                          </button>
+                          <button className="btn sm danger" style={{background:'transparent',borderColor:'transparent'}} disabled={deleting===b.id} onClick={()=>setConfirm(b.id)}>
+                            {deleting===b.id?'...':'🗑️'}
+                          </button>
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
@@ -193,15 +208,16 @@ export default function SuperAdmin({ user, onLogout }) {
             <div className="fade">
               <div className="stat-row" style={{gridTemplateColumns:'repeat(4,1fr)'}}>
                 {[
-                  {icon:'🏪',val:stats.brands?.active||0,lbl:'Active Brands',color:'var(--gold)'},
-                  {icon:'👥',val:stats.customers?.total||0,lbl:'Customers',color:'var(--green)'},
-                  {icon:'⭐',val:stats.reviews?.total||0,lbl:'Reviews',color:'var(--blue)'},
-                  {icon:'💰',val:'₹'+Math.round((stats.mrr||0)/1000)+'K',lbl:'MRR',color:'var(--purple)'},
+                  {icon:'🏪',val:stats.brands?.active||0,lbl:'Active Brands',color:'#F5C362'},
+                  {icon:'👥',val:stats.customers?.total||0,lbl:'Global Customers',color:'#3DD68C'},
+                  {icon:'⭐',val:stats.reviews?.total||0,lbl:'Total Reviews',color:'#6AA3F8'},
+                  {icon:'💰',val:'₹'+Math.round((stats.mrr||0)/1000)+'K',lbl:'Platform MRR',color:'#B47CFF'},
                 ].map(s=>(
-                  <div key={s.lbl} className="stat-item">
-                    <div style={{fontSize:24,marginBottom:8}}>{s.icon}</div>
-                    <div className="stat-val" style={{color:s.color}}>{s.val}</div>
-                    <div className="stat-lbl">{s.lbl}</div>
+                  <div key={s.lbl} className="stat-item" style={{background:'rgba(23,23,23,0.8)',backdropFilter:'blur(10px)',border:'1px solid rgba(255,255,255,0.06)',borderRadius:24,padding:24,boxShadow:'0 8px 32px rgba(0,0,0,0.15)'}}>
+                    <div style={{position:'absolute',top:0,left:0,right:0,height:2,background:`linear-gradient(90deg,transparent,${s.color},transparent)`,opacity:0.6}}/>
+                    <div style={{fontSize:28,marginBottom:12}}>{s.icon}</div>
+                    <div className="stat-val" style={{color:s.color,fontSize:38}}>{s.val}</div>
+                    <div className="stat-lbl" style={{fontFamily:"'Inter',sans-serif",color:'#888',fontSize:13}}>{s.lbl}</div>
                   </div>
                 ))}
               </div>
@@ -211,21 +227,24 @@ export default function SuperAdmin({ user, onLogout }) {
           {/* CUSTOMERS */}
           {tab==='customers' && (
             <div className="fade">
+              <div style={{fontWeight:700,fontSize:18,marginBottom:16,fontFamily:"'Outfit',sans-serif",color:'#fff'}}>Global Customer Directory</div>
               {customers.length===0
-                ? <div style={{textAlign:'center',padding:60,color:'var(--muted)'}}>No customers yet.</div>
-                : <div className="table-wrap">
-                    <div className="table-head" style={{gridTemplateColumns:'2fr 1fr 1fr 1fr 1fr'}}>
-                      <span>Customer</span><span>Visits</span><span>Reviews</span><span>Coupons</span><span>Last Visit</span>
+                ? <div style={{textAlign:'center',padding:60,color:'#888',fontFamily:"'Inter',sans-serif"}}>No customers across any brand yet.</div>
+                : <div className="table-wrap" style={{background:'rgba(23,23,23,0.8)',backdropFilter:'blur(10px)',border:'1px solid rgba(255,255,255,0.06)',borderRadius:20}}>
+                    <div className="table-head" style={{gridTemplateColumns:'2fr 1fr 1fr 1fr 1fr',padding:'16px 24px',borderBottom:'1px solid rgba(255,255,255,0.06)',background:'rgba(0,0,0,0.2)'}}>
+                      <span>Customer</span><span>Total Visits</span><span>Total Reviews</span><span>Coupons Earned</span><span>Last Active</span>
                     </div>
-                    {customers.map(c=>(
-                      <div key={c.id} className="table-row" style={{gridTemplateColumns:'2fr 1fr 1fr 1fr 1fr'}}>
-                        <span><div style={{fontWeight:700}}>{c.name}</div><div style={{fontSize:11,color:'var(--muted)'}}>{c.email}</div></span>
-                        <span>{c.total_visits||0}</span>
-                        <span style={{color:'var(--gold)',fontWeight:600}}>{c.total_reviews||0}</span>
-                        <span style={{color:'var(--green)',fontWeight:600}}>{c.total_coupons||0}</span>
-                        <span style={{fontSize:11,color:'var(--muted2)'}}>{c.last_visit?new Date(c.last_visit).toLocaleDateString('en-IN'):'—'}</span>
-                      </div>
-                    ))}
+                    <div style={{display:'flex',flexDirection:'column'}}>
+                      {customers.map((c,i)=>(
+                        <div key={c.id} className="table-row" style={{gridTemplateColumns:'2fr 1fr 1fr 1fr 1fr',padding:'16px 24px',borderBottom:i===customers.length-1?'none':'1px solid rgba(255,255,255,0.04)'}}>
+                          <span><div style={{fontWeight:600,color:'#fff',fontFamily:"'Inter',sans-serif"}}>{c.name}</div><div style={{fontSize:12,color:'#888',marginTop:2,fontFamily:"'Inter',sans-serif"}}>{c.email}</div></span>
+                          <span style={{fontSize:14,fontFamily:"'Inter',sans-serif"}}>{c.total_visits||0}</span>
+                          <span style={{color:'#F5C362',fontWeight:700,fontSize:14,fontFamily:"'Inter',sans-serif"}}>{c.total_reviews||0}</span>
+                          <span style={{color:'#3DD68C',fontWeight:700,fontSize:14,fontFamily:"'Inter',sans-serif"}}>{c.total_coupons||0}</span>
+                          <span style={{fontSize:13,color:'#888',fontFamily:"'Inter',sans-serif"}}>{c.last_visit?new Date(c.last_visit).toLocaleDateString('en-IN'):'—'}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
               }
             </div>
@@ -234,48 +253,61 @@ export default function SuperAdmin({ user, onLogout }) {
           {/* ADS & BANNERS */}
           {tab==='ads' && (
             <div className="fade">
-              <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:12}}>
-                <div style={{fontWeight:800,fontSize:15}}>Ad Campaigns <span style={{fontSize:12,fontWeight:400,color:'var(--muted)'}}>({ads.length}/3 max)</span></div>
+              <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:16}}>
+                <div style={{fontWeight:700,fontSize:18,fontFamily:"'Outfit',sans-serif",color:'#fff'}}>Ad Campaigns <span style={{fontSize:13,fontWeight:400,color:'#888',fontFamily:"'Inter',sans-serif",marginLeft:8}}>({ads.length}/3 slots used)</span></div>
               </div>
-              <div className="table-wrap" style={{marginBottom:20}}>
-                <div className="table-head" style={{gridTemplateColumns:'2fr 1.5fr 1fr 1fr auto'}}>
-                  <span>Title</span><span>Brand</span><span>Views</span><span>Status</span><span>Actions</span>
+              <div className="table-wrap" style={{marginBottom:32,background:'rgba(23,23,23,0.8)',backdropFilter:'blur(10px)',border:'1px solid rgba(255,255,255,0.06)',borderRadius:20}}>
+                <div className="table-head" style={{gridTemplateColumns:'2fr 1.5fr 1fr 1fr auto',padding:'16px 24px',borderBottom:'1px solid rgba(255,255,255,0.06)',background:'rgba(0,0,0,0.2)'}}>
+                  <span>Campaign Title</span><span>Target Brand</span><span>Total Views</span><span>Status</span><span>Actions</span>
                 </div>
-                {ads.map(a=>(
-                  <div key={a.id} className="table-row" style={{gridTemplateColumns:'2fr 1.5fr 1fr 1fr auto'}}>
+                {ads.map((a,i)=>(
+                  <div key={a.id} className="table-row" style={{gridTemplateColumns:'2fr 1.5fr 1fr 1fr auto',padding:'16px 24px',borderBottom:i===ads.length-1?'none':'1px solid rgba(255,255,255,0.04)'}}>
                     <span>
-                      <div style={{fontWeight:600}}>{a.title}</div>
-                      {a.image_url && <div style={{fontSize:10,color:'var(--green)'}}>● Has image</div>}
+                      <div style={{fontWeight:600,color:'#fff',fontFamily:"'Inter',sans-serif"}}>{a.title}</div>
+                      {a.image_url && <div style={{fontSize:11,color:'#3DD68C',marginTop:4,display:'inline-flex',alignItems:'center',gap:4,background:'rgba(61,214,140,0.1)',padding:'2px 8px',borderRadius:4}}>🖼️ Has media</div>}
+                      {a.video_url && <div style={{fontSize:11,color:'#F5C362',marginTop:4,display:'inline-flex',alignItems:'center',gap:4,background:'rgba(245,195,98,0.1)',padding:'2px 8px',borderRadius:4}}>▶️ Has video</div>}
                     </span>
-                    <span style={{fontSize:12}}>{a.brand_emoji} {a.brand_name}</span>
-                    <span>{a.views||0}</span>
-                    <span><span className={`badge ${a.active?'green':'muted'}`}>{a.active?'Live':'Off'}</span></span>
-                    <span style={{display:'flex',gap:4}}>
-                      <button className="btn sm" onClick={()=>{setEditAd(a);setModal('editAd')}}>Edit</button>
-                      <button className={`btn sm ${a.active?'danger':'success'}`} onClick={async()=>{await api.toggleAd(a.id);load()}}>{a.active?'Pause':'Resume'}</button>
+                    <span style={{fontSize:13,fontFamily:"'Inter',sans-serif"}}>{a.brand_emoji} {a.brand_name}</span>
+                    <span style={{fontSize:14,fontWeight:600,fontFamily:"'Inter',sans-serif"}}>{a.views||0}</span>
+                    <span>
+                      <span style={{display:'inline-flex',alignItems:'center',gap:6,padding:'4px 10px',borderRadius:100,fontSize:11,fontWeight:600,background:a.active?'rgba(61,214,140,.1)':'rgba(255,255,255,.05)',color:a.active?'#3DD68C':'#888',border:`1px solid ${a.active?'rgba(61,214,140,.2)':'rgba(255,255,255,.1)'}`}}>
+                        <span style={{width:6,height:6,borderRadius:'50%',background:'currentColor'}}/>{a.active?'Live':'Paused'}
+                      </span>
+                    </span>
+                    <span style={{display:'flex',gap:8}}>
+                      <button className="btn sm" style={{background:'rgba(255,255,255,0.05)',borderColor:'rgba(255,255,255,0.1)',color:'#fff'}} onClick={()=>{setEditAd(a);setModal('editAd')}}>Edit</button>
+                      <button className={`btn sm ${a.active?'danger':'success'}`} style={{background:a.active?'rgba(240,119,119,0.1)':'rgba(61,214,140,0.1)',borderColor:a.active?'rgba(240,119,119,0.2)':'rgba(61,214,140,0.2)',color:a.active?'#F07777':'#3DD68C'}} onClick={async()=>{await api.toggleAd(a.id);load()}}>{a.active?'Pause':'Resume'}</button>
                     </span>
                   </div>
                 ))}
-                {ads.length===0&&<div style={{padding:20,textAlign:'center',color:'var(--muted)'}}>No ads yet.</div>}
+                {ads.length===0&&<div style={{padding:40,textAlign:'center',color:'#888',fontFamily:"'Inter',sans-serif"}}>No ad campaigns active.</div>}
               </div>
-              <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:12}}>
-                <div style={{fontWeight:800,fontSize:15}}>Promo Banners <span style={{fontSize:12,fontWeight:400,color:'var(--muted)'}}>Carousel — 3 seconds each</span></div>
+
+              <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:16}}>
+                <div style={{fontWeight:700,fontSize:18,fontFamily:"'Outfit',sans-serif",color:'#fff'}}>Promotional Banners <span style={{fontSize:13,fontWeight:400,color:'#888',fontFamily:"'Inter',sans-serif",marginLeft:8}}>Hero carousel</span></div>
               </div>
-              <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(180px,1fr))',gap:12}}>
+              <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(240px,1fr))',gap:20}}>
                 {banners.map(b=>(
-                  <div key={b.id} className="card-box" style={{borderColor:b.active?'var(--goldb)':'var(--b1)',overflow:'hidden'}}>
-                    {b.image_url && <img src={b.image_url} alt="" style={{width:'100%',height:70,objectFit:'cover',borderRadius:6,marginBottom:8}}/>}
-                    {!b.image_url && <div style={{fontSize:26,marginBottom:6}}>{b.brand_emoji}</div>}
-                    <div style={{fontWeight:700,fontSize:12,marginBottom:4}}>{b.title}</div>
-                    <div style={{fontSize:11,color:'var(--muted)',marginBottom:8}}>{b.brand_name}</div>
-                    <div style={{fontSize:11,color:b.active?'var(--green)':'var(--muted)',marginBottom:8}}>{b.active?'● Live':'○ Off'}</div>
-                    <div style={{display:'flex',gap:4}}>
-                      <button className="btn sm" style={{flex:1}} onClick={()=>{setEditBanner(b);setModal('editBanner')}}>Edit</button>
-                      <button className={`btn sm ${b.active?'danger':'success'}`} style={{flex:1}} onClick={async()=>{await api.toggleBanner(b.id);load()}}>{b.active?'Hide':'Show'}</button>
+                  <div key={b.id} className="card-box" style={{background:'rgba(23,23,23,0.8)',backdropFilter:'blur(10px)',border:`1px solid ${b.active?'rgba(245,195,98,0.3)':'rgba(255,255,255,0.06)'}`,borderRadius:20,overflow:'hidden',padding:0}}>
+                    {b.image_url ? (
+                      <div style={{height:120,background:`url(${b.image_url}) center/cover`}}/>
+                    ) : (
+                      <div style={{height:120,background:'linear-gradient(135deg,#333,#111)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:40}}>{b.brand_emoji}</div>
+                    )}
+                    <div style={{padding:20}}>
+                      <div style={{fontWeight:700,fontSize:15,marginBottom:6,color:'#fff',fontFamily:"'Inter',sans-serif",lineHeight:1.4}}>{b.title}</div>
+                      <div style={{fontSize:13,color:'#888',marginBottom:12,fontFamily:"'Inter',sans-serif"}}>{b.brand_emoji} {b.brand_name}</div>
+                      <div style={{display:'flex',alignItems:'center',gap:6,marginBottom:16,fontSize:12,fontWeight:600,color:b.active?'#3DD68C':'#888',fontFamily:"'Inter',sans-serif"}}>
+                        <span style={{width:8,height:8,borderRadius:'50%',background:'currentColor'}}/>{b.active?'Live on Home':'Hidden'}
+                      </div>
+                      <div style={{display:'flex',gap:8}}>
+                        <button className="btn sm" style={{flex:1,background:'rgba(255,255,255,0.05)',borderColor:'rgba(255,255,255,0.1)',color:'#fff'}} onClick={()=>{setEditBanner(b);setModal('editBanner')}}>Edit</button>
+                        <button className={`btn sm ${b.active?'danger':'success'}`} style={{flex:1,background:b.active?'rgba(240,119,119,0.1)':'rgba(61,214,140,0.1)',borderColor:b.active?'rgba(240,119,119,0.2)':'rgba(61,214,140,0.2)',color:b.active?'#F07777':'#3DD68C'}} onClick={async()=>{await api.toggleBanner(b.id);load()}}>{b.active?'Hide':'Show'}</button>
+                      </div>
                     </div>
                   </div>
                 ))}
-                {banners.length===0&&<div style={{color:'var(--muted)',fontSize:13,padding:20}}>No banners yet.</div>}
+                {banners.length===0&&<div style={{color:'#888',fontSize:14,padding:40,fontFamily:"'Inter',sans-serif",gridColumn:'1/-1',textAlign:'center',background:'rgba(23,23,23,0.5)',borderRadius:20,border:'1px dashed rgba(255,255,255,0.1)'}}>No banners created yet.</div>}
               </div>
             </div>
           )}
@@ -283,65 +315,80 @@ export default function SuperAdmin({ user, onLogout }) {
           {/* REVIEWS */}
           {tab==='reviews' && (
             <div className="fade">
-              <div style={{fontWeight:800,fontSize:15,marginBottom:4}}>All Google Reviews <span style={{fontSize:12,fontWeight:400,color:'var(--muted)'}}>({reviews.length})</span></div>
-              <div style={{fontSize:12,color:'var(--muted)',marginBottom:14}}>Every review collected through ReviewRise QR codes — with customer email and coupon status.</div>
+              <div style={{fontWeight:700,fontSize:18,marginBottom:6,fontFamily:"'Outfit',sans-serif",color:'#fff'}}>Global Review Feed <span style={{fontSize:14,fontWeight:400,color:'#888',fontFamily:"'Inter',sans-serif",marginLeft:8}}>({reviews.length} total)</span></div>
+              <div style={{fontSize:14,color:'#888',marginBottom:24,fontFamily:"'Inter',sans-serif"}}>Every verified Google review collected across all brands on the platform.</div>
 
               {reviews.length===0 ? (
-                <div style={{textAlign:'center',padding:60,color:'var(--muted)'}}>No reviews yet.</div>
-              ) : reviews.map(r=>(
-                <div key={r.id} style={{background:'var(--c2)',border:'1px solid var(--b1)',borderRadius:12,padding:14,marginBottom:8}}>
-                  <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:8,gap:10}}>
-                    <div style={{flex:1,minWidth:0}}>
-                      <div style={{fontWeight:700,fontSize:13}}>{r.reviewer_name||'Anonymous'}</div>
-                      <div style={{fontSize:11,color:'var(--gold)',marginTop:1,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>📧 {r.user_email||'—'}</div>
-                      <div style={{color:'#FBBC04',fontSize:13,marginTop:4}}>{'★'.repeat(r.stars||0)}{'☆'.repeat(5-(r.stars||0))}</div>
-                    </div>
-                    <div style={{textAlign:'right',flexShrink:0}}>
-                      <div style={{fontSize:11,color:'var(--muted)'}}>{r.brand_emoji} {r.brand_name}</div>
-                      <div style={{fontSize:11,color:'var(--muted)',marginTop:2}}>{new Date(r.created_at).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}</div>
-                      {r.coupon_code && (
-                        <>
-                          <div style={{fontFamily:'monospace',fontSize:11,fontWeight:700,color:'var(--gold)',marginTop:4}}>{r.coupon_code}</div>
-                          <div style={{fontSize:10,color:r.coupon_status==='redeemed'?'var(--red)':r.coupon_status==='active'?'var(--green)':'var(--muted)'}}>
-                            {r.coupon_status==='redeemed'?'🔴 Redeemed':r.coupon_status==='active'?'🟢 Active':'⚪ —'}
+                <div style={{textAlign:'center',padding:60,color:'#888',background:'rgba(23,23,23,0.5)',borderRadius:20,border:'1px dashed rgba(255,255,255,0.1)'}}>No reviews yet.</div>
+              ) : (
+                <div style={{display:'flex',flexDirection:'column',gap:12}}>
+                  {reviews.map(r=>(
+                    <div key={r.id} className="card-box" style={{background:'rgba(23,23,23,0.8)',borderRadius:20,border:'1px solid rgba(255,255,255,0.06)',padding:20}}>
+                      <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:12,gap:16}}>
+                        <div style={{display:'flex',gap:14,flex:1,minWidth:0}}>
+                          <div style={{width:44,height:44,borderRadius:'50%',background:'linear-gradient(135deg,#333,#222)',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700,fontSize:18,flexShrink:0,color:'#fff',border:'1px solid rgba(255,255,255,0.1)'}}>
+                            {(r.reviewer_name||r.user_email||'?')[0].toUpperCase()}
                           </div>
-                        </>
-                      )}
+                          <div style={{minWidth:0}}>
+                            <div style={{fontWeight:600,fontSize:15,color:'#fff',fontFamily:"'Inter',sans-serif"}}>{r.reviewer_name||'Anonymous'}</div>
+                            <div style={{fontSize:12,color:'#F5C362',marginTop:2,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap',fontFamily:"'Inter',sans-serif"}}>📧 {r.user_email||'—'}</div>
+                            <div style={{color:'#FBBC04',fontSize:14,marginTop:6}}>{'★'.repeat(r.stars||0)}{'☆'.repeat(5-(r.stars||0))}</div>
+                          </div>
+                        </div>
+                        <div style={{textAlign:'right',flexShrink:0}}>
+                          <div style={{fontSize:13,color:'#fff',fontFamily:"'Inter',sans-serif",fontWeight:500,background:'rgba(255,255,255,0.05)',padding:'4px 10px',borderRadius:8,display:'inline-block',marginBottom:6}}>{r.brand_emoji} {r.brand_name}</div>
+                          <div style={{fontSize:12,color:'#888',fontFamily:"'Inter',sans-serif"}}>{new Date(r.created_at).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}</div>
+                          {r.coupon_code && (
+                            <div style={{marginTop:8,background:'rgba(245,195,98,0.08)',border:'1px solid rgba(245,195,98,0.2)',borderRadius:8,padding:'6px 10px',display:'inline-block',textAlign:'right'}}>
+                              <div style={{fontFamily:'monospace',fontSize:12,fontWeight:700,color:'#F5C362'}}>{r.coupon_code}</div>
+                              <div style={{fontSize:10,marginTop:4,fontWeight:600,color:r.coupon_status==='redeemed'?'#F07777':r.coupon_status==='active'?'#3DD68C':'#888',fontFamily:"'Inter',sans-serif"}}>
+                                {r.coupon_status==='redeemed'?'🔴 Used':r.coupon_status==='active'?'🟢 Active':'⚪ —'}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      {r.review_text && <div style={{fontSize:14,color:'#A1A1AA',lineHeight:1.7,fontStyle:'italic',borderTop:'1px solid rgba(255,255,255,0.06)',paddingTop:12,marginTop:8,fontFamily:"'Inter',sans-serif"}}>"{r.review_text}"</div>}
                     </div>
-                  </div>
-                  {r.review_text && <div style={{fontSize:12,color:'var(--muted2)',lineHeight:1.6,fontStyle:'italic',borderTop:'1px solid var(--b1)',paddingTop:8,marginTop:4}}>"{r.review_text}"</div>}
+                  ))}
                 </div>
-              ))}
+              )}
             </div>
           )}
 
           {/* FEEDBACK */}
           {tab==='feedback' && (
             <div className="fade">
-              <div style={{fontWeight:800,fontSize:15,marginBottom:12}}>All Customer Feedback <span style={{fontSize:12,fontWeight:400,color:'var(--muted)'}}>({feedback.length})</span></div>
+              <div style={{fontWeight:700,fontSize:18,marginBottom:6,fontFamily:"'Outfit',sans-serif",color:'#fff'}}>Global Private Feedback <span style={{fontSize:14,fontWeight:400,color:'#888',fontFamily:"'Inter',sans-serif",marginLeft:8}}>({feedback.length} total)</span></div>
+              <div style={{fontSize:14,color:'#888',marginBottom:24,fontFamily:"'Inter',sans-serif"}}>Negative feedback (1-3 stars) intercepted before reaching Google Maps.</div>
+
               {feedback.length===0 ? (
-                <div style={{textAlign:'center',padding:60,color:'var(--muted)'}}>No feedback received yet.</div>
-              ) : feedback.map(f=>(
-                <div key={f.id} style={{background:'var(--c2)',border:'1px solid var(--b1)',borderRadius:12,padding:14,marginBottom:8}}>
-                  <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:8}}>
-                    <div>
-                      <div style={{fontWeight:700,fontSize:13}}>{f.user_name}</div>
-                      <div style={{fontSize:11,color:'var(--muted)'}}>{f.user_email}</div>
+                <div style={{textAlign:'center',padding:60,color:'#888',background:'rgba(23,23,23,0.5)',borderRadius:20,border:'1px dashed rgba(255,255,255,0.1)'}}>No feedback received yet.</div>
+              ) : (
+                <div style={{display:'flex',flexDirection:'column',gap:12}}>
+                  {feedback.map(f=>(
+                    <div key={f.id} className="card-box" style={{background:'rgba(23,23,23,0.8)',borderRadius:20,border:'1px solid rgba(255,255,255,0.06)',padding:20}}>
+                      <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:12}}>
+                        <div>
+                          <div style={{fontWeight:600,fontSize:15,color:'#fff',fontFamily:"'Inter',sans-serif"}}>{f.user_name}</div>
+                          <div style={{fontSize:12,color:'#888',fontFamily:"'Inter',sans-serif",marginTop:2}}>{f.user_email}</div>
+                        </div>
+                        <div style={{textAlign:'right'}}>
+                          <div style={{fontSize:13,color:'#fff',fontFamily:"'Inter',sans-serif",fontWeight:500,background:'rgba(255,255,255,0.05)',padding:'4px 10px',borderRadius:8,display:'inline-block',marginBottom:6}}>{f.brand_emoji} {f.brand_name}</div>
+                          <div style={{fontSize:12,color:'#888',fontFamily:"'Inter',sans-serif"}}>{new Date(f.created_at).toLocaleDateString('en-IN')}</div>
+                        </div>
+                      </div>
+                      <div style={{color:'#F07777',marginBottom:10,fontSize:16}}>{'★'.repeat(f.stars)}{'☆'.repeat(5-f.stars)}</div>
+                      {f.chips?.length>0 && (
+                        <div style={{display:'flex',flexWrap:'wrap',gap:8,marginBottom:12}}>
+                          {f.chips.map(c=><span key={c} style={{fontSize:12,fontWeight:500,background:'rgba(240,119,119,.1)',border:'1px solid rgba(240,119,119,.2)',borderRadius:100,padding:'4px 12px',color:'#F07777',fontFamily:"'Inter',sans-serif"}}>{c}</span>)}
+                        </div>
+                      )}
+                      {f.message && <div style={{fontSize:14,color:'#EDEDED',lineHeight:1.7,fontFamily:"'Inter',sans-serif",background:'rgba(0,0,0,0.2)',padding:'12px 16px',borderRadius:12,border:'1px solid rgba(255,255,255,0.04)'}}>{f.message}</div>}
                     </div>
-                    <div style={{textAlign:'right'}}>
-                      <div style={{fontSize:11,color:'var(--muted)'}}>{f.brand_emoji} {f.brand_name}</div>
-                      <div style={{fontSize:11,color:'var(--muted)',marginTop:2}}>{new Date(f.created_at).toLocaleDateString('en-IN')}</div>
-                    </div>
-                  </div>
-                  <div style={{color:'#FBBC04',marginBottom:6}}>{'★'.repeat(f.stars)}{'☆'.repeat(5-f.stars)}</div>
-                  {f.chips?.length>0 && (
-                    <div style={{display:'flex',flexWrap:'wrap',gap:4,marginBottom:6}}>
-                      {f.chips.map(c=><span key={c} style={{fontSize:11,background:'rgba(240,119,119,.1)',border:'1px solid rgba(240,119,119,.2)',borderRadius:100,padding:'2px 8px',color:'var(--red)'}}>{c}</span>)}
-                    </div>
-                  )}
-                  {f.message && <div style={{fontSize:12,color:'var(--muted2)',lineHeight:1.6,fontStyle:'italic'}}>"{f.message}"</div>}
+                  ))}
                 </div>
-              ))}
+              )}
             </div>
           )}
 
@@ -352,53 +399,58 @@ export default function SuperAdmin({ user, onLogout }) {
 
       {/* ── MODALS ── */}
       {newCreds && (
-        <Modal onClose={()=>setNewCreds(null)} maxWidth={420}>
-          <div style={{textAlign:'center',marginBottom:16}}>
-            <div style={{fontSize:40,marginBottom:8}}>🎉</div>
-            <div style={{fontSize:18,fontWeight:900,marginBottom:4}}>Brand Created!</div>
-            <div style={{fontSize:13,color:'var(--muted2)'}}>Share these login credentials with the brand owner</div>
+        <Modal onClose={()=>setNewCreds(null)} maxWidth={460}>
+          <div style={{textAlign:'center',marginBottom:24}}>
+            <div style={{fontSize:56,marginBottom:12,animation:'pop .4s cubic-bezier(0.16,1,0.3,1) both'}}>🎉</div>
+            <div style={{fontSize:24,fontWeight:800,marginBottom:8,fontFamily:"'Outfit',sans-serif",color:'#fff'}}>Brand Created!</div>
+            <div style={{fontSize:14,color:'#888',fontFamily:"'Inter',sans-serif"}}>Share these login credentials securely with the brand owner.</div>
           </div>
-          <div style={{background:'var(--card2)',borderRadius:12,padding:16,marginBottom:16}}>
-            <div style={{fontSize:12,color:'var(--muted)',marginBottom:8}}>LOGIN URL: <strong style={{color:'var(--gold)'}}>/brand</strong></div>
-            <div style={{fontSize:13,marginBottom:6}}>📧 <strong>Email:</strong> <span style={{fontFamily:'monospace',color:'var(--gold)'}}>{newCreds.email}</span></div>
-            <div style={{fontSize:13}}>🔑 <strong>Password:</strong> <span style={{fontFamily:'monospace',color:'var(--gold)'}}>{newCreds.password}</span></div>
+          <div style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.08)',borderRadius:16,padding:20,marginBottom:24}}>
+            <div style={{fontSize:12,color:'#A1A1AA',marginBottom:12,fontFamily:"'Inter',sans-serif"}}>PORTAL URL: <strong style={{color:'#F5C362',fontFamily:'monospace',fontSize:13}}>{window.location.origin}/brand</strong></div>
+            <div style={{fontSize:14,marginBottom:10,fontFamily:"'Inter',sans-serif",display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+              <span style={{color:'#888'}}>Email:</span> <span style={{fontFamily:'monospace',color:'#F5C362',fontWeight:600}}>{newCreds.email}</span>
+            </div>
+            <div style={{fontSize:14,fontFamily:"'Inter',sans-serif",display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+              <span style={{color:'#888'}}>Password:</span> <span style={{fontFamily:'monospace',color:'#F5C362',fontWeight:600}}>{newCreds.password}</span>
+            </div>
           </div>
-          <button className="btn primary" style={{width:'100%',justifyContent:'center'}} onClick={()=>{
-            navigator.clipboard?.writeText(`Login: ${newCreds.email}\nPassword: ${newCreds.password}\nURL: ${window.location.origin}/brand`)
-          }}>📋 Copy Credentials</button>
+          <button className="btn primary" style={{width:'100%',justifyContent:'center',padding:'14px',borderRadius:12,fontSize:15}} onClick={()=>{
+            navigator.clipboard?.writeText(`ReviewRise Brand Portal\n\nLogin URL: ${window.location.origin}/brand\nEmail: ${newCreds.email}\nPassword: ${newCreds.password}\n\nPlease keep these credentials safe.`)
+            alert('Copied to clipboard!')
+          }}>📋 Copy Secure Message</button>
         </Modal>
       )}
 
       {modal==='brand' && (
-        <Modal onClose={()=>setModal(null)} maxWidth={520}>
+        <Modal onClose={()=>setModal(null)} maxWidth={640}>
           <AddBrandForm onClose={()=>setModal(null)} onAdd={handleAddBrand}/>
         </Modal>
       )}
 
       {modal==='edit' && editBrand && (
-        <Modal onClose={()=>{setModal(null);setEditBrand(null)}} maxWidth={520}>
+        <Modal onClose={()=>{setModal(null);setEditBrand(null)}} maxWidth={640}>
           <EditBrandForm brand={editBrand} onClose={()=>{setModal(null);setEditBrand(null)}} onSave={handleEditBrand}/>
         </Modal>
       )}
 
       {modal==='ad' && (
-        <Modal onClose={()=>setModal(null)}>
-          <div style={{fontSize:16,fontWeight:900,marginBottom:4}}>New Ad Campaign</div>
-          <div style={{fontSize:12,color:'var(--muted)',marginBottom:14}}>Max 3 ads allowed</div>
+        <Modal onClose={()=>setModal(null)} maxWidth={560}>
+          <div style={{fontSize:20,fontWeight:800,marginBottom:8,fontFamily:"'Outfit',sans-serif",color:'#fff'}}>Create Ad Campaign</div>
+          <div style={{fontSize:13,color:'#888',marginBottom:20,fontFamily:"'Inter',sans-serif"}}>Max 3 active ads allowed on the platform simultaneously.</div>
           {ads.length >= 3 ? (
-            <div style={{background:'rgba(240,119,119,.1)',border:'1px solid rgba(240,119,119,.2)',borderRadius:10,padding:14,fontSize:13,marginBottom:12,color:'var(--red)'}}>
-              ⚠ Maximum 3 ads reached. Edit or pause an existing ad first.
+            <div style={{background:'rgba(240,119,119,.1)',border:'1px solid rgba(240,119,119,.2)',borderRadius:12,padding:'16px',fontSize:14,marginBottom:20,color:'#F07777',fontFamily:"'Inter',sans-serif"}}>
+              ⚠ Maximum 3 ads reached. Please pause or edit an existing ad campaign first.
             </div>
           ) : (
             <AdForm onClose={()=>setModal(null)} onAdd={async d=>{await api.createAd(d);load();setModal(null)}} brands={brands}/>
           )}
-          {ads.length >= 3 && <button className="btn" style={{width:'100%',justifyContent:'center'}} onClick={()=>setModal(null)}>Close</button>}
+          {ads.length >= 3 && <button className="btn" style={{width:'100%',justifyContent:'center',padding:'12px',borderRadius:12,background:'rgba(255,255,255,0.05)',color:'#fff',border:'1px solid rgba(255,255,255,0.1)'}} onClick={()=>setModal(null)}>Close</button>}
         </Modal>
       )}
 
       {modal==='editAd' && editAd && (
-        <Modal onClose={()=>{setModal(null);setEditAd(null)}}>
-          <div style={{fontSize:16,fontWeight:900,marginBottom:14}}>Edit Ad Campaign</div>
+        <Modal onClose={()=>{setModal(null);setEditAd(null)}} maxWidth={560}>
+          <div style={{fontSize:20,fontWeight:800,marginBottom:20,fontFamily:"'Outfit',sans-serif",color:'#fff'}}>Edit Ad Campaign</div>
           <AdForm
             initial={editAd}
             brands={brands}
@@ -410,16 +462,16 @@ export default function SuperAdmin({ user, onLogout }) {
       )}
 
       {modal==='banner' && (
-        <Modal onClose={()=>setModal(null)}>
-          <div style={{fontSize:16,fontWeight:900,marginBottom:4}}>Add Promo Banner</div>
-          <div style={{fontSize:12,color:'var(--muted)',marginBottom:14}}>Appears in carousel on explore page (3 seconds each)</div>
+        <Modal onClose={()=>setModal(null)} maxWidth={560}>
+          <div style={{fontSize:20,fontWeight:800,marginBottom:8,fontFamily:"'Outfit',sans-serif",color:'#fff'}}>Add Promo Banner</div>
+          <div style={{fontSize:13,color:'#888',marginBottom:20,fontFamily:"'Inter',sans-serif"}}>Appears in the hero carousel on the consumer app (rotates every 3 seconds).</div>
           <BannerForm onClose={()=>setModal(null)} onAdd={async d=>{await api.createBanner(d);load();setModal(null)}} brands={brands}/>
         </Modal>
       )}
 
       {modal==='editBanner' && editBanner && (
-        <Modal onClose={()=>{setModal(null);setEditBanner(null)}}>
-          <div style={{fontSize:16,fontWeight:900,marginBottom:14}}>Edit Banner</div>
+        <Modal onClose={()=>{setModal(null);setEditBanner(null)}} maxWidth={560}>
+          <div style={{fontSize:20,fontWeight:800,marginBottom:20,fontFamily:"'Outfit',sans-serif",color:'#fff'}}>Edit Promo Banner</div>
           <BannerForm
             initial={editBanner}
             brands={brands}
@@ -431,35 +483,38 @@ export default function SuperAdmin({ user, onLogout }) {
       )}
 
       {confirm && (
-        <Modal onClose={()=>setConfirm(null)} maxWidth={380}>
+        <Modal onClose={()=>setConfirm(null)} maxWidth={420}>
           {confirm==='RESET_ALL' ? (
             <>
-              <div style={{textAlign:'center',marginBottom:20}}>
-                <div style={{fontSize:44,marginBottom:8}}>🗑️</div>
-                <div style={{fontSize:18,fontWeight:900,marginBottom:8}}>Delete ALL Data?</div>
-                <div style={{fontSize:13,color:'var(--muted2)',lineHeight:1.7}}>
-                  Permanently removes all brands, reviews, coupons &amp; data.<br/>
-                  <strong style={{color:'var(--green)'}}>Your admin account is kept.</strong>
+              <div style={{textAlign:'center',marginBottom:24}}>
+                <div style={{fontSize:56,marginBottom:16,animation:'float 3s ease-in-out infinite'}}>🗑️</div>
+                <div style={{fontSize:22,fontWeight:800,marginBottom:10,fontFamily:"'Outfit',sans-serif",color:'#F07777'}}>Danger: Wipe Database?</div>
+                <div style={{fontSize:14,color:'#A1A1AA',lineHeight:1.7,fontFamily:"'Inter',sans-serif"}}>
+                  This will permanently delete all brands, customers, reviews, coupons, and ads.<br/>
+                  <strong style={{color:'#3DD68C',marginTop:8,display:'block'}}>Your super admin account will remain safe.</strong>
                 </div>
               </div>
-              <div style={{display:'flex',gap:10}}>
-                <button className="btn danger" style={{flex:1,justifyContent:'center',padding:12,fontSize:13}} disabled={resetting} onClick={handleResetAll}>
-                  {resetting?'Deleting...':'🗑 Yes, Delete Everything'}
+              <div style={{display:'flex',gap:12}}>
+                <button className="btn danger" style={{flex:1,justifyContent:'center',padding:14,fontSize:14,borderRadius:12,background:'rgba(240,119,119,0.15)',border:'1px solid rgba(240,119,119,0.3)',color:'#F07777'}} disabled={resetting} onClick={handleResetAll}>
+                  {resetting?'Wiping...':'Yes, Delete Everything'}
                 </button>
-                <button className="btn" style={{flex:1,justifyContent:'center'}} onClick={()=>setConfirm(null)}>Cancel</button>
+                <button className="btn" style={{flex:1,justifyContent:'center',padding:14,borderRadius:12,background:'rgba(255,255,255,0.05)',color:'#fff',border:'1px solid rgba(255,255,255,0.1)'}} onClick={()=>setConfirm(null)}>Cancel</button>
               </div>
             </>
           ) : (
             <>
-              <div style={{fontSize:17,fontWeight:900,marginBottom:8}}>Remove Brand?</div>
-              <div style={{fontSize:13,color:'var(--muted2)',lineHeight:1.7,marginBottom:20}}>
-                Permanently removes this brand and all its data.
+              <div style={{textAlign:'center',marginBottom:24}}>
+                <div style={{fontSize:48,marginBottom:16}}>⚠️</div>
+                <div style={{fontSize:20,fontWeight:800,marginBottom:10,fontFamily:"'Outfit',sans-serif",color:'#fff'}}>Remove Brand?</div>
+                <div style={{fontSize:14,color:'#888',lineHeight:1.7,fontFamily:"'Inter',sans-serif"}}>
+                  Permanently deletes this brand and all its associated data (reviews, coupons, etc.). This cannot be undone.
+                </div>
               </div>
-              <div style={{display:'flex',gap:10}}>
-                <button className="btn danger" style={{flex:1,justifyContent:'center'}} disabled={deleting===confirm} onClick={()=>handleDelete(confirm)}>
-                  {deleting===confirm?'Removing...':'Remove'}
+              <div style={{display:'flex',gap:12}}>
+                <button className="btn danger" style={{flex:1,justifyContent:'center',padding:14,borderRadius:12,background:'rgba(240,119,119,0.15)',border:'1px solid rgba(240,119,119,0.3)',color:'#F07777'}} disabled={deleting===confirm} onClick={()=>handleDelete(confirm)}>
+                  {deleting===confirm?'Removing...':'Yes, Remove'}
                 </button>
-                <button className="btn" style={{flex:1,justifyContent:'center'}} onClick={()=>setConfirm(null)}>Cancel</button>
+                <button className="btn" style={{flex:1,justifyContent:'center',padding:14,borderRadius:12,background:'rgba(255,255,255,0.05)',color:'#fff',border:'1px solid rgba(255,255,255,0.1)'}} onClick={()=>setConfirm(null)}>Cancel</button>
               </div>
             </>
           )}
@@ -478,51 +533,55 @@ function QRGenerator({ brands, onCreated }) {
   const url    = `${window.location.origin}/review?brand=${brandId}&t=${encodeURIComponent(label)}`
   const qrImg  = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(url)}&margin=10`
 
-  if (!brands.length) return <div style={{textAlign:'center',padding:60,color:'var(--muted)'}}>Add brands first.</div>
+  if (!brands.length) return <div style={{textAlign:'center',padding:60,color:'#888',fontFamily:"'Inter',sans-serif"}}>Add brands first to generate QR codes.</div>
   return (
-    <div className="fade" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:20,alignItems:'start'}}>
-      <div className="card-box">
-        <div style={{fontWeight:800,fontSize:15,marginBottom:16}}>Generate QR Code</div>
+    <div className="fade" style={{display:'grid',gridTemplateColumns:'1.2fr 0.8fr',gap:32,alignItems:'start'}}>
+      <div className="card-box" style={{background:'rgba(23,23,23,0.8)',backdropFilter:'blur(10px)',border:'1px solid rgba(255,255,255,0.06)',borderRadius:24}}>
+        <div style={{fontWeight:800,fontSize:18,marginBottom:24,fontFamily:"'Outfit',sans-serif",color:'#fff'}}>QR Code Details</div>
         <div className="form-row">
-          <label className="label">Brand</label>
-          <select className="input" value={brandId} onChange={e=>{setBrandId(e.target.value);setDone(false)}}>
+          <label className="label" style={{color:'#A1A1AA',fontSize:13}}>Select Brand</label>
+          <select className="input" style={{padding:'14px 16px',borderRadius:12,fontSize:15}} value={brandId} onChange={e=>{setBrandId(e.target.value);setDone(false)}}>
             {brands.map(b=><option key={b.id} value={b.id}>{b.emoji} {b.name}</option>)}
           </select>
         </div>
         <div className="form-row">
-          <label className="label">Table / Location Label</label>
-          <input className="input" value={label} onChange={e=>{setLabel(e.target.value);setDone(false)}} placeholder="T1, Main Entrance..."/>
+          <label className="label" style={{color:'#A1A1AA',fontSize:13}}>Table / Location Label</label>
+          <input className="input" style={{padding:'14px 16px',borderRadius:12,fontSize:15}} value={label} onChange={e=>{setLabel(e.target.value);setDone(false)}} placeholder="e.g. Table 4, Counter 1..."/>
         </div>
         <div className="form-row">
-          <label className="label">QR Points To</label>
-          <div style={{fontFamily:'monospace',fontSize:10,color:'var(--gold)',background:'#161D28',padding:'8px 12px',borderRadius:8,wordBreak:'break-all'}}>{url}</div>
+          <label className="label" style={{color:'#A1A1AA',fontSize:13}}>Scan Destination URL</label>
+          <div style={{fontFamily:'monospace',fontSize:12,color:'#F5C362',background:'rgba(245,195,98,0.06)',border:'1px dashed rgba(245,195,98,0.2)',padding:'12px 16px',borderRadius:12,wordBreak:'break-all'}}>{url}</div>
         </div>
         {brand?.google_place_id && (
           <div className="form-row">
-            <label className="label">Place ID</label>
-            <div style={{fontFamily:'monospace',fontSize:11,color:'var(--green)',background:'#161D28',padding:'8px 12px',borderRadius:8}}>{brand.google_place_id}</div>
+            <label className="label" style={{color:'#A1A1AA',fontSize:13}}>Target Google Place ID</label>
+            <div style={{fontFamily:'monospace',fontSize:13,color:'#3DD68C',background:'rgba(61,214,140,0.06)',border:'1px solid rgba(61,214,140,0.2)',padding:'10px 16px',borderRadius:12,display:'inline-block'}}>{brand.google_place_id}</div>
           </div>
         )}
-        <div style={{display:'flex',gap:8}}>
-          <button className="btn primary" style={{flex:1,justifyContent:'center'}} onClick={async()=>{await api.createQR({brand_id:brandId,table_label:label});setDone(true);onCreated()}}>
-            💾 Save QR
+        <div style={{display:'flex',gap:12,marginTop:24}}>
+          <button className="btn primary" style={{flex:1,justifyContent:'center',padding:'14px',borderRadius:12,fontSize:14}} onClick={async()=>{await api.createQR({brand_id:brandId,table_label:label});setDone(true);onCreated()}}>
+            💾 Save QR to Database
           </button>
-          <button className="btn" onClick={()=>{const a=document.createElement('a');a.href=qrImg;a.download=`QR-${brand?.name}-${label}.png`;a.click()}}>
-            ⬇ Download
+          <button className="btn" style={{flex:1,justifyContent:'center',padding:'14px',borderRadius:12,background:'rgba(255,255,255,0.05)',color:'#fff',border:'1px solid rgba(255,255,255,0.1)'}} onClick={()=>{const a=document.createElement('a');a.href=qrImg;a.download=`QR-${brand?.name}-${label}.png`;a.click()}}>
+            ⬇ Download Image
           </button>
         </div>
-        {done && <div style={{marginTop:12,padding:10,background:'var(--greenbg)',borderRadius:8,fontSize:12,color:'var(--green)'}}>✓ Saved!</div>}
+        {done && <div style={{marginTop:16,padding:'12px 16px',background:'rgba(61,214,140,0.1)',border:'1px solid rgba(61,214,140,0.2)',borderRadius:12,fontSize:13,color:'#3DD68C',fontWeight:600,fontFamily:"'Inter',sans-serif",display:'flex',alignItems:'center',gap:8}}>
+          <span style={{width:8,height:8,borderRadius:'50%',background:'currentColor'}}/> Successfully saved to database!
+        </div>}
       </div>
-      <div style={{background:'white',borderRadius:16,padding:24,display:'flex',flexDirection:'column',alignItems:'center',gap:10,boxShadow:'0 8px 32px rgba(0,0,0,.3)'}}>
-        <div style={{fontSize:10,color:'#999',textTransform:'uppercase',letterSpacing:'.1em',fontWeight:700}}>ReviewRise</div>
-        <img src={qrImg} alt="QR" width={180} height={180} style={{borderRadius:8}}/>
-        <div style={{fontWeight:900,color:'#111',fontSize:15}}>{brand?.emoji} {brand?.name}</div>
-        <div style={{fontSize:11,color:'#777'}}>📍 {label}</div>
-        <div style={{background:'#fff8e1',borderRadius:10,padding:'8px 18px',textAlign:'center',border:'2px solid #ffe082'}}>
-          <div style={{fontSize:10,color:'#a07010',marginBottom:2,fontWeight:600}}>Scan &amp; Earn</div>
-          <div style={{fontWeight:900,fontSize:16,color:'#E9B84A'}}>{brand?.reward_offer||'20% OFF'}</div>
+      <div style={{background:'linear-gradient(180deg,#ffffff,#f8f9fa)',borderRadius:24,padding:40,display:'flex',flexDirection:'column',alignItems:'center',gap:16,boxShadow:'0 24px 48px rgba(0,0,0,.4)'}}>
+        <div style={{fontSize:12,color:'#888',textTransform:'uppercase',letterSpacing:'.15em',fontWeight:800,fontFamily:"'Inter',sans-serif"}}>ReviewRise</div>
+        <div style={{background:'#fff',padding:12,borderRadius:16,boxShadow:'0 8px 24px rgba(0,0,0,0.1)'}}>
+          <img src={qrImg} alt="QR" width={200} height={200} style={{borderRadius:8,display:'block'}}/>
         </div>
-        <div style={{fontSize:9,color:'#bbb',textAlign:'center',maxWidth:180}}>Scan → Review on Google → Reward unlocked</div>
+        <div style={{fontWeight:900,color:'#111',fontSize:20,fontFamily:"'Outfit',sans-serif",marginTop:8}}>{brand?.emoji} {brand?.name}</div>
+        <div style={{fontSize:13,color:'#666',fontFamily:"'Inter',sans-serif",fontWeight:500}}>📍 {label}</div>
+        <div style={{background:'linear-gradient(135deg,#fff3d6,#ffe082)',borderRadius:16,padding:'12px 24px',textAlign:'center',border:'2px solid #F5C362',width:'100%',marginTop:8,boxShadow:'0 8px 16px rgba(245,195,98,0.2)'}}>
+          <div style={{fontSize:11,color:'#a07010',marginBottom:4,fontWeight:800,textTransform:'uppercase',letterSpacing:'.05em'}}>Scan & Earn</div>
+          <div style={{fontWeight:900,fontSize:22,color:'#d89e34',fontFamily:"'Outfit',sans-serif",letterSpacing:'-0.02em'}}>{brand?.reward_offer||'20% OFF'}</div>
+        </div>
+        <div style={{fontSize:11,color:'#aaa',textAlign:'center',marginTop:8,fontFamily:"'Inter',sans-serif",lineHeight:1.6}}>Scan Code → Post Review on Google → Instant Reward Unlocked</div>
       </div>
     </div>
   )
@@ -562,56 +621,57 @@ function EditBrandForm({ brand, onClose, onSave }) {
 
   return (
     <>
-      <div style={{fontSize:17,fontWeight:900,marginBottom:4}}>✏️ Edit Brand</div>
-      <div style={{fontSize:12,color:'var(--muted)',marginBottom:16}}>{brand.emoji} {brand.name}</div>
+      <div style={{fontSize:22,fontWeight:800,marginBottom:6,fontFamily:"'Outfit',sans-serif",color:'#fff'}}>Edit Brand</div>
+      <div style={{fontSize:14,color:'#888',marginBottom:24,fontFamily:"'Inter',sans-serif"}}>{brand.emoji} {brand.name}</div>
 
-      {error && <div style={{background:'var(--redbg)',border:'1px solid rgba(240,119,119,.3)',borderRadius:8,padding:'10px 14px',fontSize:12,color:'var(--red)',marginBottom:14}}>⚠ {error}</div>}
+      {error && <div style={{background:'rgba(240,119,119,.08)',border:'1px solid rgba(240,119,119,.2)',borderRadius:12,padding:'12px 16px',fontSize:13,color:'#F07777',marginBottom:20,fontFamily:"'Inter',sans-serif"}}>⚠ {error}</div>}
 
-      <div style={{fontSize:11,fontWeight:700,color:'var(--gold)',textTransform:'uppercase',letterSpacing:'.06em',marginBottom:10}}>Brand Info</div>
-      <div style={{display:'grid',gridTemplateColumns:'1fr 90px',gap:'0 10px'}}>
-        <div className="form-row"><label className="label">Brand Name *</label><input className="input" value={f.name} onChange={e=>s('name')(e.target.value)}/></div>
-        <div className="form-row"><label className="label">Emoji</label>
-          <select className="input" value={f.emoji} onChange={e=>s('emoji')(e.target.value)} style={{fontSize:20,textAlign:'center',padding:'6px 4px'}}>
+      <div style={{fontSize:12,fontWeight:800,color:'#A1A1AA',textTransform:'uppercase',letterSpacing:'.1em',marginBottom:16,fontFamily:"'Inter',sans-serif"}}>Brand Information</div>
+      <div style={{display:'grid',gridTemplateColumns:'1fr 100px',gap:'0 16px'}}>
+        <div className="form-row"><label className="label">Brand Name *</label><input className="input" style={{padding:'12px',borderRadius:10}} value={f.name} onChange={e=>s('name')(e.target.value)}/></div>
+        <div className="form-row"><label className="label">Icon</label>
+          <select className="input" value={f.emoji} onChange={e=>s('emoji')(e.target.value)} style={{fontSize:24,textAlign:'center',padding:'8px',borderRadius:10}}>
             {EMOJIS.map(e=><option key={e} value={e}>{e}</option>)}
           </select>
         </div>
       </div>
-      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'0 10px'}}>
-        <div className="form-row"><label className="label">Category</label><input className="input" value={f.category} onChange={e=>s('category')(e.target.value)}/></div>
-        <div className="form-row"><label className="label">Plan</label><select className="input" value={f.plan} onChange={e=>s('plan')(e.target.value)}><option>Starter</option><option>Pro</option></select></div>
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'0 16px'}}>
+        <div className="form-row"><label className="label">Category</label><input className="input" style={{padding:'12px',borderRadius:10}} value={f.category} onChange={e=>s('category')(e.target.value)}/></div>
+        <div className="form-row"><label className="label">Plan</label>
+          <select className="input" style={{padding:'12px',borderRadius:10}} value={f.plan} onChange={e=>s('plan')(e.target.value)}><option>Starter</option><option>Pro</option></select>
+        </div>
       </div>
-      <div className="form-row"><label className="label">Location</label><input className="input" value={f.location} onChange={e=>s('location')(e.target.value)}/></div>
+      <div className="form-row"><label className="label">Location</label><input className="input" style={{padding:'12px',borderRadius:10}} value={f.location} onChange={e=>s('location')(e.target.value)}/></div>
       <div className="form-row">
-        <label className="label">Google Place ID <span style={{fontWeight:400,color:'var(--muted)',textTransform:'none'}}>(for review verification)</span></label>
-        <input className="input" value={f.google_place_id} onChange={e=>s('google_place_id')(e.target.value)} placeholder="ChIJN1t_tDeuEmsRUsoy" style={{fontFamily:'monospace'}}/>
-        <div style={{fontSize:10,color:'var(--muted)',marginTop:3}}>Google Maps → search business → Share → copy ID from link</div>
+        <label className="label">Google Place ID <span style={{fontWeight:400,color:'#888',textTransform:'none'}}>(for GMB api)</span></label>
+        <input className="input" style={{padding:'12px',borderRadius:10,fontFamily:'monospace',fontSize:13}} value={f.google_place_id} onChange={e=>s('google_place_id')(e.target.value)} placeholder="ChIJN1t_tDeuEmsRUsoy"/>
       </div>
 
-      <div style={{height:1,background:'var(--b1)',margin:'6px 0 14px'}}/>
-      <div style={{fontSize:11,fontWeight:700,color:'var(--gold)',textTransform:'uppercase',letterSpacing:'.06em',marginBottom:10}}>Reward Settings</div>
-      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:'0 10px'}}>
-        <div className="form-row"><label className="label">Reward Offer</label><input className="input" value={f.reward_offer} onChange={e=>s('reward_offer')(e.target.value)}/></div>
-        <div className="form-row"><label className="label">Min Order (₹)</label><input className="input" type="number" value={f.reward_min_order} onChange={e=>s('reward_min_order')(e.target.value)}/></div>
-        <div className="form-row"><label className="label">Valid (days)</label><input className="input" type="number" value={f.coupon_validity_days} onChange={e=>s('coupon_validity_days')(e.target.value)}/></div>
+      <div style={{height:1,background:'rgba(255,255,255,0.06)',margin:'20px 0 24px'}}/>
+      <div style={{fontSize:12,fontWeight:800,color:'#A1A1AA',textTransform:'uppercase',letterSpacing:'.1em',marginBottom:16,fontFamily:"'Inter',sans-serif"}}>Reward Configuration</div>
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:'0 16px'}}>
+        <div className="form-row"><label className="label">Offer</label><input className="input" style={{padding:'12px',borderRadius:10}} value={f.reward_offer} onChange={e=>s('reward_offer')(e.target.value)}/></div>
+        <div className="form-row"><label className="label">Min (₹)</label><input className="input" style={{padding:'12px',borderRadius:10}} type="number" value={f.reward_min_order} onChange={e=>s('reward_min_order')(e.target.value)}/></div>
+        <div className="form-row"><label className="label">Valid Days</label><input className="input" style={{padding:'12px',borderRadius:10}} type="number" value={f.coupon_validity_days} onChange={e=>s('coupon_validity_days')(e.target.value)}/></div>
       </div>
 
-      <div style={{height:1,background:'var(--b1)',margin:'6px 0 14px'}}/>
-      <div style={{fontSize:11,fontWeight:700,color:'var(--gold)',textTransform:'uppercase',letterSpacing:'.06em',marginBottom:10}}>Owner Details</div>
-      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'0 10px'}}>
-        <div className="form-row"><label className="label">Owner Name</label><input className="input" value={f.owner_name} onChange={e=>s('owner_name')(e.target.value)}/></div>
-        <div className="form-row"><label className="label">Owner Email</label><input className="input" type="email" value={f.owner_email} onChange={e=>s('owner_email')(e.target.value)}/></div>
-        <div className="form-row"><label className="label">Phone</label><input className="input" value={f.owner_phone} onChange={e=>s('owner_phone')(e.target.value)}/></div>
+      <div style={{height:1,background:'rgba(255,255,255,0.06)',margin:'20px 0 24px'}}/>
+      <div style={{fontSize:12,fontWeight:800,color:'#A1A1AA',textTransform:'uppercase',letterSpacing:'.1em',marginBottom:16,fontFamily:"'Inter',sans-serif"}}>Brand Owner Credentials</div>
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'0 16px'}}>
+        <div className="form-row"><label className="label">Owner Name</label><input className="input" style={{padding:'12px',borderRadius:10}} value={f.owner_name} onChange={e=>s('owner_name')(e.target.value)}/></div>
+        <div className="form-row"><label className="label">Email Address</label><input className="input" style={{padding:'12px',borderRadius:10}} type="email" value={f.owner_email} onChange={e=>s('owner_email')(e.target.value)}/></div>
+        <div className="form-row"><label className="label">Phone Number</label><input className="input" style={{padding:'12px',borderRadius:10}} value={f.owner_phone} onChange={e=>s('owner_phone')(e.target.value)}/></div>
         <div className="form-row">
-          <label className="label">New Password <span style={{fontWeight:400,color:'var(--muted)',textTransform:'none'}}>(leave blank to keep current)</span></label>
-          <input className="input" type="password" value={f.new_password} onChange={e=>s('new_password')(e.target.value)} placeholder="Leave blank to keep current"/>
+          <label className="label">New Password <span style={{fontWeight:400,color:'#888',textTransform:'none'}}>(blank to keep)</span></label>
+          <input className="input" style={{padding:'12px',borderRadius:10}} type="password" value={f.new_password} onChange={e=>s('new_password')(e.target.value)} placeholder="••••••••"/>
         </div>
       </div>
 
-      <div style={{display:'flex',gap:10,marginTop:4}}>
-        <button className="btn primary" style={{flex:2,justifyContent:'center',padding:12,fontSize:14}} disabled={loading} onClick={handleSave}>
-          {loading?'Saving...':'✓ Save Changes'}
+      <div style={{display:'flex',gap:12,marginTop:16}}>
+        <button className="btn primary" style={{flex:2,justifyContent:'center',padding:'14px',fontSize:14,borderRadius:12}} disabled={loading} onClick={handleSave}>
+          {loading?'Saving...':'✓ Save Brand Settings'}
         </button>
-        <button className="btn" style={{flex:1,justifyContent:'center'}} onClick={onClose}>Cancel</button>
+        <button className="btn" style={{flex:1,justifyContent:'center',padding:'14px',borderRadius:12,background:'rgba(255,255,255,0.05)',color:'#fff',border:'1px solid rgba(255,255,255,0.1)'}} onClick={onClose}>Cancel</button>
       </div>
     </>
   )
@@ -626,53 +686,56 @@ function AddBrandForm({ onClose, onAdd }) {
   const s = k => v => setF(p=>({...p,[k]:v}))
   return (
     <>
-      <div style={{fontSize:17,fontWeight:900,marginBottom:4}}>Add New Brand</div>
-      <div style={{fontSize:12,color:'var(--muted)',marginBottom:16}}>Creates brand + owner login in one step</div>
-      {error && <div style={{background:'var(--redbg)',border:'1px solid rgba(240,119,119,.3)',borderRadius:8,padding:'10px 14px',fontSize:12,color:'var(--red)',marginBottom:14}}>⚠ {error}</div>}
-      <div style={{fontSize:11,fontWeight:700,color:'var(--gold)',textTransform:'uppercase',letterSpacing:'.06em',marginBottom:10}}>Brand Info</div>
-      <div style={{display:'grid',gridTemplateColumns:'1fr 90px',gap:'0 10px'}}>
-        <div className="form-row"><label className="label">Brand Name *</label><input className="input" value={f.name} onChange={e=>s('name')(e.target.value)} placeholder="The Spice Garden" autoFocus/></div>
-        <div className="form-row"><label className="label">Emoji</label>
-          <select className="input" value={f.emoji} onChange={e=>s('emoji')(e.target.value)} style={{fontSize:20,textAlign:'center',padding:'6px 4px'}}>
+      <div style={{fontSize:24,fontWeight:800,marginBottom:6,fontFamily:"'Outfit',sans-serif",color:'#fff'}}>Add New Brand</div>
+      <div style={{fontSize:14,color:'#888',marginBottom:24,fontFamily:"'Inter',sans-serif"}}>Creates brand entity and owner dashboard login in one step.</div>
+      {error && <div style={{background:'rgba(240,119,119,.08)',border:'1px solid rgba(240,119,119,.2)',borderRadius:12,padding:'12px 16px',fontSize:13,color:'#F07777',marginBottom:20,fontFamily:"'Inter',sans-serif"}}>⚠ {error}</div>}
+      
+      <div style={{fontSize:12,fontWeight:800,color:'#A1A1AA',textTransform:'uppercase',letterSpacing:'.1em',marginBottom:16,fontFamily:"'Inter',sans-serif"}}>Brand Information</div>
+      <div style={{display:'grid',gridTemplateColumns:'1fr 100px',gap:'0 16px'}}>
+        <div className="form-row"><label className="label">Brand Name *</label><input className="input" style={{padding:'12px',borderRadius:10}} value={f.name} onChange={e=>s('name')(e.target.value)} placeholder="e.g. The Spice Garden" autoFocus/></div>
+        <div className="form-row"><label className="label">Icon</label>
+          <select className="input" value={f.emoji} onChange={e=>s('emoji')(e.target.value)} style={{fontSize:24,textAlign:'center',padding:'8px',borderRadius:10}}>
             {EMOJIS.map(e=><option key={e} value={e}>{e}</option>)}
           </select>
         </div>
       </div>
-      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'0 10px'}}>
-        <div className="form-row"><label className="label">Category</label><input className="input" value={f.category} onChange={e=>s('category')(e.target.value)} placeholder="Restaurant, Café..."/></div>
-        <div className="form-row"><label className="label">Plan</label><select className="input" value={f.plan} onChange={e=>s('plan')(e.target.value)}><option>Starter</option><option>Pro</option></select></div>
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'0 16px'}}>
+        <div className="form-row"><label className="label">Category</label><input className="input" style={{padding:'12px',borderRadius:10}} value={f.category} onChange={e=>s('category')(e.target.value)} placeholder="Restaurant, Café..."/></div>
+        <div className="form-row"><label className="label">Subscription Plan</label><select className="input" style={{padding:'12px',borderRadius:10}} value={f.plan} onChange={e=>s('plan')(e.target.value)}><option>Starter</option><option>Pro</option></select></div>
       </div>
-      <div className="form-row"><label className="label">Location</label><input className="input" value={f.location} onChange={e=>s('location')(e.target.value)} placeholder="Connaught Place, New Delhi"/></div>
+      <div className="form-row"><label className="label">Location</label><input className="input" style={{padding:'12px',borderRadius:10}} value={f.location} onChange={e=>s('location')(e.target.value)} placeholder="City, Area"/></div>
       <div className="form-row">
         <label className="label">Google Place ID</label>
-        <input className="input" value={f.google_place_id} onChange={e=>s('google_place_id')(e.target.value)} placeholder="ChIJN1t_tDeuEmsRUsoy" style={{fontFamily:'monospace'}}/>
-        <div style={{fontSize:10,color:'var(--muted)',marginTop:3}}>Google Maps → search business → Share → copy ID from link</div>
+        <input className="input" style={{padding:'12px',borderRadius:10,fontFamily:'monospace',fontSize:13}} value={f.google_place_id} onChange={e=>s('google_place_id')(e.target.value)} placeholder="ChIJN1t_tDeuEmsRUsoy"/>
       </div>
-      <div style={{height:1,background:'var(--b1)',margin:'6px 0 14px'}}/>
-      <div style={{fontSize:11,fontWeight:700,color:'var(--gold)',textTransform:'uppercase',letterSpacing:'.06em',marginBottom:10}}>Reward Settings</div>
-      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:'0 10px'}}>
-        <div className="form-row"><label className="label">Reward Offer</label><input className="input" value={f.reward_offer} onChange={e=>s('reward_offer')(e.target.value)} placeholder="20% OFF"/></div>
-        <div className="form-row"><label className="label">Min Order (₹)</label><input className="input" type="number" value={f.reward_min_order} onChange={e=>s('reward_min_order')(e.target.value)}/></div>
-        <div className="form-row"><label className="label">Valid (days)</label><input className="input" type="number" value={f.coupon_validity_days} onChange={e=>s('coupon_validity_days')(e.target.value)}/></div>
+      
+      <div style={{height:1,background:'rgba(255,255,255,0.06)',margin:'20px 0 24px'}}/>
+      <div style={{fontSize:12,fontWeight:800,color:'#A1A1AA',textTransform:'uppercase',letterSpacing:'.1em',marginBottom:16,fontFamily:"'Inter',sans-serif"}}>Reward Configuration</div>
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:'0 16px'}}>
+        <div className="form-row"><label className="label">Offer</label><input className="input" style={{padding:'12px',borderRadius:10}} value={f.reward_offer} onChange={e=>s('reward_offer')(e.target.value)} placeholder="20% OFF"/></div>
+        <div className="form-row"><label className="label">Min (₹)</label><input className="input" style={{padding:'12px',borderRadius:10}} type="number" value={f.reward_min_order} onChange={e=>s('reward_min_order')(e.target.value)}/></div>
+        <div className="form-row"><label className="label">Valid Days</label><input className="input" style={{padding:'12px',borderRadius:10}} type="number" value={f.coupon_validity_days} onChange={e=>s('coupon_validity_days')(e.target.value)}/></div>
       </div>
-      <div style={{height:1,background:'var(--b1)',margin:'6px 0 14px'}}/>
-      <div style={{fontSize:11,fontWeight:700,color:'var(--gold)',textTransform:'uppercase',letterSpacing:'.06em',marginBottom:10}}>Brand Owner Login</div>
-      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'0 10px'}}>
-        <div className="form-row"><label className="label">Owner Name *</label><input className="input" value={f.owner_name} onChange={e=>s('owner_name')(e.target.value)} placeholder="John Smith"/></div>
-        <div className="form-row"><label className="label">Owner Email *</label><input className="input" type="email" value={f.owner_email} onChange={e=>s('owner_email')(e.target.value)} placeholder="owner@brand.com"/></div>
-        <div className="form-row"><label className="label">Phone</label><input className="input" value={f.owner_phone} onChange={e=>s('owner_phone')(e.target.value)} placeholder="+91 98765 43210"/></div>
-        <div className="form-row"><label className="label">Password</label><input className="input" value={f.owner_password} onChange={e=>s('owner_password')(e.target.value)} placeholder="Brand@123"/></div>
+      
+      <div style={{height:1,background:'rgba(255,255,255,0.06)',margin:'20px 0 24px'}}/>
+      <div style={{fontSize:12,fontWeight:800,color:'#A1A1AA',textTransform:'uppercase',letterSpacing:'.1em',marginBottom:16,fontFamily:"'Inter',sans-serif"}}>Brand Owner Credentials</div>
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'0 16px'}}>
+        <div className="form-row"><label className="label">Owner Name *</label><input className="input" style={{padding:'12px',borderRadius:10}} value={f.owner_name} onChange={e=>s('owner_name')(e.target.value)} placeholder="John Smith"/></div>
+        <div className="form-row"><label className="label">Email Address *</label><input className="input" style={{padding:'12px',borderRadius:10}} type="email" value={f.owner_email} onChange={e=>s('owner_email')(e.target.value)} placeholder="owner@brand.com"/></div>
+        <div className="form-row"><label className="label">Phone Number</label><input className="input" style={{padding:'12px',borderRadius:10}} value={f.owner_phone} onChange={e=>s('owner_phone')(e.target.value)} placeholder="+91 98765 43210"/></div>
+        <div className="form-row"><label className="label">Temporary Password</label><input className="input" style={{padding:'12px',borderRadius:10}} value={f.owner_password} onChange={e=>s('owner_password')(e.target.value)} placeholder="Brand@123"/></div>
       </div>
-      <div style={{display:'flex',gap:10,marginTop:4}}>
-        <button className="btn primary" style={{flex:2,justifyContent:'center',padding:12,fontSize:14}} disabled={loading} onClick={async()=>{
+      
+      <div style={{display:'flex',gap:12,marginTop:16}}>
+        <button className="btn primary" style={{flex:2,justifyContent:'center',padding:'14px',fontSize:14,borderRadius:12}} disabled={loading} onClick={async()=>{
           if (!f.name.trim()) { setError('Brand name is required'); return }
           if (!f.owner_email.trim()) { setError('Owner email is required'); return }
           if (!f.owner_name.trim()) { setError('Owner name is required'); return }
           setLoading(true); setError('')
           try { await onAdd(f) }
           catch(e) { setError(e.message); setLoading(false) }
-        }}>{loading?'Creating...':'✓ Create Brand'}</button>
-        <button className="btn" style={{flex:1,justifyContent:'center'}} onClick={onClose}>Cancel</button>
+        }}>{loading?'Creating...':'+ Create New Brand'}</button>
+        <button className="btn" style={{flex:1,justifyContent:'center',padding:'14px',borderRadius:12,background:'rgba(255,255,255,0.05)',color:'#fff',border:'1px solid rgba(255,255,255,0.1)'}} onClick={onClose}>Cancel</button>
       </div>
     </>
   )
@@ -688,7 +751,6 @@ function ImageUploadField({ label, value, onChange, height=80 }) {
     if (file.size > 5 * 1024 * 1024) { alert('File too large. Max 5MB.'); return }
     setUploading(true)
     try {
-      // Convert to base64 data URI — stored directly, no external service needed
       const reader = new FileReader()
       reader.onload = (e) => { onChange(e.target.result); setUploading(false) }
       reader.onerror = () => { alert('Failed to read file'); setUploading(false) }
@@ -698,17 +760,17 @@ function ImageUploadField({ label, value, onChange, height=80 }) {
 
   return (
     <div className="form-row">
-      <label className="label">{label}</label>
-      <div style={{display:'flex',gap:0,marginBottom:8,background:'var(--c2)',borderRadius:8,border:'1px solid var(--b1)',overflow:'hidden'}}>
+      {label && <label className="label">{label}</label>}
+      <div style={{display:'flex',gap:0,marginBottom:12,background:'rgba(0,0,0,0.3)',borderRadius:10,border:'1px solid rgba(255,255,255,0.08)',overflow:'hidden'}}>
         {['url','upload'].map(t=>(
           <button key={t} onClick={()=>setTab(t)}
-            style={{flex:1,padding:'6px',background:tab===t?'rgba(233,184,74,.15)':'transparent',border:'none',color:tab===t?'var(--gold)':'var(--muted)',fontSize:11,fontWeight:700,cursor:'pointer',fontFamily:'inherit',textTransform:'uppercase',letterSpacing:'.05em',transition:'all .15s'}}>
+            style={{flex:1,padding:'8px',background:tab===t?'rgba(245,195,98,.15)':'transparent',border:'none',color:tab===t?'#F5C362':'#888',fontSize:12,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",textTransform:'uppercase',letterSpacing:'.05em',transition:'all .2s'}}>
             {t==='url'?'🔗 Paste URL':'📁 Upload File'}
           </button>
         ))}
       </div>
       {tab==='url' ? (
-        <input className="input" placeholder="https://drive.google.com/... or any image URL"
+        <input className="input" style={{padding:'12px',borderRadius:10}} placeholder="https://... direct image URL"
           value={value?.startsWith('data:') ? '' : (value||'')}
           onChange={e=>onChange(e.target.value)}/>
       ) : (
@@ -716,34 +778,33 @@ function ImageUploadField({ label, value, onChange, height=80 }) {
           onClick={()=>fileRef.current?.click()}
           onDragOver={e=>e.preventDefault()}
           onDrop={e=>{e.preventDefault();handleFile(e.dataTransfer.files[0])}}
-          style={{border:'2px dashed rgba(233,184,74,.3)',borderRadius:10,padding:'20px',textAlign:'center',cursor:'pointer',background:'rgba(233,184,74,.03)',transition:'all .15s'}}
-          onMouseEnter={e=>e.currentTarget.style.borderColor='rgba(233,184,74,.6)'}
-          onMouseLeave={e=>e.currentTarget.style.borderColor='rgba(233,184,74,.3)'}>
-          <div style={{fontSize:24,marginBottom:6}}>📸</div>
-          <div style={{fontSize:12,color:'var(--muted2)',fontWeight:600}}>
-            {uploading ? 'Processing...' : 'Click or drag & drop'}
+          style={{border:'2px dashed rgba(245,195,98,.3)',borderRadius:12,padding:'32px 20px',textAlign:'center',cursor:'pointer',background:'rgba(245,195,98,.03)',transition:'all .2s'}}
+          onMouseEnter={e=>e.currentTarget.style.borderColor='rgba(245,195,98,.6)'}
+          onMouseLeave={e=>e.currentTarget.style.borderColor='rgba(245,195,98,.3)'}>
+          <div style={{fontSize:32,marginBottom:8}}>📸</div>
+          <div style={{fontSize:14,color:'#EDEDED',fontWeight:600,fontFamily:"'Inter',sans-serif",marginBottom:4}}>
+            {uploading ? 'Processing Image...' : 'Click to browse or drag & drop'}
           </div>
-          <div style={{fontSize:10,color:'var(--muted)',marginTop:3}}>JPG, PNG, WebP · Max 5MB · Recommended: 1200×500px</div>
+          <div style={{fontSize:12,color:'#888',fontFamily:"'Inter',sans-serif"}}>JPG, PNG, WebP · Max 5MB</div>
           <input ref={fileRef} type="file" accept="image/*" style={{display:'none'}}
             onChange={e=>handleFile(e.target.files[0])}/>
         </div>
       )}
       {value && (
-        <div style={{position:'relative',marginTop:8}}>
-          <img src={value} alt="" style={{width:'100%',height,objectFit:'cover',borderRadius:8,display:'block'}}
+        <div style={{position:'relative',marginTop:12,borderRadius:12,overflow:'hidden',border:'1px solid rgba(255,255,255,0.1)'}}>
+          <img src={value} alt="" style={{width:'100%',height,objectFit:'cover',display:'block'}}
             onError={e=>e.target.style.display='none'}/>
           <button onClick={()=>onChange('')}
-            style={{position:'absolute',top:6,right:6,background:'rgba(0,0,0,.7)',border:'none',borderRadius:'50%',width:22,height:22,color:'white',cursor:'pointer',fontSize:12,display:'flex',alignItems:'center',justifyContent:'center'}}>
+            style={{position:'absolute',top:8,right:8,background:'rgba(0,0,0,.7)',border:'none',borderRadius:'50%',width:28,height:28,color:'white',cursor:'pointer',fontSize:14,display:'flex',alignItems:'center',justifyContent:'center',backdropFilter:'blur(4px)'}}>
             ✕
           </button>
-          {value.startsWith('data:') && <div style={{position:'absolute',bottom:6,left:6,background:'rgba(61,214,140,.9)',borderRadius:4,padding:'2px 6px',fontSize:10,fontWeight:700,color:'#000'}}>✓ Uploaded</div>}
         </div>
       )}
     </div>
   )
 }
 
-function AdForm({ onClose, onAdd, brands, initial, submitLabel='Create Ad' }) {
+function AdForm({ onClose, onAdd, brands, initial, submitLabel='Create Campaign' }) {
   const [f,setF] = useState({
     brand_id:    initial?.brand_id    || brands[0]?.id || '',
     title:       initial?.title       || '',
@@ -761,60 +822,59 @@ function AdForm({ onClose, onAdd, brands, initial, submitLabel='Create Ad' }) {
 
   return (
     <>
-      <div className="form-row"><label className="label">Brand</label>
-        <select className="input" value={f.brand_id} onChange={e=>setF(p=>({...p,brand_id:e.target.value}))}>
+      <div className="form-row"><label className="label">Target Brand</label>
+        <select className="input" style={{padding:'12px',borderRadius:10}} value={f.brand_id} onChange={e=>setF(p=>({...p,brand_id:e.target.value}))}>
           {brands.map(b=><option key={b.id} value={b.id}>{b.emoji} {b.name}</option>)}
         </select>
       </div>
-      <div className="form-row"><label className="label">Ad Title</label>
-        <input className="input" placeholder="e.g. Summer Special — 30% OFF" value={f.title} onChange={e=>setF(p=>({...p,title:e.target.value}))}/>
+      <div className="form-row"><label className="label">Campaign Headline</label>
+        <input className="input" style={{padding:'12px',borderRadius:10}} placeholder="e.g. Summer Special — 30% OFF" value={f.title} onChange={e=>setF(p=>({...p,title:e.target.value}))}/>
       </div>
-      <div className="form-row"><label className="label">Description</label>
-        <textarea className="input" style={{height:60,resize:'none'}} placeholder="Short promo text shown under the ad..." value={f.description} onChange={e=>setF(p=>({...p,description:e.target.value}))}/>
+      <div className="form-row"><label className="label">Description / Subtext</label>
+        <textarea className="input" style={{height:80,resize:'none',padding:'12px',borderRadius:10}} placeholder="Short promotional text shown beneath the media..." value={f.description} onChange={e=>setF(p=>({...p,description:e.target.value}))}/>
       </div>
 
-      {/* Media type tabs */}
       <div className="form-row">
-        <label className="label">Media</label>
-        <div style={{display:'flex',gap:0,marginBottom:10,background:'var(--c2)',borderRadius:8,border:'1px solid var(--b1)',overflow:'hidden'}}>
-          {[{id:'image',lbl:'🖼 Image'},{id:'video',lbl:'▶ YouTube Video'}].map(t=>(
+        <label className="label">Ad Media Content</label>
+        <div style={{display:'flex',gap:0,marginBottom:16,background:'rgba(0,0,0,0.3)',borderRadius:10,border:'1px solid rgba(255,255,255,0.08)',overflow:'hidden'}}>
+          {[{id:'image',lbl:'🖼 Image Upload'},{id:'video',lbl:'▶ YouTube Link'}].map(t=>(
             <button key={t.id} onClick={()=>setMediaTab(t.id)}
-              style={{flex:1,padding:'7px',background:mediaTab===t.id?'rgba(233,184,74,.15)':'transparent',border:'none',color:mediaTab===t.id?'var(--gold)':'var(--muted)',fontSize:11,fontWeight:700,cursor:'pointer',fontFamily:'inherit',transition:'all .15s'}}>
+              style={{flex:1,padding:'10px',background:mediaTab===t.id?'rgba(245,195,98,.15)':'transparent',border:'none',color:mediaTab===t.id?'#F5C362':'#888',fontSize:13,fontWeight:700,cursor:'pointer',fontFamily:"'Inter',sans-serif",transition:'all .2s'}}>
               {t.lbl}
             </button>
           ))}
         </div>
         {mediaTab==='image' ? (
-          <ImageUploadField label="" value={f.image_url} onChange={v=>setF(p=>({...p,image_url:v}))} height={90}/>
+          <ImageUploadField label="" value={f.image_url} onChange={v=>setF(p=>({...p,image_url:v}))} height={140}/>
         ) : (
-          <>
-            <input className="input" placeholder="https://youtube.com/watch?v=... or youtu.be/..."
+          <div style={{background:'rgba(255,255,255,0.02)',padding:16,borderRadius:12,border:'1px solid rgba(255,255,255,0.05)'}}>
+            <input className="input" style={{padding:'12px',borderRadius:10}} placeholder="https://youtube.com/watch?v=..."
               value={f.video_url} onChange={e=>setF(p=>({...p,video_url:e.target.value}))}/>
-            <div style={{fontSize:10,color:'var(--muted)',marginTop:3}}>Paste any YouTube link — it will play inline in the ad</div>
+            <div style={{fontSize:12,color:'#888',marginTop:8,fontFamily:"'Inter',sans-serif"}}>Paste any public YouTube link. It will embed cleanly into the ad card.</div>
             {ytId(f.video_url) && (
-              <div style={{marginTop:8,borderRadius:8,overflow:'hidden',aspectRatio:'16/9'}}>
+              <div style={{marginTop:16,borderRadius:12,overflow:'hidden',aspectRatio:'16/9',border:'1px solid rgba(255,255,255,0.1)'}}>
                 <iframe width="100%" height="100%" style={{border:'none',display:'block'}}
                   src={`https://www.youtube.com/embed/${ytId(f.video_url)}?autoplay=0&rel=0`}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen title="preview"/>
               </div>
             )}
-          </>
+          </div>
         )}
       </div>
 
-      <div style={{display:'flex',gap:8,marginTop:4}}>
-        <button className="btn primary" style={{flex:1,justifyContent:'center'}} disabled={saving}
+      <div style={{display:'flex',gap:12,marginTop:24}}>
+        <button className="btn primary" style={{flex:2,justifyContent:'center',padding:'14px',borderRadius:12,fontSize:14}} disabled={saving}
           onClick={async()=>{setSaving(true);try{await onAdd(f)}catch(e){alert(e.message)}setSaving(false)}}>
           {saving?'Saving...':submitLabel}
         </button>
-        <button className="btn" style={{flex:1,justifyContent:'center'}} onClick={onClose}>Cancel</button>
+        <button className="btn" style={{flex:1,justifyContent:'center',padding:'14px',borderRadius:12,background:'rgba(255,255,255,0.05)',color:'#fff',border:'1px solid rgba(255,255,255,0.1)'}} onClick={onClose}>Cancel</button>
       </div>
     </>
   )
 }
 
-function BannerForm({ onClose, onAdd, brands, initial, submitLabel='Add Banner' }) {
+function BannerForm({ onClose, onAdd, brands, initial, submitLabel='Save Banner' }) {
   const [f,setF] = useState({
     brand_id:  initial?.brand_id  || brands[0]?.id || '',
     title:     initial?.title     || '',
@@ -824,28 +884,32 @@ function BannerForm({ onClose, onAdd, brands, initial, submitLabel='Add Banner' 
   const [saving, setSaving] = useState(false)
   return (
     <>
-      <div style={{background:'rgba(233,184,74,.06)',border:'1px solid rgba(233,184,74,.15)',borderRadius:10,padding:'10px 14px',fontSize:12,color:'rgba(237,233,226,.6)',marginBottom:14,lineHeight:1.7}}>
-        📐 <strong style={{color:'var(--gold)'}}>Recommended banner size: 1200 × 500px</strong><br/>
-        Ratio 2.4:1 · JPG/PNG/WebP · Max 5MB · Or paste a Google Drive / any image URL
+      <div style={{background:'linear-gradient(135deg,rgba(245,195,98,0.05),transparent)',border:'1px solid rgba(245,195,98,.2)',borderRadius:12,padding:'16px',fontSize:13,color:'#A1A1AA',marginBottom:20,lineHeight:1.7,fontFamily:"'Inter',sans-serif"}}>
+        <strong style={{color:'#F5C362',display:'block',marginBottom:4}}>📐 Recommended aspect ratio: 2.4:1 (e.g. 1200×500px)</strong>
+        Supports JPG, PNG, WebP up to 5MB. Banners rotate automatically every 3 seconds on the consumer discovery page.
       </div>
-      <div className="form-row"><label className="label">Brand</label>
-        <select className="input" value={f.brand_id} onChange={e=>setF(p=>({...p,brand_id:e.target.value}))}>
+      <div className="form-row"><label className="label">Target Brand</label>
+        <select className="input" style={{padding:'12px',borderRadius:10}} value={f.brand_id} onChange={e=>setF(p=>({...p,brand_id:e.target.value}))}>
           {brands.map(b=><option key={b.id} value={b.id}>{b.emoji} {b.name}</option>)}
         </select>
       </div>
-      <div className="form-row"><label className="label">Headline</label>
-        <input className="input" placeholder="e.g. Get 30% OFF this weekend only!" value={f.title} onChange={e=>setF(p=>({...p,title:e.target.value}))}/>
+      <div className="form-row"><label className="label">Headline Text</label>
+        <input className="input" style={{padding:'12px',borderRadius:10}} placeholder="e.g. Get 30% OFF this weekend only!" value={f.title} onChange={e=>setF(p=>({...p,title:e.target.value}))}/>
       </div>
-      <div className="form-row"><label className="label">Sub-text <span style={{color:'var(--muted)',fontWeight:400}}>(optional)</span></label>
-        <input className="input" placeholder="e.g. Valid till Sunday · Min ₹500" value={f.subtitle} onChange={e=>setF(p=>({...p,subtitle:e.target.value}))}/>
+      <div className="form-row"><label className="label">Sub-text <span style={{color:'#888',fontWeight:400}}>(optional)</span></label>
+        <input className="input" style={{padding:'12px',borderRadius:10}} placeholder="e.g. Valid till Sunday · Min ₹500" value={f.subtitle} onChange={e=>setF(p=>({...p,subtitle:e.target.value}))}/>
       </div>
-      <ImageUploadField label="Banner Image" value={f.image_url} onChange={v=>setF(p=>({...p,image_url:v}))} height={110}/>
-      <div style={{display:'flex',gap:8,marginTop:4}}>
-        <button className="btn primary" style={{flex:1,justifyContent:'center'}} disabled={saving}
+      
+      <div style={{marginTop:8}}>
+        <ImageUploadField label="Banner Background Image" value={f.image_url} onChange={v=>setF(p=>({...p,image_url:v}))} height={160}/>
+      </div>
+      
+      <div style={{display:'flex',gap:12,marginTop:24}}>
+        <button className="btn primary" style={{flex:2,justifyContent:'center',padding:'14px',borderRadius:12,fontSize:14}} disabled={saving}
           onClick={async()=>{setSaving(true);try{await onAdd(f)}catch(e){alert(e.message)}setSaving(false)}}>
           {saving?'Saving...':submitLabel}
         </button>
-        <button className="btn" style={{flex:1,justifyContent:'center'}} onClick={onClose}>Cancel</button>
+        <button className="btn" style={{flex:1,justifyContent:'center',padding:'14px',borderRadius:12,background:'rgba(255,255,255,0.05)',color:'#fff',border:'1px solid rgba(255,255,255,0.1)'}} onClick={onClose}>Cancel</button>
       </div>
     </>
   )
