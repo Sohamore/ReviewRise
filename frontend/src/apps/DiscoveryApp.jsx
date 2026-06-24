@@ -162,244 +162,363 @@ function ProfilePage({ token, onLogout }) {
   const nextTier  = TIERS.find(t => pts < t.points)
 
   return (
-    <div>
-      {/* ── Avatar card ── */}
-      <div style={{background:'#0A0A0A',border:'1px solid rgba(255,255,255,.1)',borderRadius:0,padding:24,marginBottom:16,textAlign:'center'}}>
-        <div style={{width:64,height:64,background:'#222',border:'1px solid rgba(255,255,255,.15)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:24,fontWeight:600,color:'white',margin:'0 auto 12px'}}>
+    <div className="fade" style={{maxWidth: 800, margin: '0 auto', paddingTop: 40}}>
+      {/* ── Page Header ── */}
+      <div style={{ textAlign: 'center', marginBottom: 48, position: 'relative' }}>
+        <div style={{ position: 'absolute', top: -50, left: '50%', transform: 'translateX(-50%)', width: 200, height: 200, background: '#E9B84A', filter: 'blur(120px)', opacity: 0.15, pointerEvents: 'none' }} />
+        <h1 style={{ fontFamily: "'Playfair Display', serif", fontSize: 48, fontWeight: 500, color: '#fff', letterSpacing: '-0.02em', marginBottom: 8, position: 'relative' }}>
+          My Rewards
+        </h1>
+        <p style={{ fontFamily: 'Inter,sans-serif', fontSize: 16, color: '#A1A1AA', fontWeight: 300, position: 'relative' }}>
+          Manage your points, profile, and exclusive offers.
+        </p>
+      </div>
+
+      {/* ── Avatar & Stats Card ── */}
+      <div style={{
+        background: 'linear-gradient(145deg, rgba(20,20,20,0.8) 0%, rgba(10,10,10,0.9) 100%)',
+        border: '1px solid rgba(255,255,255,0.08)',
+        borderRadius: '24px',
+        padding: '40px',
+        marginBottom: 40,
+        boxShadow: '0 16px 48px rgba(0,0,0,0.3)',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        position: 'relative',
+        overflow: 'hidden'
+      }}>
+        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2, background: 'linear-gradient(90deg, transparent, #E9B84A, transparent)', opacity: 0.5 }} />
+        
+        <div style={{
+          width: 80, height: 80,
+          background: 'linear-gradient(135deg, #2A2A2A, #111)',
+          border: '1px solid rgba(233,184,74,0.4)',
+          borderRadius: '50%',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          fontSize: 32, fontWeight: 500, color: '#E9B84A',
+          marginBottom: 16,
+          boxShadow: '0 8px 24px rgba(233,184,74,0.15), inset 0 2px 8px rgba(255,255,255,0.1)'
+        }}>
           {profile.name?.[0]}
         </div>
-        <div style={{fontFamily:"'Inter',sans-serif",fontSize:20,fontWeight:600,marginBottom:3,color:'#fff',letterSpacing:'-0.02em'}}>{profile.name}</div>
-        <div style={{fontSize:13,color:'#888',marginBottom:16,fontFamily:'Inter,sans-serif'}}>{profile.email}</div>
-        <div style={{display:'flex',background:'#111',padding:'14px 0',border:'1px solid rgba(255,255,255,.08)'}}>
+        
+        <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 28, fontWeight: 500, color: '#fff', letterSpacing: '-0.01em', marginBottom: 4 }}>{profile.name}</div>
+        <div style={{ fontSize: 14, color: '#888', marginBottom: 32, fontFamily: 'Inter,sans-serif', fontWeight: 300 }}>{profile.email}</div>
+        
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 20, width: '100%' }}>
           {[
-            { val: pts,    lbl:'Points' },
-            { val: active, lbl:'Active' },
-            { val: used,   lbl:'Used'   },
-          ].map((s,i) => (
-            <div key={s.lbl} style={{flex:1,textAlign:'center',borderRight:i<2?'1px solid rgba(255,255,255,.08)':'none'}}>
-              <div style={{fontWeight:600,fontSize:22,color:'#EDEDED',fontFamily:"'Inter',sans-serif"}}>{s.val}</div>
-              <div style={{fontSize:12,color:'#888',fontFamily:'Inter,sans-serif',marginTop:2}}>{s.lbl}</div>
+            { val: pts,    lbl: 'Total Points', color: '#E9B84A' },
+            { val: active, lbl: 'Active Rewards', color: '#3DD68C' },
+            { val: used,   lbl: 'Used Rewards', color: '#EDEDED' },
+          ].map((s, i) => (
+            <div key={s.lbl} style={{
+              background: 'rgba(0,0,0,0.4)',
+              border: '1px solid rgba(255,255,255,0.05)',
+              borderRadius: '16px',
+              padding: '24px 20px',
+              textAlign: 'center'
+            }}>
+              <div style={{ fontWeight: 500, fontSize: 36, color: s.color, fontFamily: "'Playfair Display', serif", lineHeight: 1, marginBottom: 8 }}>{s.val}</div>
+              <div style={{ fontSize: 12, color: '#888', fontFamily: 'Inter,sans-serif', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600 }}>{s.lbl}</div>
             </div>
           ))}
         </div>
+        
         {nextTier && pts > 0 && (
-          <div style={{marginTop:14}}>
-            <div style={{background:'rgba(255,255,255,.08)',borderRadius:0,height:4,overflow:'hidden'}}>
-              <div style={{height:'100%',background:'#EDEDED',width:`${Math.min(100,(pts/nextTier.points)*100)}%`,transition:'width .5s ease-out'}}/>
+          <div style={{ marginTop: 32, width: '100%', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)', padding: '24px', borderRadius: '16px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16, fontSize: 13, fontFamily: 'Inter,sans-serif', fontWeight: 500 }}>
+              <span style={{color: '#EDEDED', textTransform: 'uppercase', letterSpacing: '0.05em', fontSize: 12}}>Progress to {nextTier.label}</span>
+              <span style={{color: '#E9B84A', fontWeight: 600}}>{pts} / {nextTier.points} pts</span>
             </div>
-            <div style={{fontSize:12,color:'#666',marginTop:6,fontFamily:'Inter,sans-serif'}}>{pts}/{nextTier.points} pts → {nextTier.discount}</div>
+            <div style={{ background: 'rgba(0,0,0,0.5)', borderRadius: '100px', height: 6, overflow: 'hidden', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.5)' }}>
+              <div style={{ height: '100%', background: 'linear-gradient(90deg, #d89e34, #F5C362)', width: `${Math.min(100,(pts/nextTier.points)*100)}%`, transition: 'width 1s cubic-bezier(0.16, 1, 0.3, 1)', borderRadius: '100px' }} />
+            </div>
+            <div style={{ fontSize: 13, color: '#888', marginTop: 16, fontFamily: 'Inter,sans-serif', textAlign: 'center' }}>
+              Earn <span style={{color: '#EDEDED', fontWeight: 500}}>{nextTier.points - pts} more points</span> to unlock <strong style={{color: '#fff'}}>{nextTier.discount}</strong>
+            </div>
           </div>
         )}
       </div>
 
       {/* ── Points Redemption ── */}
-      <div style={{background:'#0A0A0A',border:'1px solid rgba(255,255,255,.1)',borderRadius:0,padding:20,marginBottom:16}}>
-        <div style={{fontWeight:600,fontSize:16,marginBottom:6,fontFamily:"'Inter',sans-serif"}}>Redeem Points</div>
-        <div style={{fontSize:13,color:'#888',marginBottom:16,fontFamily:'Inter,sans-serif',lineHeight:1.6}}>
-          You have <strong style={{color:'#EDEDED'}}>{pts} points</strong>
-          {' '}· Earn 50 pts per review · 25 bonus for 5★
+      <div style={{ marginBottom: 48 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24 }}>
+          <div style={{ width: 32, height: 32, borderRadius: '8px', background: 'rgba(233,184,74,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#E9B84A' }}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path></svg>
+          </div>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 28, fontWeight: 500, color: '#fff' }}>Redeem Points</h2>
         </div>
 
         {redeemOk && (
-          <div style={{background:'rgba(61,214,140,.05)',border:'1px solid rgba(61,214,140,.2)',borderRadius:0,padding:18,textAlign:'center',marginBottom:14,animation:'pop .3s ease-out both'}}>
-            <div style={{fontWeight:600,marginBottom:6,fontFamily:"'Inter',sans-serif",fontSize:16}}>Redeemed!</div>
-            <div style={{fontFamily:'monospace',fontSize:18,color:'#3DD68C',letterSpacing:'.1em',marginBottom:4}}>{redeemOk.code}</div>
-            <div style={{fontSize:13,color:'#888',fontFamily:'Inter,sans-serif'}}>{redeemOk.discount} · valid 30 days</div>
+          <div style={{ background: 'rgba(61,214,140,.08)', border: '1px solid rgba(61,214,140,.3)', borderRadius: '16px', padding: '24px', textAlign: 'center', marginBottom: 24, animation: 'pop .4s cubic-bezier(0.16, 1, 0.3, 1) both', boxShadow: '0 8px 32px rgba(61,214,140,0.15)' }}>
+            <div style={{ fontWeight: 600, marginBottom: 8, fontFamily: "'Inter',sans-serif", fontSize: 18, color: '#3DD68C' }}>Successfully Redeemed!</div>
+            <div style={{ fontFamily: 'monospace', fontSize: 24, color: '#fff', letterSpacing: '.15em', marginBottom: 12, background: 'rgba(0,0,0,0.3)', display: 'inline-block', padding: '10px 28px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.1)' }}>{redeemOk.code}</div>
+            <div style={{ fontSize: 14, color: '#A1A1AA', fontFamily: 'Inter,sans-serif' }}>{redeemOk.discount} · Valid for 30 days</div>
           </div>
         )}
 
-        <div style={{display:'flex',flexDirection:'column',gap:8}}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 16 }}>
           {TIERS.map(tier => {
             const canRedeem = pts >= tier.points
             return (
               <div key={tier.points} style={{
-                background: canRedeem ? 'rgba(255,255,255,.03)' : 'transparent',
-                border:`1px solid ${canRedeem?'rgba(255,255,255,.15)':'rgba(255,255,255,.06)'}`,
-                borderRadius:0,padding:'12px 16px',display:'flex',alignItems:'center',gap:14,
-                opacity: canRedeem ? 1 : 0.5,
+                background: canRedeem ? `linear-gradient(145deg, rgba(20,20,20,0.8) 0%, ${tier.color}11 100%)` : 'rgba(255,255,255,0.02)',
+                border: `1px solid ${canRedeem ? tier.color + '44' : 'rgba(255,255,255,0.05)'}`,
+                borderRadius: '16px', padding: '24px', display: 'flex', alignItems: 'center', gap: 24,
+                transition: 'all .3s ease',
+                boxShadow: canRedeem ? `0 8px 24px ${tier.color}11` : 'none',
               }}>
-                <div style={{width:36,height:36,background:'rgba(255,255,255,.05)',border:`1px solid rgba(255,255,255,.1)`,display:'flex',alignItems:'center',justifyContent:'center',fontSize:16,flexShrink:0}}>
-                  {tier.label==='Bronze'?'🥉':tier.label==='Silver'?'🥈':'🥇'}
+                <div style={{ width: 56, height: 56, background: `linear-gradient(135deg, ${tier.color}33, ${tier.color}11)`, border: `1px solid ${tier.color}55`, borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: `inset 0 2px 10px ${tier.color}22` }}>
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke={tier.color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="8" r="7"></circle>
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                  </svg>
                 </div>
-                <div style={{flex:1}}>
-                  <div style={{fontWeight:600,fontSize:14,color:tier.color,fontFamily:'Inter,sans-serif'}}>{tier.label} · {tier.discount}</div>
-                  <div style={{fontSize:12,color:'#666',fontFamily:'Inter,sans-serif',marginTop:2}}>Spend {tier.points} pts · Min ₹{tier.min}</div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontWeight: 600, fontSize: 20, color: canRedeem ? '#fff' : '#A1A1AA', fontFamily: "'Playfair Display', serif", marginBottom: 6, letterSpacing: '-0.01em' }}>
+                    {tier.label} Tier <span style={{color: tier.color, marginLeft: 12}}>{tier.discount}</span>
+                  </div>
+                  <div style={{ fontSize: 13, color: '#888', fontFamily: 'Inter,sans-serif', fontWeight: 400 }}>
+                    Spend <span style={{color: '#EDEDED'}}>{tier.points} pts</span> · Min. order ₹{tier.min}
+                  </div>
                 </div>
                 <button disabled={!canRedeem || redeeming===tier.points}
                   onClick={()=>redeem(tier)}
                   style={{
-                    background: canRedeem ? '#EDEDED' : 'rgba(255,255,255,.05)',
-                    border:'none',borderRadius:0,padding:'8px 16px',
-                    color: canRedeem ? '#050505' : '#555',
-                    fontSize:12,fontWeight:600,cursor:canRedeem?'pointer':'not-allowed',
-                    fontFamily:'Inter,sans-serif',whiteSpace:'nowrap',
-                    transition:'all .2s',
+                    background: canRedeem ? tier.color : 'rgba(255,255,255,.05)',
+                    border: 'none', borderRadius: '100px', padding: '14px 28px',
+                    color: canRedeem ? '#000' : '#555',
+                    fontSize: 14, fontWeight: 700, cursor: canRedeem ? 'pointer' : 'not-allowed',
+                    fontFamily: 'Inter,sans-serif', whiteSpace: 'nowrap',
+                    transition: 'all .2s',
+                    boxShadow: canRedeem ? `0 4px 16px ${tier.color}44` : 'none'
                   }}>
-                  {redeeming===tier.points ? '...' : canRedeem ? 'Redeem' : `Need ${tier.points-pts} more`}
+                  {redeeming===tier.points ? 'Processing...' : canRedeem ? 'Redeem Now' : `Need ${tier.points-pts} more`}
                 </button>
               </div>
             )
           })}
         </div>
-
-        <div style={{marginTop:12,fontSize:12,color:'#555',lineHeight:1.8,fontFamily:'Inter,sans-serif'}}>
-          How to earn: <span style={{color:'#888'}}>+50 per review · +25 bonus 5★ · +20 watch 3 ads · +100 first review</span>
+        <div style={{ marginTop: 24, fontSize: 13, color: '#666', fontFamily: 'Inter,sans-serif', textAlign: 'center', background: 'rgba(255,255,255,0.02)', padding: '16px', borderRadius: '12px', border: '1px dashed rgba(255,255,255,0.05)' }}>
+          <strong style={{color: '#888'}}>Ways to earn:</strong> <span style={{color: '#A1A1AA'}}>+50 per review · +25 bonus for 5★ · +20 watch 3 ads · +100 first review</span>
         </div>
       </div>
 
-      {/* ── Profile details ── */}
-      <div style={{background:'#0A0A0A',border:'1px solid rgba(255,255,255,.1)',borderRadius:0,padding:20,marginBottom:16}}>
-        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:16}}>
-          <div style={{fontWeight:600,fontSize:16,fontFamily:"'Inter',sans-serif"}}>My Details</div>
+      {/* ── My Details ── */}
+      <div style={{ marginBottom: 48 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div style={{ width: 32, height: 32, borderRadius: '8px', background: 'rgba(255,255,255,0.05)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#EDEDED' }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 28, fontWeight: 500, color: '#fff' }}>My Details</h2>
+          </div>
           <button onClick={()=>setEditing(!editing)}
-            style={{fontSize:12,background:'transparent',border:'1px solid rgba(255,255,255,.15)',borderRadius:0,padding:'6px 14px',color:'#A1A1AA',cursor:'pointer',fontFamily:'Inter,sans-serif',fontWeight:500,transition:'all .2s'}}>
-            {editing ? 'Cancel' : 'Edit'}
+            style={{ fontSize: 13, background: editing ? 'rgba(255,255,255,0.1)' : 'transparent', border: '1px solid rgba(255,255,255,.15)', borderRadius: '100px', padding: '8px 20px', color: '#EDEDED', cursor: 'pointer', fontFamily: 'Inter,sans-serif', fontWeight: 500, transition: 'all .2s' }}>
+            {editing ? 'Cancel' : 'Edit Profile'}
           </button>
         </div>
 
-        {/* Email — always locked */}
-        <div style={{marginBottom:12}}>
-          <div style={{fontSize:12,color:'#888',marginBottom:5,fontFamily:'Inter,sans-serif'}}>📧 Email</div>
-          <div style={{fontSize:14,background:'#1A1A1A',borderRadius:12,padding:'11px 14px',border:'1px solid rgba(255,255,255,.06)',color:'#888',fontFamily:'Inter,sans-serif'}}>{profile.email}</div>
-        </div>
-
-        {/* Phone */}
-        <div style={{marginBottom:12}}>
-          <div style={{fontSize:12,color:'#888',marginBottom:5,fontFamily:'Inter,sans-serif'}}>📱 Phone</div>
-          {editing ? (
-            <input value={form.phone} onChange={e=>setForm(p=>({...p,phone:e.target.value}))}
-              placeholder="+91 98765 43210"
-              style={{width:'100%',background:'#1A1A1A',border:'1px solid rgba(245,195,98,.25)',borderRadius:12,padding:'11px 14px',color:'#EDEDED',fontFamily:'Inter,sans-serif',fontSize:14,outline:'none',transition:'border-color .2s'}}/>
-          ) : (
-            <div style={{fontSize:14,background:'#1A1A1A',borderRadius:12,padding:'11px 14px',border:'1px solid rgba(255,255,255,.06)',color:form.phone?'#EDEDED':'#555',fontStyle:form.phone?'normal':'italic',fontFamily:'Inter,sans-serif'}}>
-              {form.phone || 'Not set'}
+        <div style={{
+          background: 'linear-gradient(145deg, rgba(20,20,20,0.6) 0%, rgba(10,10,10,0.8) 100%)',
+          border: '1px solid rgba(255,255,255,0.06)',
+          borderRadius: '24px', padding: '40px',
+          boxShadow: '0 8px 32px rgba(0,0,0,0.2)'
+        }}>
+          {/* Email */}
+          <div style={{ marginBottom: 24 }}>
+            <div style={{ fontSize: 12, color: '#888', marginBottom: 10, fontFamily: 'Inter,sans-serif', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Email Address</div>
+            <div style={{ fontSize: 15, background: 'rgba(0,0,0,0.3)', borderRadius: '12px', padding: '16px 20px', border: '1px solid rgba(255,255,255,.04)', color: '#888', fontFamily: 'Inter,sans-serif', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              {profile.email}
+              <span style={{ fontSize: 11, background: 'rgba(255,255,255,0.05)', padding: '4px 12px', borderRadius: '100px', fontWeight: 500, color: '#A1A1AA' }}>Locked</span>
             </div>
-          )}
-        </div>
-
-        {/* Address */}
-        <div style={{marginBottom:12}}>
-          <div style={{fontSize:12,color:'#888',marginBottom:5,fontFamily:'Inter,sans-serif'}}>📍 Address</div>
-          {editing ? (
-            <input value={form.address} onChange={e=>setForm(p=>({...p,address:e.target.value}))}
-              placeholder="Your address"
-              style={{width:'100%',background:'#1A1A1A',border:'1px solid rgba(245,195,98,.25)',borderRadius:12,padding:'11px 14px',color:'#EDEDED',fontFamily:'Inter,sans-serif',fontSize:14,outline:'none',transition:'border-color .2s'}}/>
-          ) : (
-            <div style={{fontSize:14,background:'#1A1A1A',borderRadius:12,padding:'11px 14px',border:'1px solid rgba(255,255,255,.06)',color:form.address?'#EDEDED':'#555',fontStyle:form.address?'normal':'italic',fontFamily:'Inter,sans-serif'}}>
-              {form.address || 'Not set'}
-            </div>
-          )}
-        </div>
-
-        {/* DOB — locked once set */}
-        <div style={{marginBottom:editing?16:0}}>
-          <div style={{fontSize:12,color:'#888',marginBottom:5,fontFamily:'Inter,sans-serif'}}>🎂 Date of Birth</div>
-          {dobLocked ? (
-            <div style={{background:'#1A1A1A',borderRadius:12,padding:'11px 14px',border:'1px solid rgba(255,255,255,.06)',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-              <span style={{fontSize:14,fontFamily:'Inter,sans-serif'}}>{new Date(profile.dob).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</span>
-              <span style={{fontSize:11,background:'rgba(245,195,98,.08)',border:'1px solid rgba(245,195,98,.15)',borderRadius:100,padding:'3px 10px',color:'#F5C362',fontFamily:'Inter,sans-serif',fontWeight:600}}>🔒 Locked</span>
-            </div>
-          ) : editing ? (
-            <div>
-              <input type="date" value={form.dob} onChange={e=>setForm(p=>({...p,dob:e.target.value}))}
-                style={{width:'100%',background:'#1A1A1A',border:'1px solid rgba(245,195,98,.25)',borderRadius:12,padding:'11px 14px',color:'#EDEDED',fontFamily:'Inter,sans-serif',fontSize:14,outline:'none'}}/>
-              <div style={{fontSize:12,color:'#F5C362',marginTop:6,display:'flex',alignItems:'center',gap:5,fontFamily:'Inter,sans-serif'}}>
-                🎁 Add your birthday to get special birthday discounts!
-                <span style={{color:'#555'}}>· Cannot be changed once saved</span>
-              </div>
-            </div>
-          ) : (
-            <div style={{background:'#1A1A1A',borderRadius:12,padding:'11px 14px',border:'1px solid rgba(255,255,255,.06)',display:'flex',alignItems:'center',gap:8}}>
-              <span style={{fontSize:14,color:'#555',fontStyle:'italic',fontFamily:'Inter,sans-serif'}}>Not set</span>
-              <span style={{fontSize:12,color:'#F5C362',fontFamily:'Inter,sans-serif'}}>🎂 Add to get birthday discounts!</span>
-            </div>
-          )}
-        </div>
-
-        {editing && (
-          <button disabled={saving} onClick={save}
-            style={{width:'100%',padding:13,borderRadius:14,background:'linear-gradient(135deg,#d89e34,#F5C362)',color:'#0A0A0A',border:'none',fontFamily:'Inter,sans-serif',fontSize:14,fontWeight:700,cursor:saving?'not-allowed':'pointer',opacity:saving?.7:1,boxShadow:'0 4px 16px rgba(245,195,98,0.3)',transition:'all .2s'}}>
-            {saving ? 'Saving...' : saved ? '✓ Saved!' : 'Save Changes'}
-          </button>
-        )}
-        {saved && !editing && (
-          <div style={{textAlign:'center',fontSize:13,color:'#3DD68C',marginTop:10,fontFamily:'Inter,sans-serif'}}>✓ Profile updated!</div>
-        )}
-      </div>
-
-      {/* ── Coupons ── */}
-      <div style={{fontWeight:600,fontSize:16,marginBottom:12,display:'flex',alignItems:'center',gap:8,fontFamily:"'Inter',sans-serif"}}>
-        My Rewards
-        <span style={{fontSize:13,fontWeight:400,color:'#888',fontFamily:'Inter,sans-serif'}}>({coupons.length})</span>
-      </div>
-      {coupons.length === 0 ? (
-        <div style={{background:'#0A0A0A',border:'1px solid rgba(255,255,255,.1)',borderRadius:0,padding:'36px 24px',textAlign:'center'}}>
-          <div style={{fontSize:14,color:'#888',lineHeight:1.7,fontFamily:'Inter,sans-serif'}}>
-            Scan a QR code at any brand, write a Google review, and earn your first reward!
           </div>
-        </div>
-      ) : (
-        coupons.map(c => (
-          <div key={c.id} style={{background:'#0A0A0A',border:'1px solid rgba(255,255,255,.1)',borderRadius:0,padding:16,marginBottom:8}}>
-            <div style={{display:'flex',gap:12,alignItems:'center',marginBottom:12}}>
-              <span style={{fontSize:18}}>{c.emoji||'🏪'}</span>
-              <div style={{flex:1}}>
-                <div style={{fontWeight:500,fontSize:14,fontFamily:'Inter,sans-serif'}}>{c.brand_name}</div>
-                <div style={{fontSize:12,color:'#888',fontFamily:'Inter,sans-serif',marginTop:1}}>via verified review</div>
+
+          {/* Phone */}
+          <div style={{ marginBottom: 24 }}>
+            <div style={{ fontSize: 12, color: '#888', marginBottom: 10, fontFamily: 'Inter,sans-serif', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Phone Number</div>
+            {editing ? (
+              <input value={form.phone} onChange={e=>setForm(p=>({...p,phone:e.target.value}))}
+                placeholder="+91 98765 43210"
+                style={{ width: '100%', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(233,184,74,.4)', borderRadius: '12px', padding: '16px 20px', color: '#fff', fontFamily: 'Inter,sans-serif', fontSize: 15, outline: 'none', transition: 'all .2s', boxShadow: '0 0 0 2px rgba(233,184,74,0.1)' }}/>
+            ) : (
+              <div style={{ fontSize: 15, background: 'rgba(255,255,255,0.02)', borderRadius: '12px', padding: '16px 20px', border: '1px solid rgba(255,255,255,.06)', color: form.phone ? '#EDEDED' : '#555', fontStyle: form.phone ? 'normal' : 'italic', fontFamily: 'Inter,sans-serif' }}>
+                {form.phone || 'Not set'}
               </div>
-              <span style={{
-                fontSize:11,fontWeight:500,padding:'3px 10px',borderRadius:0,fontFamily:'Inter,sans-serif',
-                background:c.status==='active'?'rgba(61,214,140,.06)':c.status==='redeemed'?'rgba(255,255,255,.03)':'rgba(240,119,119,.06)',
-                color:c.status==='active'?'#3DD68C':c.status==='redeemed'?'#666':'#F07777',
-                border:`1px solid ${c.status==='active'?'rgba(61,214,140,.15)':c.status==='redeemed'?'rgba(255,255,255,.06)':'rgba(240,119,119,.15)'}`,
-              }}>
-                {c.status==='active'?'Active':c.status==='redeemed'?'Used':'Expired'}
-              </span>
-            </div>
-            <div style={{background:'#111',border:'1px solid rgba(255,255,255,.08)',borderRadius:0,padding:'12px 16px',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+            )}
+          </div>
+
+          {/* Address */}
+          <div style={{ marginBottom: 24 }}>
+            <div style={{ fontSize: 12, color: '#888', marginBottom: 10, fontFamily: 'Inter,sans-serif', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Delivery Address</div>
+            {editing ? (
+              <input value={form.address} onChange={e=>setForm(p=>({...p,address:e.target.value}))}
+                placeholder="Enter your full address"
+                style={{ width: '100%', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(233,184,74,.4)', borderRadius: '12px', padding: '16px 20px', color: '#fff', fontFamily: 'Inter,sans-serif', fontSize: 15, outline: 'none', transition: 'all .2s', boxShadow: '0 0 0 2px rgba(233,184,74,0.1)' }}/>
+            ) : (
+              <div style={{ fontSize: 15, background: 'rgba(255,255,255,0.02)', borderRadius: '12px', padding: '16px 20px', border: '1px solid rgba(255,255,255,.06)', color: form.address ? '#EDEDED' : '#555', fontStyle: form.address ? 'normal' : 'italic', fontFamily: 'Inter,sans-serif' }}>
+                {form.address || 'Not set'}
+              </div>
+            )}
+          </div>
+
+          {/* DOB */}
+          <div style={{ marginBottom: editing ? 40 : 0 }}>
+            <div style={{ fontSize: 12, color: '#888', marginBottom: 10, fontFamily: 'Inter,sans-serif', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Date of Birth</div>
+            {dobLocked ? (
+              <div style={{ background: 'rgba(0,0,0,0.3)', borderRadius: '12px', padding: '16px 20px', border: '1px solid rgba(255,255,255,.04)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ fontSize: 15, fontFamily: 'Inter,sans-serif', color: '#EDEDED' }}>{new Date(profile.dob).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                <span style={{ fontSize: 11, background: 'rgba(233,184,74,.1)', border: '1px solid rgba(233,184,74,.2)', borderRadius: '100px', padding: '6px 14px', color: '#E9B84A', fontFamily: 'Inter,sans-serif', fontWeight: 600 }}>🔒 Locked</span>
+              </div>
+            ) : editing ? (
               <div>
-                <div style={{fontFamily:"'Inter',sans-serif",fontSize:22,fontWeight:600,color:'#EDEDED',lineHeight:1}}>{c.discount}</div>
-                <div style={{fontSize:12,color:'#666',marginTop:3,fontFamily:'Inter,sans-serif'}}>Min ₹{c.min_order}</div>
+                <input type="date" value={form.dob} onChange={e=>setForm(p=>({...p,dob:e.target.value}))}
+                  style={{ width: '100%', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(233,184,74,.4)', borderRadius: '12px', padding: '16px 20px', color: '#fff', fontFamily: 'Inter,sans-serif', fontSize: 15, outline: 'none', boxShadow: '0 0 0 2px rgba(233,184,74,0.1)' }}/>
+                <div style={{ fontSize: 13, color: '#E9B84A', marginTop: 12, display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'Inter,sans-serif', fontWeight: 500, background: 'rgba(233,184,74,0.05)', padding: '12px 16px', borderRadius: '8px' }}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2 1 2 1"></path><path d="M2 21h20"></path><path d="M7 8v2"></path><path d="M12 8v2"></path><path d="M17 8v2"></path><path d="M7 4h.01"></path><path d="M12 4h.01"></path><path d="M17 4h.01"></path></svg>
+                  Add your birthday to get special birthday discounts! <span style={{color: '#888', fontWeight: 400, fontStyle: 'italic'}}>(Cannot be changed later)</span>
+                </div>
               </div>
-              <div style={{textAlign:'right'}}>
-                <div style={{fontFamily:'monospace',fontSize:15,fontWeight:700,letterSpacing:'.08em',color:c.status==='active'?'#EDEDED':'#555'}}>{c.code}</div>
-                {c.status==='active' && (
-                  <button onClick={()=>navigator.clipboard?.writeText(c.code)}
-                    style={{marginTop:5,background:'none',border:'1px solid rgba(255,255,255,.15)',borderRadius:0,padding:'3px 12px',color:'#EDEDED',fontSize:11,cursor:'pointer',fontFamily:'Inter,sans-serif',fontWeight:500,transition:'all .2s'}}>
-                    Copy
-                  </button>
-                )}
+            ) : (
+              <div style={{ background: 'rgba(255,255,255,0.02)', borderRadius: '12px', padding: '16px 20px', border: '1px solid rgba(255,255,255,.06)', display: 'flex', alignItems: 'center', gap: 12 }}>
+                <span style={{ fontSize: 15, color: '#555', fontStyle: 'italic', fontFamily: 'Inter,sans-serif' }}>Not set</span>
+                <span style={{ fontSize: 13, color: '#E9B84A', fontFamily: 'Inter,sans-serif', fontWeight: 500, display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2 1 2 1"></path><path d="M2 21h20"></path><path d="M7 8v2"></path><path d="M12 8v2"></path><path d="M17 8v2"></path><path d="M7 4h.01"></path><path d="M12 4h.01"></path><path d="M17 4h.01"></path></svg>
+                  Add for birthday rewards
+                </span>
               </div>
+            )}
+          </div>
+
+          {editing && (
+            <button disabled={saving} onClick={save}
+              style={{ width: '100%', padding: '16px', borderRadius: '12px', background: '#E9B84A', color: '#000', border: 'none', fontFamily: 'Inter,sans-serif', fontSize: 15, fontWeight: 700, cursor: saving ? 'not-allowed' : 'pointer', opacity: saving ? .7 : 1, boxShadow: '0 4px 16px rgba(233,184,74,0.3)', transition: 'all .2s' }}>
+              {saving ? 'Saving Changes...' : saved ? '✓ Saved Successfully' : 'Save Changes'}
+            </button>
+          )}
+          {saved && !editing && (
+            <div style={{ textAlign: 'center', fontSize: 14, color: '#3DD68C', marginTop: 20, fontFamily: 'Inter,sans-serif', fontWeight: 500 }}>✓ Profile updated successfully!</div>
+          )}
+        </div>
+      </div>
+
+      {/* ── My Rewards (Coupons) ── */}
+      <div style={{ marginBottom: 48 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24 }}>
+          <div style={{ width: 32, height: 32, borderRadius: '8px', background: 'rgba(61,214,140,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#3DD68C' }}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 17v2"></path><path d="M13 11v2"></path></svg>
+          </div>
+          <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 28, fontWeight: 500, color: '#fff' }}>My Rewards <span style={{fontSize: 16, color: '#888', fontWeight: 400, fontFamily: 'Inter,sans-serif'}}>({coupons.length})</span></h2>
+        </div>
+
+        {coupons.length === 0 ? (
+          <div style={{ background: 'rgba(255,255,255,0.02)', border: '1px dashed rgba(255,255,255,.15)', borderRadius: '24px', padding: '60px 32px', textAlign: 'center' }}>
+            <div style={{ marginBottom: 24, display: 'flex', justifyContent: 'center' }}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 17v2"></path><path d="M13 11v2"></path></svg>
             </div>
-            <div style={{fontSize:12,color:'#555',marginTop:8,fontFamily:'Inter,sans-serif'}}>
-              Expires: {new Date(c.expires_at).toLocaleDateString('en-IN')}
+            <div style={{ fontSize: 18, color: '#EDEDED', fontFamily: "'Playfair Display', serif", fontWeight: 500, marginBottom: 12 }}>No rewards yet</div>
+            <div style={{ fontSize: 15, color: '#888', lineHeight: 1.6, fontFamily: 'Inter,sans-serif', maxWidth: 400, margin: '0 auto', fontWeight: 300 }}>
+              Scan a QR code at any partner brand, write a Google review, and earn your first exclusive reward!
             </div>
           </div>
-        ))
-      )}
+        ) : (
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 16 }}>
+            {coupons.map(c => (
+              <div key={c.id} style={{ 
+                background: 'linear-gradient(145deg, rgba(20,20,20,0.8) 0%, rgba(10,10,10,0.9) 100%)', 
+                border: '1px solid rgba(255,255,255,.08)', 
+                borderRadius: '20px', 
+                display: 'flex', 
+                overflow: 'hidden',
+                boxShadow: '0 8px 32px rgba(0,0,0,0.2)'
+              }}>
+                {/* Left part */}
+                <div style={{ flex: 1, padding: '32px 28px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 20 }}>
+                    <div style={{ width: 48, height: 48, background: 'rgba(255,255,255,0.05)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, border: '1px solid rgba(255,255,255,0.1)' }}>{c.emoji||'🏪'}</div>
+                    <div>
+                      <div style={{ fontWeight: 600, fontSize: 18, fontFamily: 'Inter,sans-serif', color: '#fff', letterSpacing: '-0.01em' }}>{c.brand_name}</div>
+                      <div style={{ fontSize: 13, color: '#888', fontFamily: 'Inter,sans-serif', marginTop: 4 }}>Reward for verified review</div>
+                    </div>
+                  </div>
+                  <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 40, fontWeight: 500, color: c.status === 'active' ? '#3DD68C' : '#EDEDED', lineHeight: 1, marginBottom: 12 }}>{c.discount}</div>
+                  <div style={{ fontSize: 13, color: '#A1A1AA', fontFamily: 'Inter,sans-serif', fontWeight: 300 }}>Min. order ₹{c.min_order} &nbsp;·&nbsp; Expires {new Date(c.expires_at).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'})}</div>
+                </div>
+
+                {/* Dashed divider */}
+                <div style={{ width: 2, background: 'transparent', borderLeft: '2px dashed rgba(255,255,255,0.15)', margin: '20px 0', position: 'relative' }}>
+                  <div style={{ position: 'absolute', top: -20, left: -10, width: 20, height: 20, borderRadius: '50%', background: '#050505', borderBottom: '1px solid rgba(255,255,255,0.08)' }} />
+                  <div style={{ position: 'absolute', bottom: -20, left: -10, width: 20, height: 20, borderRadius: '50%', background: '#050505', borderTop: '1px solid rgba(255,255,255,0.08)' }} />
+                </div>
+
+                {/* Right part */}
+                <div style={{ width: 200, background: c.status === 'active' ? 'rgba(61,214,140,0.03)' : 'rgba(255,255,255,0.02)', padding: '32px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
+                  <span style={{
+                    fontSize: 11, fontWeight: 700, padding: '6px 14px', borderRadius: '100px', fontFamily: 'Inter,sans-serif', textTransform: 'uppercase', letterSpacing: '0.08em',
+                    background: c.status==='active'?'rgba(61,214,140,.1)':'rgba(255,255,255,.05)',
+                    color: c.status==='active'?'#3DD68C':c.status==='redeemed'?'#888':'#F07777',
+                    border: `1px solid ${c.status==='active'?'rgba(61,214,140,.2)':c.status==='redeemed'?'rgba(255,255,255,.1)':'rgba(240,119,119,.2)'}`
+                  }}>
+                    {c.status==='active'?'Active':c.status==='redeemed'?'Used':'Expired'}
+                  </span>
+                  
+                  <div style={{ fontFamily: 'monospace', fontSize: 18, fontWeight: 700, letterSpacing: '.15em', color: c.status === 'active' ? '#fff' : '#888', background: 'rgba(0,0,0,0.4)', padding: '10px 20px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)', boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.2)' }}>
+                    {c.code}
+                  </div>
+                  
+                  {c.status==='active' && (
+                    <button onClick={()=>navigator.clipboard?.writeText(c.code)}
+                      style={{ background: 'transparent', border: '1px solid rgba(255,255,255,.2)', borderRadius: '100px', padding: '8px 20px', color: '#EDEDED', fontSize: 13, cursor: 'pointer', fontFamily: 'Inter,sans-serif', fontWeight: 600, transition: 'all .2s' }}
+                      onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.1)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.4)' }}
+                      onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)' }}>
+                      Copy Code
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
 
       {/* ── My Feedback ── */}
       {profile.feedback?.length > 0 && (
-        <>
-          <div style={{fontWeight:600,fontSize:16,marginBottom:12,marginTop:20,fontFamily:"'Inter',sans-serif"}}>My Feedback</div>
-          {profile.feedback.map(f => (
-            <div key={f.id} style={{background:'#0A0A0A',border:'1px solid rgba(255,255,255,.1)',borderRadius:0,padding:14,marginBottom:8}}>
-              <div style={{display:'flex',justifyContent:'space-between',marginBottom:6}}>
-                <span style={{color:'#FBBC04',fontSize:14}}>{'★'.repeat(f.stars)}{'☆'.repeat(5-f.stars)}</span>
-                <span style={{fontSize:12,color:'#555',fontFamily:'Inter,sans-serif'}}>{new Date(f.created_at).toLocaleDateString('en-IN')}</span>
-              </div>
-              {f.chips?.length > 0 && (
-                <div style={{fontSize:12,color:'#888',marginBottom:5,fontFamily:'Inter,sans-serif'}}>{f.chips.join(' · ')}</div>
-              )}
-              {f.message && <div style={{fontSize:13,color:'#A1A1AA',lineHeight:1.7,fontFamily:'Inter,sans-serif'}}>{f.message}</div>}
+        <div style={{ marginBottom: 48 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24 }}>
+            <div style={{ width: 32, height: 32, borderRadius: '8px', background: 'rgba(255,255,255,0.05)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#EDEDED' }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
             </div>
-          ))}
-        </>
+            <h2 style={{ fontFamily: "'Playfair Display', serif", fontSize: 28, fontWeight: 500, color: '#fff' }}>My Feedback</h2>
+          </div>
+          
+          <div style={{ display: 'grid', gap: 16 }}>
+            {profile.feedback.map(f => (
+              <div key={f.id} style={{ background: 'linear-gradient(145deg, rgba(20,20,20,0.6) 0%, rgba(10,10,10,0.8) 100%)', border: '1px solid rgba(255,255,255,.06)', borderRadius: '20px', padding: '28px', transition: 'all .2s', boxShadow: '0 8px 32px rgba(0,0,0,0.15)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+                  <span style={{ color: '#FBBC04', fontSize: 18, letterSpacing: '0.15em' }}>{'★'.repeat(f.stars)}{'☆'.repeat(5-f.stars)}</span>
+                  <span style={{ fontSize: 13, color: '#888', fontFamily: 'Inter,sans-serif', fontWeight: 500 }}>{new Date(f.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                </div>
+                {f.chips?.length > 0 && (
+                  <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 16 }}>
+                    {f.chips.map(chip => (
+                      <span key={chip} style={{ fontSize: 12, color: '#A1A1AA', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.05)', padding: '6px 14px', borderRadius: '100px', fontFamily: 'Inter,sans-serif', fontWeight: 500 }}>{chip}</span>
+                    ))}
+                  </div>
+                )}
+                {f.message && <div style={{ fontSize: 15, color: '#EDEDED', lineHeight: 1.7, fontFamily: 'Inter,sans-serif', background: 'rgba(0,0,0,0.3)', padding: '16px 20px', borderRadius: '12px', fontStyle: 'italic', border: '1px solid rgba(255,255,255,0.03)' }}>"{f.message}"</div>}
+              </div>
+            ))}
+          </div>
+        </div>
       )}
 
+      {/* ── Logout ── */}
       <button onClick={onLogout}
-        style={{width:'100%',marginTop:20,padding:'12px',background:'transparent',border:'1px solid rgba(240,119,119,.2)',borderRadius:0,color:'#F07777',fontSize:13,cursor:'pointer',fontFamily:'Inter,sans-serif',fontWeight:500,transition:'all .2s'}}>
-        Logout
+        style={{ width: '100%', padding: '18px', background: 'rgba(240,119,119,0.05)', border: '1px solid rgba(240,119,119,0.2)', borderRadius: '16px', color: '#F07777', fontSize: 15, cursor: 'pointer', fontFamily: 'Inter,sans-serif', fontWeight: 600, transition: 'all .2s', marginBottom: 80 }}
+        onMouseEnter={e => { e.currentTarget.style.background = 'rgba(240,119,119,0.1)'; e.currentTarget.style.transform = 'translateY(-2px)' }}
+        onMouseLeave={e => { e.currentTarget.style.background = 'rgba(240,119,119,0.05)'; e.currentTarget.style.transform = 'translateY(0)' }}>
+        Sign out of my account
       </button>
     </div>
   )
@@ -973,13 +1092,20 @@ export default function DiscoveryApp() {
           </div>
 
           {/* ── BOTTOM CTA ── */}
-          <div style={{padding:'160px 20px', background:'#000', borderTop:'1px solid rgba(255,255,255,0.08)', textAlign:'center', position:'relative', overflow:'hidden'}}>
-            <div style={{position:'absolute', top:'-10%', left:'50%', transform:'translateX(-50%)', width: '800px', height: '800px', background: 'radial-gradient(circle, rgba(233,184,74,0.04) 0%, rgba(0,0,0,0) 60%)', pointerEvents:'none'}}></div>
-            <h2 style={{fontFamily:"'Playfair Display', serif",fontSize:56,fontWeight:400,color:'#fff',letterSpacing:'-0.02em',marginBottom:24, position:'relative', zIndex:1}}>Elevate your next meal.</h2>
-            <p style={{fontFamily:"'Inter',sans-serif",fontSize:18,color:'#A1A1AA',marginBottom:48,maxWidth:540,margin:'0 auto 48px',lineHeight:1.7, fontWeight:300, position:'relative', zIndex:1}}>
+          <div style={{
+            padding:'180px 20px', 
+            background: 'linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.6) 30%, rgba(0,0,0,0.6) 70%, #000 100%), url(/cta_bg_luxury.png) center/cover no-repeat',
+            borderTop:'1px solid rgba(255,255,255,0.08)', 
+            textAlign:'center', 
+            position:'relative', 
+            overflow:'hidden'
+          }}>
+            <div style={{position:'absolute', top:0, left:0, right:0, bottom:0, background: 'radial-gradient(circle at center, rgba(233,184,74,0.15) 0%, rgba(0,0,0,0.8) 100%)', pointerEvents:'none'}}></div>
+            <h2 style={{fontFamily:"'Playfair Display', serif",fontSize:56,fontWeight:400,color:'#fff',letterSpacing:'-0.02em',marginBottom:24, position:'relative', zIndex:1, textShadow:'0 4px 20px rgba(0,0,0,0.8)'}}>Elevate your next meal.</h2>
+            <p style={{fontFamily:"'Inter',sans-serif",fontSize:18,color:'#EDEDED',marginBottom:48,maxWidth:540,margin:'0 auto 48px',lineHeight:1.7, fontWeight:300, position:'relative', zIndex:1, textShadow:'0 2px 10px rgba(0,0,0,0.8)'}}>
               Join the society of diners who discover exceptional local spots and earn exclusive rewards for sharing their authentic experiences.
             </p>
-            <button style={{position:'relative', zIndex:1, background:'#E9B84A',color:'#000',border:'none',borderRadius:'50px',padding:'18px 48px',fontSize:15,fontWeight:600,fontFamily:'Inter,sans-serif',cursor:'pointer',boxShadow:'0 8px 32px rgba(233,184,74,0.25)',transition:'all .3s ease'}} onMouseOver={(e)=>{e.currentTarget.style.transform='translateY(-3px)';e.currentTarget.style.boxShadow='0 16px 48px rgba(233,184,74,0.4)'}} onMouseOut={(e)=>{e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.boxShadow='0 8px 32px rgba(233,184,74,0.25)'}} onClick={()=>window.location.href='/review'}>
+            <button style={{position:'relative', zIndex:1, background:'#E9B84A',color:'#000',border:'none',borderRadius:'50px',padding:'18px 48px',fontSize:15,fontWeight:600,fontFamily:'Inter,sans-serif',cursor:'pointer',boxShadow:'0 8px 32px rgba(233,184,74,0.4)',transition:'all .3s ease'}} onMouseOver={(e)=>{e.currentTarget.style.transform='translateY(-3px)';e.currentTarget.style.boxShadow='0 16px 48px rgba(233,184,74,0.6)'}} onMouseOut={(e)=>{e.currentTarget.style.transform='translateY(0)';e.currentTarget.style.boxShadow='0 8px 32px rgba(233,184,74,0.4)'}} onClick={()=>window.location.href='/review'}>
               Join ReviewRise Today
             </button>
           </div>

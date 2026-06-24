@@ -1,40 +1,80 @@
+const LogoutIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+    <polyline points="16 17 21 12 16 7"/>
+    <line x1="21" y1="12" x2="9" y2="12"/>
+  </svg>
+)
+
 export default function Sidebar({ logo, profile, nav, footer, onLogout }) {
   return (
-    <div className="sidebar" style={{background:'rgba(17,17,17,0.6)',backdropFilter:'blur(24px)',borderRight:'1px solid rgba(255,255,255,0.06)',boxShadow:'4px 0 32px rgba(0,0,0,0.3)'}}>
-      <div className="sb-head" style={{padding:'28px 24px 24px',borderBottom:'1px solid rgba(255,255,255,0.06)'}}>
+    <div className="sidebar" style={{background:'#050505',borderRight:'1px solid rgba(255,255,255,0.05)',width:240}}>
+
+      {/* Logo */}
+      <div className="sb-head">
         <div className="sb-logo">
-          <div className="sb-logo-mark" style={{width:36,height:36,borderRadius:12,boxShadow:'0 4px 16px rgba(245,195,98,0.25), inset 0 1px 0 rgba(255,255,255,0.3)'}}>⭐</div>
+          <div style={{
+            width:30,height:30,background:'#E9B84A',color:'#000',
+            display:'flex',alignItems:'center',justifyContent:'center',
+            flexShrink:0,fontWeight:700
+          }}>
+            {logo.icon || <span style={{fontSize:14}}>R</span>}
+          </div>
           <div>
-            <div className="sb-logo-text" style={{fontSize:20,color:'#fff',letterSpacing:'-0.02em'}}>{logo.title}</div>
-            <div className="sb-logo-sub" style={{color:'#A1A1AA',letterSpacing:'.06em'}}>{logo.sub}</div>
+            <div className="sb-logo-text">{logo.title}</div>
+            <div className="sb-logo-sub">{logo.sub}</div>
           </div>
         </div>
       </div>
-      
-      <div className="sb-profile" style={{padding:'20px 24px',borderBottom:'1px solid rgba(255,255,255,0.04)',background:'rgba(255,255,255,0.02)',margin:'12px 12px 0',borderRadius:16}}>
-        <div className="sb-avatar" style={{width:40,height:40,borderRadius:12,background:'linear-gradient(135deg,#262626,#1A1A1A)',border:'1px solid rgba(255,255,255,0.08)',boxShadow:'0 4px 12px rgba(0,0,0,0.2)'}}>{profile.avatar}</div>
-        <div>
-          <div className="sb-name" style={{fontSize:14,fontWeight:600,color:'#fff',fontFamily:"'Inter',sans-serif"}}>{profile.name}</div>
-          <div className="sb-role" style={{fontSize:12,color:'#888',fontFamily:"'Inter',sans-serif"}}>{profile.role}</div>
+
+      {/* Profile */}
+      <div className="sb-profile">
+        <div className="sb-avatar">
+          <div style={{width:16,height:16,color:'#555'}}>{profile.avatar}</div>
+        </div>
+        <div style={{minWidth:0}}>
+          <div className="sb-name" style={{overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{profile.name}</div>
+          <div className="sb-role">{profile.role}</div>
         </div>
       </div>
 
-      <div className="sb-nav" style={{padding:'16px 12px',gap:6}}>
-        {nav.map((n,i) => (
-          <button key={i} className={`nav-i ${n.active?'on':''}`} onClick={n.onClick}
-            style={{padding:'12px 16px',borderRadius:12,fontSize:14,transition:'all .2s',fontFamily:"'Inter',sans-serif"}}>
-            <span className="nav-ic" style={{fontSize:18,marginRight:4,filter:n.active?'drop-shadow(0 2px 4px rgba(245,195,98,.3))':'none'}}>{n.icon}</span>
-            {n.label}
-            {n.badge > 0 && <span className="nav-badge" style={{background:'linear-gradient(135deg,#F07777,#d65c5c)',boxShadow:'0 2px 8px rgba(240,119,119,0.3)'}}>{n.badge}</span>}
+      {/* Navigation */}
+      <div className="sb-nav">
+        {nav.map((n, i) => (
+          <button
+            key={i}
+            className={`nav-i${n.active ? ' on' : ''}`}
+            onClick={n.onClick}
+          >
+            <span className="nav-ic">{n.icon}</span>
+            <span style={{flex:1}}>{n.label}</span>
+            {n.badge > 0 && (
+              <span className="nav-badge">{n.badge}</span>
+            )}
           </button>
         ))}
       </div>
 
-      <div className="sb-foot" style={{padding:'20px 24px',borderTop:'1px solid rgba(255,255,255,0.06)'}}>
-        <div style={{marginBottom:12,fontSize:12,color:'#888',fontFamily:"'Inter',sans-serif"}}>{footer}</div>
+      {/* Footer */}
+      <div className="sb-foot">
+        <div style={{fontSize:11,color:'#333',marginBottom:12,textTransform:'uppercase',letterSpacing:'0.08em',fontWeight:600,fontFamily:"'Inter',sans-serif"}}>
+          {footer}
+        </div>
         {onLogout && (
-          <button onClick={onLogout} style={{background:'rgba(240,119,119,0.06)',border:'1px solid rgba(240,119,119,0.15)',borderRadius:10,padding:'8px 16px',color:'#F07777',fontSize:12,fontWeight:600,cursor:'pointer',width:'100%',fontFamily:"'Inter',sans-serif",transition:'all .2s'}}>
-            ↩ Logout
+          <button
+            onClick={onLogout}
+            style={{
+              display:'flex',alignItems:'center',gap:8,
+              background:'transparent',border:'none',
+              color:'#444',fontSize:12,fontWeight:400,cursor:'pointer',
+              padding:'6px 0',fontFamily:"'Inter',sans-serif",
+              transition:'color .15s',letterSpacing:'-0.01em'
+            }}
+            onMouseEnter={e=>e.currentTarget.style.color='#F07777'}
+            onMouseLeave={e=>e.currentTarget.style.color='#444'}
+          >
+            <LogoutIcon />
+            Sign out
           </button>
         )}
       </div>
